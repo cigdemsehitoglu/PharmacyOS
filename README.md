@@ -73,6 +73,38 @@ The V3 package passed structural readability checks and opened in Power BI Deskt
 
 The report is a portfolio deliverable, not evidence of a live-refresh production service. Metabase remains a planned future Pharmaceutical Intelligence portal and is not represented as deployed.
 
+
+## Visual Gallery
+
+### Database Architecture
+
+The entity-relationship diagrams illustrate the integrated database structure and the provider data domain.
+
+![PharmacyOS database ERD overview](reports/final/figures/pharmacyos_erd_overview.png)
+
+![NPPES provider data model](reports/final/figures/pharmacyos_erd_nppes.png)
+
+### Pharmaceutical Product Analytics
+
+EDA outputs summarize active ingredient and dosage form distributions across the integrated pharmaceutical product data.
+
+![Top active ingredients](reports/final/figures/top_active_ingredients.png)
+
+![Dosage form distribution](reports/final/figures/top_dosage_forms.png)
+
+### Source Coverage and Data Quality
+
+These figures illustrate DailyMed product coverage and package identifier quality checks.
+
+![DailyMed product coverage](reports/final/figures/dailymed_product_coverage.png)
+
+![Package identifier quality](reports/final/figures/package_identifier_quality.png)
+
+These figures illustrate DailyMed product coverage and package identifier quality checks.
+
+![DailyMed product coverage](reports/final/figures/dailymed_product_coverage.png)
+
+![Package identifier quality](reports/final/figures/package_identifier_quality.png)
 ## Technology
 
 **Python · Pandas · PostgreSQL · SQL · Soda · Great Expectations · dbt Core · Apache Airflow · pytest · Power BI Desktop · Jupyter Notebook · Git**
