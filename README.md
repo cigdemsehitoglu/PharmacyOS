@@ -61,7 +61,7 @@ An Airflow DAG source and supporting runners/tests have been prepared. Static va
 
 The native Power BI report is available at:
 
-[Download the Power BI Dashboard](implementation/visualization/power_bi/PharmacyOS_Intelligence_Dashboard.v3.pbix)
+[Download the Power BI Dashboard](https://github.com/cigdemsehitoglu/PharmacyOS/raw/refs/heads/main/implementation/visualization/power_bi/PharmacyOS_Intelligence_Dashboard.v3.pbix)
 
 The V3 package passed structural readability checks and opened in Power BI Desktop. It contains five report pages and 37 visual definitions:
 
