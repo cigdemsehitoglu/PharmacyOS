@@ -1,14 +1,16 @@
-PharmacyOS
+# PharmacyOS
 
-Pharmaceutical Data Engineering & Intelligence Platform
+## Pharmaceutical Data Engineering & Intelligence Platform
 
+[![Airflow DAG Runtime CI](https://github.com/cigdemsehitoglu/PharmacyOS/actions/workflows/airflow-dag-runtime-ci.yml/badge.svg)](https://github.com/cigdemsehitoglu/PharmacyOS/actions/workflows/airflow-dag-runtime-ci.yml)
 
+**Portfolio Project | Pharmaceutical Data Engineering · Analytics Engineering · PostgreSQL · Data Quality · Business Intelligence**
 
-Portfolio project demonstrating pharmaceutical data integration, PostgreSQL, Python ETL, data quality engineering, analytics engineering, workflow orchestration, and business intelligence.
+**Project Status:** Five-source integration established · Advanced Data Quality assessed as `PASS_WITH_LIMITATIONS` · dbt model builds completed · Airflow runtime deployed · Operational demonstration data loaded · Native Power BI report created and opened.
 
-Project status: Five-source integration established · Advanced Data Quality assessed as PASS_WITH_LIMITATIONS · dbt model builds completed · Airflow runtime deployed · Operational demonstration data loaded · Native Power BI report created and opened.
+---
 
-Overview
+## Overview
 
 PharmacyOS is a portfolio-oriented pharmaceutical data engineering and intelligence platform. It integrates public pharmaceutical and healthcare datasets, preserves source provenance, validates relational structures, and supports reproducible analytical workflows.
 
