@@ -130,25 +130,21 @@ The project includes DAG runtime validation and supporting workflow components. 
 
 Python remains responsible for source extraction and loading. Airflow orchestrates workflows rather than duplicating source transformation logic.
 
-Business Intelligence
+## Business Intelligence
 
-The native Power BI report is available at:
+The native Power BI report is available for download:
 
-Download the Power BI Dashboard
+[**Download the Power BI Dashboard — PharmacyOS_Intelligence_Dashboard.v3**](https://github.com/cigdemsehitoglu/PharmacyOS/raw/refs/heads/main/implementation/visualization/power_bi/PharmacyOS_Intelligence_Dashboard.v3.pbix)
 
 The V3 package passed structural readability checks and opened in Power BI Desktop. It contains five report pages and 37 visual definitions:
 
-Executive Overview
+1. Executive Overview
+2. Database Intelligence
+3. Source Integration
+4. Data Quality
+5. Provider Intelligence
 
-Database Intelligence
-
-Source Integration
-
-Data Quality
-
-Provider Intelligence
-
-The report is a portfolio deliverable, not evidence of a live-refresh production service. Metabase remains a potential future Pharmaceutical Intelligence portal and is not represented as deployed.
+The report is a portfolio deliverable, not evidence of a continuously refreshed production reporting service.
 
 
 ## Visual Gallery
