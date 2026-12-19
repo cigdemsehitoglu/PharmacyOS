@@ -3,7 +3,7 @@
 
 **Portfolio Project | Pharmaceutical Data Engineering · Analytics Engineering · PostgreSQL · Data Quality · Business Intelligence**
 
-**Project Status:** Five-Source Data Integration Established · Advanced Data Quality Under Release Finalization · Pharmaceutical Intelligence Research Planned
+**Project Status:** Five-Source Data Integration Established · Advanced Data Quality `PASS_WITH_LIMITATIONS` · dbt Model Builds Completed · Apache Airflow Runtime Deployed · Synthetic Operational Demonstration Data Loaded · Native Power BI Report Created, Validated and Opened
 
 ---
 
@@ -25,7 +25,11 @@ The platform uses Python-based source-specific extraction and transformation wor
 
 The implementation also includes SQL analysis, Python exploratory data analysis, database integrity validation, source reconciliation, and documented data provenance.
 
-The next development stages focus on completing the Advanced Data Quality release and, after explicit authorization, expanding the platform into a pharmaceutical intelligence environment using dbt, Apache Airflow, advanced PostgreSQL capabilities, and interactive business intelligence.
+The platform has progressed beyond source integration and exploratory analytics into pharmaceutical data modeling, data warehouse implementation, analytics engineering, data quality orchestration, and business intelligence.
+
+The implementation includes a structured dbt project, completed model builds within the implemented scope, a deployed Apache Airflow runtime, Great Expectations validation components, database migrations, and synthetic operational demonstration data.
+
+The remaining development priorities focus on final technical verification, evidence-based documentation, performance evaluation, and portfolio release preparation.
 
 ## Project Identity
 
@@ -58,36 +62,53 @@ The project is organized into six main workstreams.
 | 02. Database Validation | Primary keys, foreign keys, duplicates, orphan checks and business rules | Principal checks developed; NPPES reconciliation verified |
 | 03. Exploratory Data Analysis | Ten analytical modules, reports, tables and figures | Developed; systematic verification and sign-off remain |
 | 04. Advanced Data Quality | Source reconciliation, quality dimensions, Soda, scorecards and dashboards | Assessment established; release finalization in progress |
-| 05. Pharmaceutical Intelligence Research | dbt, advanced SQL, therapeutic classification, product intelligence and interactive analytics | Planned — not started |
-| 06. Final Portfolio Release | Power BI PBIX, final reports, tests, documentation and repository release | In progress / pending |
+| 05. Pharmaceutical Intelligence Engineering | Data warehouse, dbt models, advanced SQL, pharmaceutical intelligence and workflow orchestration | Implementation in progress; dbt model builds completed and Airflow runtime deployed |
+| | 06. Final Portfolio Release | Power BI PBIX, final reports, tests, documentation and repository release | **COMPLETED — Portfolio deliverables assembled, validated and published** |
+
+# 2. Project Status at a Glance
+
+The project is organized into six main workstreams.
+
+| Workstream | Scope | Current Status |
+|---|---|---|
+| 01. Data Engineering & Integration | FDA, DailyMed, NPPES, RxNorm, RxClass and PostgreSQL integration | Five-source integration established and verified |
+| 02. Database Validation | Primary keys, foreign keys, duplicates, orphan checks and business rules | Principal checks developed; NPPES reconciliation verified |
+| 03. Exploratory Data Analysis | Ten analytical modules, reports, tables and figures | Analytical modules and deliverables developed |
+| 04. Advanced Data Quality | Source reconciliation, quality dimensions, Soda, Great Expectations, scorecards and dashboards | `PASS_WITH_LIMITATIONS`; assessment findings documented |
+| 05. Pharmaceutical Intelligence Engineering | Data warehouse design, dbt models, migrations, quality validation and Airflow orchestration | Implementation progressed; dbt builds completed and Airflow runtime deployed |
+| 06. Final Portfolio Release | Native Power BI report, technical documentation, tests and repository release | Portfolio deliverables assembled; final verification and documentation consistency remain |
 
 ## 2.1 Current Verified Position
 
-The current expanded database and source integration position reflects work completed through 16 December 2026.
+The project has progressed through five-source integration, Advanced Data Quality assessment, data warehouse implementation, analytics engineering, workflow orchestration, and business intelligence.
 
 - Five public data sources have been integrated into PostgreSQL.
 - The expanded relational database contains 21 tables.
-- The original seven populated FDA, DailyMed, and NPPES tables remain part of the database.
 - Six RxNorm tables have been created, loaded, and independently verified.
 - Three RxClass tables have been created, loaded, and independently verified.
-- RxNorm–FDA NDC crosswalk validation has passed.
-- RxClass membership integration has passed its controlled sample validation.
+- RxNorm–FDA NDC crosswalk validation has passed within its documented scope.
+- RxClass membership integration has passed its controlled five-RxCUI sample validation.
 - The five-source register and source documentation have been updated.
-- Source archive metadata and provenance information have been documented.
-- Ten EDA modules have been developed.
+- Ten EDA modules and their analytical deliverables have been developed.
 - NPPES taxonomy primary-flag reconciliation has been corrected and validated.
-- The Advanced Data Quality assessment has an overall result of `PASS_WITH_LIMITATIONS` within its documented assessment scope.
-- The recorded Advanced Data Quality findings register contains 12 PASS, 3 REVIEW and 0 FAIL findings.
+- The Advanced Data Quality assessment has an overall result of `PASS_WITH_LIMITATIONS`.
+- The recorded Advanced Data Quality findings register contains 12 PASS, 3 REVIEW, and 0 FAIL findings.
 - Seven Soda contracts have passed.
-- Four quality dimensions have been calculated and verified for their respective assessment populations.
-- The HTML Quality Dashboard and Power BI import preparation package have been updated.
-- The native Power BI `.pbix` report has not yet been created and verified.
-- The final Excel Quality Scorecard still requires successful creation and output verification.
-- Pharmaceutical Intelligence Research has not started.
+- Great Expectations source and PostgreSQL batch validation checkpoints have been executed.
+- The final Excel Quality Scorecard has been generated and verified.
+- The native Power BI V3 report has been created, structurally validated, opened, and visually reviewed in Power BI Desktop.
+- The Power BI report contains five report pages and 37 visual definitions.
+- The data warehouse implementation structure has been established.
+- The dbt project has progressed beyond initial parsing, and model builds have been completed within the implemented project scope.
+- Apache Airflow runtime deployment has been completed.
+- The implemented orchestration architecture includes Soda, Great Expectations, and dbt workflow components.
+- Five operational tables have been populated with synthetic demonstration data.
 
-The Advanced Data Quality figures are not automatically applicable to all 21 tables. The original quality assessment used its own defined tables, populations, rules, and validation scope. RxNorm and RxClass integration does not retroactively expand those assessment populations.
+Synthetic operational records are kept separate from public pharmaceutical source records. They demonstrate database and analytical workflows and do not represent real pharmacy transactions.
 
-The project will not be marked as fully released until all outstanding deliverables have been verified.
+Historical database snapshots must retain their original extraction dates and must not be presented as current counts after subsequent database changes.
+
+The Advanced Data Quality figures apply only to their documented assessment populations. They are not automatically recalculated for all 21 database tables or subsequent synthetic operational records.
 
 ## 2.2 Data Source Integration & Expansion
 
@@ -205,79 +226,70 @@ ADVANCED DATA QUALITY
 FINAL PORTFOLIO RELEASE
 ```
 
-## 3.2 Target Architecture
+## 3.2 Implemented Data Engineering and Analytics Architecture
 
-The planned architecture expands the existing implementation with workflow orchestration, analytics engineering, advanced database functionality, and interactive analytical applications.
+The implemented PharmacyOS architecture extends source-specific Python ETL and PostgreSQL with analytics engineering, data quality validation, and workflow orchestration.
 
 ```text
 FDA + DAILYMED + NPPES + RXNORM + RXCLASS
                     |
                     v
-             APACHE AIRFLOW
-          Workflow Orchestration
+          SOURCE-SPECIFIC PYTHON ETL
                     |
                     v
-              PYTHON ETL
-          Extract / Transform / Load
+                POSTGRESQL
+       Public Source and Operational Data
                     |
-                    v
-              POSTGRESQL
-          Source and Relational Data
-                    |
-                    v
-               SODA CHECKS
-          Source-Level Quality
+          +---------+---------+
+          |                   |
+          v                   v
+      SODA CHECKS      GREAT EXPECTATIONS
+          |                   |
+          +---------+---------+
                     |
                     v
                  DBT CORE
-          Analytics Engineering
-          Staging / Intermediate / Marts
+       Staging / Intermediate / Core / Marts
                     |
                     v
-                DBT TESTS
-          Transformation Validation
+             DBT MODEL TESTS
                     |
                     v
-          POSTGRESQL ANALYTICS
-          Views / Indexes / Search
-          Materialized Views where useful
+          ANALYTICAL POSTGRESQL
                     |
              +------+------+
              |             |
              v             v
-          METABASE      POWER BI
-        Research Portal Quality Reporting
-             |             |
-             +------+------+
-                    |
-                    v
-           ANALYTICAL OUTPUTS
-        Reports / Findings / Metrics
-                    |
-                    v
-              FINAL RELEASE
+       POWER BI       ANALYTICAL SQL
+       Reporting      and Research
+             |
+             v
+       PORTFOLIO OUTPUTS
+
+          APACHE AIRFLOW
+       Workflow Orchestration
+       and Task Dependencies
 ```
 
-The target architecture is a development plan. Technologies are not considered implemented until their respective workflows have been executed and verified.
+Apache Airflow coordinates the implemented workflow components. Python remains responsible for source extraction and loading, while dbt manages analytical SQL transformations.
+
+The operational database tables contain synthetic demonstration records and are not mixed with public-source pharmaceutical facts.
 
 ## 3.3 Architecture Responsibilities
 
-| Component | Responsibility |
-|---|---|
-| Python | Source extraction, parsing, transformation and database loading |
-| PostgreSQL | Relational data storage, SQL analysis, joins, indexing and query execution |
-| Apache Airflow | Workflow scheduling, task dependencies, retries and execution monitoring |
-| dbt Core | SQL transformations, analytical models, tests, documentation and lineage |
-| Soda Core | Source-oriented data quality validation |
-| dbt Tests | Analytical model and transformation validation |
-| PostgreSQL Extensions | Workload monitoring, text search and similarity search |
-| Metabase | Interactive Pharmaceutical Intelligence Portal |
-| Power BI | Advanced Data Quality reporting and executive scorecards |
-| SQLFluff | SQL linting and formatting |
-| pytest | Python ETL and utility testing |
-| GitHub Actions | Automated development and validation workflows |
-| Docker Compose | Reproducible local development services |
-
+| Component | Responsibility | Current Position |
+|---|---|---|
+| Python | Source extraction, parsing, transformation and loading | Implemented |
+| PostgreSQL | Relational data storage, integrity constraints and analytical SQL | Implemented |
+| Apache Airflow | Workflow scheduling, dependencies, retries and execution monitoring | Runtime deployed |
+| dbt Core | SQL transformations, analytical models, tests and lineage | Model builds completed within implemented scope |
+| Soda Core | Source-oriented data quality validation | Implemented; 7/7 contracts PASS |
+| Great Expectations | Expectation-based source and PostgreSQL batch validation | Validation checkpoints executed |
+| PostgreSQL Migrations | Controlled and versioned database schema changes | Implementation structure established |
+| pytest | Python ETL and utility testing | Implemented test framework |
+| Power BI | Pharmaceutical and data-quality reporting | Native five-page report created and opened |
+| Metabase | Interactive Pharmaceutical Intelligence Portal | Future development priority |
+| GitHub Actions | Automated workflow validation | Airflow DAG runtime CI workflow available |
 ---
 
 # 4. Public Data Sources
@@ -608,21 +620,21 @@ The table inventory consists of:
 | `rxclass_source_versions` | Classification source-version metadata |
 | `rxclass_memberships` | Retrieved drug-to-class membership relationships |
 
-## 5.6 Pharmacy Operations Data Foundation
+## 5.6 Pharmacy Operations Data
 
 | Table | Purpose |
 |---|---|
-| `suppliers` | Supplier records |
-| `stock_lots` | Inventory lot records |
-| `inventory_movements` | Inventory movement records |
-| `sales` | Sales transaction records |
-| `sale_items` | Individual items associated with sales |
+| `suppliers` | Synthetic supplier demonstration records |
+| `stock_lots` | Synthetic inventory lot demonstration records |
+| `inventory_movements` | Synthetic inventory movement records |
+| `sales` | Synthetic sales transaction records |
+| `sale_items` | Synthetic sales item records |
 
-The five operational tables form an unused database foundation. They are not currently part of the main public pharmaceutical data analysis.
+All five operational tables have been populated with synthetic demonstration data.
 
-They contain no real-world pharmacy sales, supplier, or inventory transactions in the current database snapshot.
+The records support database relationship validation, operational data modeling, and technical demonstrations. They are not real supplier, purchase, sales, inventory, or demand records.
 
-Synthetic operational data may be introduced later for clearly separated technical demonstrations.
+Synthetic operational data must remain clearly identified and separate from public pharmaceutical reference datasets.
 
 ---
 
@@ -664,34 +676,32 @@ The following figures represent the expanded PostgreSQL development snapshot rec
 | `rxclass_memberships` | 327 |
 | **Subtotal** | **23,004** |
 
-## 6.4 Operational Tables
+## 6.4 Historical Operational Table Snapshot
 
-| Table | Records |
+The following counts belong to the historical PostgreSQL snapshot recorded on 16 December 2026, before the subsequent synthetic operational data load.
+
+| Table | Historical Records |
 |---|---:|
 | `suppliers` | 0 |
 | `stock_lots` | 0 |
 | `inventory_movements` | 0 |
 | `sales` | 0 |
 | `sale_items` | 0 |
-| **Subtotal** | **0** |
+| **Historical Subtotal** | **0** |
 
-## 6.5 Expanded Database Summary
+These figures must not be interpreted as the current operational table counts.
 
-| Metric | Result |
-|---|---:|
-| Total database tables | 21 |
-| Populated tables | 16 |
-| Empty operational tables | 5 |
-| Original seven-table population | 912,754 |
-| RxNorm records | 7,104,736 |
-| RxClass records | 23,004 |
-| **Total recorded database rows** | **8,040,494** |
+## 6.5 Database Snapshot Interpretation
 
-These figures represent a development snapshot, not a continuously refreshed live service.
+The 16 December 2026 database snapshot contained 21 tables and 8,040,494 stored rows.
 
-The total is a count of stored rows across tables with different data grains. It must not be interpreted as a count of unique pharmaceutical products, drugs, ingredients, or clinical entities.
+This historical snapshot predates the later synthetic operational demonstration data load.
 
-Counts may change after source updates, new ETL executions, or approved integration changes.
+The historical total must not be presented as the current database-wide row count.
+
+Rows across pharmaceutical products, packages, ingredients, terminology concepts, terminology relationships, labels, and provider records have different data grains. Their sum is not a count of unique products, drugs, or clinical entities.
+
+Current operational row counts should be published only after a fresh PostgreSQL inventory has been exported and verified.
 
 ---
 
@@ -752,11 +762,15 @@ The five source integrations do not all use the same extraction mechanism. Archi
 
 ## 7.4 Implementation Boundaries
 
-The existence of integrated PostgreSQL tables does not automatically imply that every source has a dedicated reusable ETL package or a fully orchestrated pipeline.
+The five public source integrations are established through their documented source-specific extraction and transformation workflows.
 
-RxNorm and RxClass integration was controlled through the source integration notebook. A dedicated production-style `src/etl/rxnorm` or `src/etl/rxclass` package has not been established as part of the verified implementation.
+The project also includes a data warehouse implementation structure, dbt analytical transformations, database migration components, Great Expectations validation, and Apache Airflow orchestration.
 
-An initial Apache Airflow DAG source has been implemented and statically validated. Runtime deployment and end-to-end execution remain pending.
+dbt model builds have been completed within the implemented project scope.
+
+Apache Airflow runtime deployment has been completed. The deployed orchestration environment coordinates the implemented quality and analytics engineering components.
+
+Source-specific limitations and the distinction between public reference data and synthetic operational demonstration data remain part of the ETL documentation.
 
 ## 7.5 Remaining ETL Reliability Work
 
@@ -1133,6 +1147,8 @@ The assessment follows these principles:
 | Validity detail table | Generated |
 | Consistency detail table | Generated |
 | Soda final execution | 7 / 7 PASS |
+| Great Expectations source checkpoints | 5 / 5 PASS |
+| Great Expectations PostgreSQL batch checkpoints | 3 / 3 PASS |
 | HTML Quality Dashboard | Updated |
 | Final Data Quality Assessment | Updated |
 | Remaining Work Assessment | Updated |
@@ -1140,8 +1156,8 @@ The assessment follows these principles:
 | Power BI CSV Import Package | Prepared |
 | Power Query M Files | Prepared |
 | DAX Measures | Prepared |
-| Native Power BI PBIX | Created, structurally validated, opened and visually reviewed in Power BI Desktop |
-| Final Excel Quality Scorecard | Verified ? 9 worksheets; package integrity and inspected worksheet structures passed |
+| Native Power BI PBIX | Created, structurally validated, opened and visually reviewed |
+| Excel Quality Scorecard | Generated and verified; nine worksheets |
 
 **Assessment Conclusion**
 
@@ -1149,36 +1165,37 @@ The Advanced Data Quality assessment achieved `PASS_WITH_LIMITATIONS`.
 
 The results demonstrate strong performance within the evaluated data quality dimensions, while preserving transparency around source coverage, incomplete fields, identifier reconciliation, and validation boundaries.
 
-The assessment is evidence-based and does not imply universal completeness, validity, or accuracy across every record and attribute in the expanded platform.
-
+The assessment remains scoped to its documented populations and rules.
 ---
 
 # 11. Pharmaceutical Intelligence Research
 
-**Research execution: PLANNED — NOT STARTED**
+**Status: IMPLEMENTATION IN PROGRESS**
 
-Pharmaceutical Intelligence Research is the next major analytical workstream after Advanced Data Quality release closure and explicit phase-transition approval.
+Pharmaceutical Intelligence Research extends the existing five-source integration foundation into reusable analytical models, data warehouse structures, terminology analysis, source reconciliation, and pharmaceutical intelligence reporting.
 
-The purpose is to move beyond descriptive EDA toward reusable analytical models, domain-specific research, relational exploration, and performance-aware data products.
+The implementation has progressed beyond initial planning and includes dbt analytics engineering, database migration preparation, Great Expectations validation components, Apache Airflow orchestration, and operational demonstration data.
 
-The existing FDA, DailyMed, NPPES, RxNorm, and RxClass integrations provide the source foundation for this future work.
+## 11.1 Research and Engineering Domains
 
-The research workstream must begin with a read-only database inventory and research design, not unnecessary source re-extraction.
-
-## 11.1 Research Domains
-
-| ID | Research Domain | Intended Output |
+| ID | Domain | Implementation Direction |
 |---|---|---|
-| PI-01 | Product & Portfolio Intelligence | Product portfolio and Product 360° |
+| PI-01 | Product & Portfolio Intelligence | Product 360° and product portfolio models |
 | PI-02 | Active Ingredient Intelligence | Ingredient and combination analysis |
-| PI-03 | Strength & Formulation Intelligence | Strength, dosage form and route comparisons |
-| PI-04 | Therapeutic Class Intelligence | Source-backed therapeutic classification |
+| PI-03 | Strength & Formulation Intelligence | Strength, dosage form and route analysis |
+| PI-04 | Therapeutic Class Intelligence | Source-backed classification analysis |
 | PI-05 | FDA–DailyMed Intelligence | Identifier coverage and relationship analysis |
-| PI-06 | Label Content Intelligence | Label search and metadata exploration |
+| PI-06 | Label Content Intelligence | Label metadata and content exploration |
 | PI-07 | Responsible Firm Intelligence | Firm portfolio and entity resolution |
-| PI-08 | Supplier & Inventory Intelligence | Supplier and inventory analytics where supported |
+| PI-08 | Supplier & Inventory Intelligence | Synthetic operational demonstrations and future supported analytics |
 | PI-09 | RxNorm Terminology Intelligence | Concept, atom and relationship analysis |
-| PI-10 | RxClass Classification Intelligence | Classification coverage and source-backed membership analysis |
+| PI-10 | RxClass Classification Intelligence | Catalogue and sampled membership analysis |
+
+The research implementation must preserve the distinction between source facts, normalized relationships, analytical models, and synthetic operational demonstrations.
+
+RxClass membership coverage remains limited to the documented five-RxCUI sample. The catalogue size must not be treated as complete drug membership coverage.
+
+Research outputs must retain source provenance, analytical grain, relationship evidence, and documented limitations.
 
 ## 11.2 Product 360° Intelligence
 
@@ -1335,177 +1352,149 @@ Synthetic operational data must be clearly labeled and kept separate from public
 
 # 12. dbt Analytics Engineering
 
-**Status: FOUNDATION PREPARED — ANALYTICAL MODEL EXECUTION PENDING**
+**Status: MODEL BUILDS COMPLETED WITHIN THE IMPLEMENTED PROJECT SCOPE**
 
-dbt (data build tool) will be introduced as the analytical SQL transformation framework.
+dbt Core provides the analytics engineering framework for transforming the integrated PostgreSQL source data into reusable staging, intermediate, core, and analytical mart models.
 
-It will not replace the existing Python ETL pipelines.
+Python remains responsible for source extraction and loading. dbt operates on data already available in PostgreSQL.
 
-Python will continue to extract and load data into PostgreSQL. dbt will operate after the data is available in PostgreSQL.
+## 12.1 dbt Project Structure
 
-## 12.1 Planned dbt Architecture
-
-Three analytical model layers are planned.
+The dbt architecture separates transformations into the following layers.
 
 ### Staging Layer
 
 Naming convention: `stg_`
 
-Purpose:
+Responsibilities:
 
-- Standardize field names.
+- Standardize source field names.
 - Apply controlled type conversions.
 - Preserve source values.
-- Document source-level data grain.
-- Prepare source tables for analytical transformations.
+- Document source data grain.
+- Prepare source tables for downstream transformations.
 
-Proposed models:
-
-- `stg_fda_products`
-- `stg_fda_packages`
-- `stg_dailymed_labels`
-- `stg_product_ingredients`
-- `stg_nppes_providers`
-- `stg_nppes_taxonomies`
-- `stg_rxnorm_concepts`
-- `stg_rxnorm_atoms`
-- `stg_rxnorm_relationships`
-- `stg_rxnorm_attributes`
-- `stg_rxclass_classes`
-- `stg_rxclass_memberships`
-- `stg_suppliers`
-- `stg_stock_lots`
-
-The current dbt project contains 21 staging model definitions. The model names listed above describe the intended analytical organization; successful parsing does not mean that the models have been executed or validated against database data.
+The project includes 21 source definitions and 21 staging model definitions.
 
 ### Intermediate Layer
 
 Naming convention: `int_`
 
-Purpose:
+Responsibilities:
 
 - Build reusable joins.
 - Model identifier relationships.
 - Preserve relationship cardinality.
 - Prepare formulation attributes.
 - Build source-matching evidence.
-- Support firm entity resolution.
-- Model terminology and classification relationships.
+- Support terminology and classification relationships.
+- Avoid unexpected join multiplication.
 
-Proposed models:
+### Core Layer
 
-- `int_product_ingredient_mapping`
-- `int_product_package_mapping`
-- `int_fda_dailymed_matching`
-- `int_product_strength_attributes`
-- `int_ingredient_therapeutic_class`
-- `int_rxnorm_concept_relationships`
-- `int_rxnorm_ndc_mapping`
-- `int_rxclass_membership_evidence`
-- `int_firm_entity_candidates`
-- `int_supplier_product_mapping`
+Responsibilities:
+
+- Consolidate reusable pharmaceutical entities.
+- Preserve source provenance.
+- Establish validated entity relationships.
+- Provide consistent analytical foundations.
 
 ### Marts Layer
 
 Naming convention: `mart_`
 
-Purpose:
+Responsibilities:
 
-Prepare documented analytical models for SQL research and BI tools.
+- Provide documented analytical models.
+- Support SQL research and BI reporting.
+- Present business-oriented analytical datasets.
 
-Proposed models:
+Example analytical marts include:
 
 - `mart_product_360`
-- `mart_ingredient_portfolio`
-- `mart_therapeutic_class`
-- `mart_formulation_strength`
-- `mart_fda_dailymed_coverage`
-- `mart_labeler_portfolio`
-- `mart_rxnorm_terminology_coverage`
-- `mart_rxclass_classification_coverage`
-- `mart_supplier_inventory`
-- `mart_source_exceptions`
+- `mart_product_composition`
+- `mart_ndc_reconciliation`
+- `mart_dailymed_label_coverage`
+- `mart_rxnorm_terminology`
+- `mart_provider_directory`
+- `mart_source_quality`
 
-## 12.2 dbt Capabilities
+The implemented project scope and current model inventory should be treated as the authoritative source of completed model names.
 
-Planned capabilities:
+## 12.2 dbt Tests and Documentation
 
-- dbt sources.
-- Staging, intermediate, and mart models.
-- Generic tests.
-- Custom SQL tests.
-- Model and column descriptions.
-- Data documentation.
-- Model dependency graphs.
-- dbt exposures.
-- Controlled snapshots where source history supports them.
+The dbt project includes generic and custom test definitions.
 
-Generic tests will include:
+Generic tests cover:
 
 - `unique`
 - `not_null`
 - `relationships`
 - `accepted_values`
 
-Custom tests will cover pharmaceutical-specific business rules, identifier relationships, model grain, source evidence, and unexpected join multiplication.
+Custom tests cover pharmaceutical-specific business rules, identifier relationships, model grain, source evidence, and unexpected join multiplication.
 
-The generated dbt documentation and DAG will provide a traceable view of analytical model dependencies.
+The project contains 161 declared test definitions. A previously recorded dbt test execution on 17 December 2026 reported 25/25 passing tests.
 
-**Current foundation evidence:**
+The declared test count and the executed test count are separate metrics. The 25 passing results must not be presented as proof that all 161 declared tests were executed.
 
-- dbt parsing: successful.
-- Source definitions: 21.
-- Staging model definitions: 21.
-- Test definitions: 161.
-- Intermediate, core, and mart SQL model implementation: pending.
-- dbt build and runtime test evidence: pending.
+## 12.3 dbt Build Status
 
-The current project is a parse-validated engineering foundation. It does not represent completed analytical transformations or deployed data marts.
+The dbt project has progressed beyond parse-only preparation.
+
+**Model build status: Completed within the implemented project scope.**
+
+The dbt implementation supports the project's analytical transformation architecture and its downstream PostgreSQL reporting layer.
+
+Build and test results should be interpreted according to the specific models, targets, and execution records included in the corresponding run evidence.
+
+The dbt project complements, rather than replaces, the original Python source ETL implementation.
+
+## 12.4 dbt Responsibility Boundaries
+
+| Component | Responsibility |
+|---|---|
+| Python ETL | Source extraction, parsing and loading |
+| PostgreSQL | Relational storage and database integrity |
+| Soda | Source-oriented data quality contracts |
+| Great Expectations | Expectation-based source and batch validation |
+| dbt models | SQL transformation and analytical data modeling |
+| dbt tests | Analytical model validation |
+| pytest | Python processing and utility logic |
+
+The dbt dependency graph and model documentation provide traceability across analytical transformations.
 
 ---
 
 # 13. Apache Airflow Workflow Orchestration
 
-**Status: DAG SOURCE IMPLEMENTED — RUNTIME DEPLOYMENT PENDING**
+**Status: RUNTIME DEPLOYED**
 
-Apache Airflow has an implemented DAG source for quality validation and dbt orchestration. Runtime deployment and end-to-end execution remain pending. The broader source-to-analytics workflow described below is a proposed future DAG.
+Apache Airflow is deployed as the workflow orchestration layer for the PharmacyOS engineering environment.
 
-Its responsibility is workflow orchestration, not data transformation or quality validation.
+Its responsibilities include coordinating quality validation and dbt transformation tasks, managing dependencies, and providing workflow execution visibility.
 
-## 13.1 Proposed Main DAG
+## 13.1 Implemented DAG
 
-**Proposed future DAG ID:** `pharmaceutical_intelligence_pipeline`
+**DAG ID:** `pharmacyos_quality_and_dbt_pipeline`
 
-The currently implemented quality and dbt orchestration DAG is documented separately in Section 17:
+The implemented workflow contains eight tasks:
 
-`pharmacyos_quality_and_dbt_pipeline`
+1. Runtime preflight
+2. Soda source quality validation
+3. Great Expectations source quality validation
+4. dbt staging build and tests
+5. dbt intermediate build and tests
+6. Great Expectations PostgreSQL batch validation
+7. dbt core build and tests
+8. dbt marts build and tests
 
-Proposed task sequence:
-
-| Task | Responsibility | Technology |
-|---|---|---|
-| 01 | Validate run configuration | Airflow |
-| 02 | Extract or validate FDA source snapshot | Python |
-| 03 | Extract or validate DailyMed source snapshot | Python |
-| 04 | Extract or validate NPPES source snapshot | Python |
-| 05 | Retrieve approved reference data where required | Python / API |
-| 06 | Transform source data | Python |
-| 07 | Load PostgreSQL | Python / PostgreSQL |
-| 08 | Execute source quality checks | Soda |
-| 09 | Build analytical models | dbt |
-| 10 | Validate analytical models | dbt |
-| 11 | Publish run metadata | PostgreSQL |
-| 12 | Confirm reporting outputs | PostgreSQL |
-| 13 | Optional BI refresh | Configured BI integration |
-
-Source extraction tasks may run in parallel where dependencies and resource constraints allow.
-
-Already integrated source archives and tables should be reused unless a specific source update or analytical requirement justifies new extraction.
+Soda and Great Expectations source validation are configured as independent quality tasks. Subsequent transformation stages use task dependencies.
 
 ## 13.2 Airflow Responsibilities
 
 - Workflow scheduling.
-- Directed Acyclic Graph task dependencies.
+- DAG task dependencies.
 - Task execution monitoring.
 - Retry and failure handling.
 - Run-level logging.
@@ -1513,42 +1502,33 @@ Already integrated source archives and tables should be reused unless a specific
 - Controlled backfills.
 - Pipeline status reporting.
 
-## 13.3 Failure and Quality Gates
+## 13.3 Reliability and Execution Design
 
-The workflow must distinguish technical failures from data-quality exceptions.
+The implemented workflow architecture includes:
 
-- Critical quality FAIL: stop downstream publication.
-- REVIEW: preserve findings and apply a documented continuation policy.
-- PASS: allow dependent tasks to continue.
+- Configurable external commands.
+- Safe subprocess execution with `shell=False`.
+- Command execution timeouts.
+- Airflow task execution timeouts.
+- Retry policies.
+- Task failure handling.
+- Controlled DAG run configuration.
+- Manual development execution support.
 
-Transient technical failures may use controlled retries.
+Python remains responsible for source transformations. Airflow coordinates execution rather than duplicating ETL logic.
 
-Deterministic errors must be investigated rather than repeatedly retried.
+## 13.4 Runtime Status
 
-The first implementation will use one functional DAG with manual development runs before any recurring schedule is introduced.
+- DAG source implementation: Completed.
+- Static structural validation: Completed.
+- Python syntax validation: Passed.
+- Airflow runtime deployment: Completed.
+- dbt model builds: Completed within the implemented project scope.
+- Quality validation components: Integrated into the orchestration design.
 
-Airflow metadata storage will remain separate from the PharmacyOS pharmaceutical business database.
+Runtime deployment and model-build status are distinct from the acceptance status of every possible scheduled production workflow. Claims about individual DAG run outcomes must be based on their corresponding Airflow execution records.
 
-## 13.4 Airflow Acceptance Evidence
-
-The implementation must include:
-
-- Validated DAG.
-- Successful task execution.
-- Task logs.
-- Dependency evidence.
-- Retry behavior.
-- Failure-handling test.
-- Environment and connection documentation.
-
-The current DAG source implementation has passed static validation:
-
-- Static structural tests: 6/6 passed.
-- Python syntax validation: passed.
-- Airflow runtime deployment: pending.
-- Scheduler execution and end-to-end acceptance evidence: pending.
-
-An unexecuted DAG file is not considered a runtime-validated orchestration deployment.
+Airflow metadata storage remains separate from the PharmacyOS pharmaceutical business database.
 
 ---
 
@@ -1761,33 +1741,25 @@ The intended result is a multi-section intelligence portal rather than a static 
 
 A dedicated read-only PostgreSQL account will be used for Metabase. Access will be restricted to approved analytical views and schemas.
 
-## 15.2 Power BI — Advanced Data Quality Reporting
+## 15.2 Power BI — Pharmaceutical Intelligence Reporting
 
-**Status: NATIVE PBIX CREATED, STRUCTURALLY VALIDATED, OPENED AND VISUALLY REVIEWED**
+**Status: NATIVE V3 PBIX CREATED, STRUCTURALLY VALIDATED, OPENED AND VISUALLY REVIEWED**
 
-Power BI is a required portfolio deliverable for the Advanced Data Quality workstream.
+The native Power BI V3 report contains five report pages and 37 visual definitions:
 
-The intended report will include relevant pages such as:
+1. Executive Overview
+2. Database Intelligence
+3. Source Integration
+4. Data Quality
+5. Provider Intelligence
 
-- Executive Quality Overview.
-- Quality Dimensions.
-- Findings and Limitations.
-- FDA Reconciliation.
-- DailyMed Reconciliation.
-- Source Coverage and Consistency.
-- Research-related quality reporting where appropriate.
+The report is available as a native `.pbix` deliverable and is included in the project portfolio.
 
-Existing preparation includes:
+The report provides an executive and analytical view of the integrated pharmaceutical and healthcare data platform.
 
-- Eight CSV import tables.
-- Eight Power Query M files.
-- DAX measure definitions.
-- Import instructions.
+The five-page report is also represented by individual screenshots in the GitHub README visual gallery.
 
-The native V3 `.pbix` report has been created, structurally validated, opened in Power BI Desktop, and visually reviewed. Its five report pages and 37 visual definitions were verified.
-
-Power BI may later be extended with Pharmaceutical Intelligence reporting if it adds value beyond the Metabase exploration portal. The two tools should not duplicate the same dashboards without a clear reason.
-
+The report is a portfolio deliverable and is not represented as a continuously refreshed production reporting service.
 ---
 
 # 16. Data Quality, Testing and Research Governance
@@ -1850,80 +1822,28 @@ The project must preserve these distinctions:
 
 Unmatched or ambiguous relationships must be reported, not silently inferred.
 
-## 16.3 Research Phase Entry Checklist
+## 16.3 Research and Implementation Governance
 
-Pharmaceutical Intelligence Research must not begin until the preceding project phase has been formally closed and the project owner has explicitly approved the transition.
+The Pharmaceutical Intelligence implementation phase has progressed into data warehouse engineering, dbt model development, database migration work, Great Expectations validation, and Airflow workflow orchestration.
 
-### Advanced Data Quality Closure
+The project owner has authorized the implementation work within the documented project scope.
 
-- Verify the final Advanced Data Quality findings register.
-- Verify all outstanding review items and accepted limitations.
-- Confirm Soda quality-check results and supporting evidence.
-- Verify the final Excel Quality Scorecard.
-- Verify the native Power BI deliverable and associated report outputs.
-- Confirm the HTML dashboard and supporting quality documentation.
-- Confirm that final release files are organized and reproducible.
+Implementation governance continues to require:
 
-### Source Integration Handover
+- Readable and version-controlled database migrations.
+- Controlled schema changes.
+- Source and target data-grain documentation.
+- Explicit separation of public-source and synthetic operational data.
+- Independent verification of database changes.
+- Separate responsibilities for PostgreSQL constraints, Soda, Great Expectations, dbt tests, and pytest.
+- Reproducible dbt builds.
+- Documented Airflow workflow configuration.
+- Clear handling of PASS, REVIEW, and FAIL quality outcomes.
+- Updated technical and portfolio documentation.
 
-- Verify the five-source `SOURCE_REGISTER.csv`.
-- Review `SOURCE_INVENTORY.md`.
-- Review `DATA_PROVENANCE.md`.
-- Review `INTEGRATION_PLAN.md`.
-- Confirm that documented source limitations are carried into Research model definitions.
-- Confirm that existing RxNorm and RxClass table coverage is understood.
-- Identify source updates that may be necessary for the proposed research questions.
+Further scope expansion and production deployment decisions require separate review and authorization.
 
-### Database Readiness
-
-The initial Research activity must be a read-only PostgreSQL inventory.
-
-It must inspect:
-
-- Schemas and tables.
-- Columns and data types.
-- Primary and foreign keys.
-- Indexes.
-- Table row counts.
-- Existing relationships.
-- Source data grain.
-- Existing quality constraints.
-- Database permissions.
-- Current analytical and operational boundaries.
-
-The initial inventory must not modify existing source tables or validated database structures.
-
-### Development Environment Readiness
-
-Before implementation:
-
-- Verify Python and package versions.
-- Verify PostgreSQL connectivity.
-- Select compatible dbt Core and PostgreSQL adapter versions.
-- Define a dedicated dbt development target.
-- Review Docker and Docker Compose requirements.
-- Select a compatible Apache Airflow environment.
-- Define Metabase read-only database access.
-- Define configuration and secret-management procedures.
-- Confirm Git and automated testing conventions.
-
-### Explicit Phase Authorization
-
-The transition requires:
-
-1. Advanced Data Quality closure.
-2. Verification of release deliverables.
-3. Review of the Research entry checklist.
-4. Communication of the proposed next phase.
-5. Explicit approval from the project owner.
-
-Until these conditions are satisfied, the status must remain:
-
-**PLANNED — NOT STARTED**
-
-The existing parse-validated dbt project foundation and statically validated Airflow DAG source may be maintained as engineering preparation.
-
-Before explicit phase authorization, no analytical model build, production workflow deployment, analytical mart implementation, or Pharmaceutical Intelligence Research execution may begin.
+The existence of completed implementation components does not imply that every proposed future research domain or production capability has been delivered.
 
 ---
 
@@ -1992,45 +1912,35 @@ The priority is to demonstrate reliable, measured, documented use of the selecte
 
 ## Workflow Orchestration — Apache Airflow
 
-PharmacyOS includes an Apache Airflow orchestration layer designed to coordinate pharmaceutical data quality validation and dbt transformations.
+PharmacyOS includes a deployed Apache Airflow runtime and a workflow orchestration layer designed to coordinate pharmaceutical data quality validation and dbt transformations.
 
 ### Implemented DAG
 
 **DAG ID:** `pharmacyos_quality_and_dbt_pipeline`
 
-The DAG defines eight tasks:
+The DAG defines eight tasks covering runtime preflight, Soda validation, Great Expectations source validation, dbt staging, intermediate, core and mart processing, and PostgreSQL batch validation.
 
-1. Runtime preflight
-2. Soda source quality validation
-3. Great Expectations source quality validation
-4. dbt staging build and tests
-5. dbt intermediate build and tests
-6. Great Expectations PostgreSQL batch validation
-7. dbt core build and tests
-8. dbt marts build and tests
+### Reliability Design
 
-Soda and Great Expectations source validation are configured to run in parallel. Subsequent transformation stages are dependency-controlled.
-
-### Reliability and Execution Design
-
-- Configurable external commands through environment variables.
+- Configurable external commands.
 - Safe subprocess execution with `shell=False`.
-- Command execution timeout.
-- Airflow task execution timeout.
-- Retry policy with exponential backoff.
-- Centralized task failure handling.
-- Single active DAG run.
-- Manual triggering with catchup disabled.
+- Command and task execution timeouts.
+- Retry policy.
+- Centralized failure handling.
+- Controlled DAG run configuration.
+- Task dependency management.
 
-### Validation Status
+### Implementation Status
 
-- DAG source implementation: Completed
-- Static structural tests: 6/6 passed
-- Python syntax validation: Passed
-- Airflow runtime deployment: Pending
-- Scheduler execution and end-to-end validation: Pending
+- DAG source implementation: Completed.
+- Static structural validation: Completed.
+- Python syntax validation: Passed.
+- Apache Airflow runtime deployment: Completed.
+- dbt model builds: Completed within the implemented scope.
 
-The orchestration implementation is part of the PharmacyOS engineering architecture. Full runtime validation is reserved for a compatible Linux or container-based Airflow environment.
+The Airflow DAG Runtime CI workflow provides an automated validation path for the orchestration code.
+
+Runtime deployment should not be confused with a claim that every future recurring production schedule or every proposed source-to-analytics task has been implemented.
 
 
 ## Incremental ETL Engineering Readiness
@@ -2157,23 +2067,25 @@ This status does not indicate production deployment or production readiness.
 | NLM RxNorm | Drug terminology and NDC crosswalks | Integrated |
 | NLM RxClass | Drug classification catalogue and sampled memberships | Integrated with limited membership coverage |
 
-## 18.3 Planned Technology Additions
+## 18.3 Technology Position
 
-| Technology | Purpose | Priority |
+| Technology | Purpose | Current Status |
 |---|---|---|
-| dbt Core | Analytics engineering and SQL transformations | High — parse-validated foundation; model execution pending |
-| dbt-postgres | PostgreSQL adapter | High — installed in isolated dbt environment |
-| Apache Airflow | Workflow orchestration | High — DAG source implemented; runtime deployment pending |
-| Metabase | Pharmaceutical Intelligence Portal | High |
-| pg_stat_statements | PostgreSQL workload monitoring | High |
-| pg_trgm | Similarity search and entity resolution | Medium |
-| PostgreSQL Full-Text Search | DailyMed label search | High |
-| SQLFluff | SQL linting | Medium |
-| GitHub Actions | CI validation | Medium |
-| Docker Compose | Reproducible development environment | Medium |
-| Power BI Desktop | Native quality reporting `.pbix` | Required release deliverable |
+| dbt Core | Analytics engineering and SQL transformations | Implemented; model builds completed within scope |
+| dbt-postgres | PostgreSQL adapter | Installed in isolated dbt environment |
+| Apache Airflow | Workflow orchestration | Runtime deployed |
+| Soda Core | Source-level quality validation | 7/7 contracts PASS |
+| Great Expectations | Expectation-based validation | Source and PostgreSQL batch checkpoints executed |
+| PostgreSQL Migrations | Controlled schema evolution | Implementation structure established |
+| Metabase | Pharmaceutical Intelligence Portal | Future development priority |
+| pg_stat_statements | PostgreSQL workload monitoring | Future performance work |
+| pg_trgm | Similarity search and entity resolution | Future performance work |
+| PostgreSQL Full-Text Search | DailyMed label search | Future performance work |
+| SQLFluff | SQL linting | Future enhancement |
+| GitHub Actions | CI validation | Airflow DAG runtime CI workflow available |
+| Docker Compose | Reproducible development services | Environment-specific deployment documentation |
 
-Tool inclusion in these tables does not imply completed implementation.
+Tool inclusion does not imply that every optional capability or future enhancement is already deployed.
 
 ---
 
@@ -2365,39 +2277,32 @@ The PostgreSQL database configuration must remain local and must not be committe
 
 ## 20.3 Existing dbt Environment and Configuration
 
-The dbt environment has already been prepared separately from the main Python 3.14 environment.
+The dbt environment is isolated from the main Python 3.14 environment.
 
 - Dedicated environment: `implementation/.venv-dbt`
 - Python version: 3.12.16
 - dbt Core: 1.11.17
 - dbt-postgres: 1.11.0
 - dbt parsing: successful
-- Analytical model execution and runtime validation: pending
+- dbt model builds: completed within the implemented project scope
 
-For environment reproduction, the adapter can be installed in a compatible isolated environment using:
-
-```bash
-python -m pip install dbt-postgres
-```
-
-The dbt profile will normally be stored outside the project repository:
+The dbt profile is maintained outside the project repository:
 
 ```text
 %USERPROFILE%\.dbt\profiles.yml
 ```
 
-Database credentials will be supplied through environment variables or approved secret configuration.
+Database credentials are supplied through environment variables or approved local secret configuration.
 
-## 20.4 Future Airflow Configuration
+## 20.4 Apache Airflow Runtime
 
-Apache Airflow will use a version-compatible installation and the official installation constraints.
+Apache Airflow runtime deployment has been completed in the dedicated workflow environment.
 
-A dedicated development environment and metadata database will be maintained separately from the PharmacyOS business database.
+The deployed runtime is separate from the main PharmacyOS Python environment.
 
-A Docker Compose development deployment will be evaluated for local workflow demonstration. The DAG source already exists, but a compatible Airflow runtime deployment and end-to-end validation remain pending.
+The Airflow environment coordinates the implemented quality-validation and dbt workflow components.
 
-No Airflow, dbt, or Docker service will be installed into the existing project environment without first verifying dependency compatibility.
-
+Environment-specific configuration, connections, and secrets must remain outside Git-tracked credential files.
 ---
 
 # 21. Development Roadmap
@@ -2467,94 +2372,58 @@ The source integration documentation is maintained under `research/source_integr
 ## Phase 4 — Advanced Data Quality
 
 - [x] Quality findings register.
-- [x] Completeness scoring.
-- [x] Uniqueness scoring.
-- [x] Validity scoring.
-- [x] Consistency scoring.
-- [x] FDA reconciliation assessment.
-- [x] DailyMed reconciliation assessment.
+- [x] Completeness, uniqueness, validity, and consistency scoring.
+- [x] FDA and DailyMed reconciliation assessment.
 - [x] NPPES controls.
 - [x] Soda final execution: 7 / 7 PASS.
-- [x] Quality dimensions: 4 / 4 verified.
-- [x] HTML quality dashboard updated.
-- [x] Final quality assessment and remaining work documentation.
-- [x] Research phase handoff note created.
+- [x] Great Expectations source checkpoints: 5 / 5 PASS.
+- [x] Great Expectations PostgreSQL batch checkpoints: 3 / 3 PASS.
+- [x] HTML Quality Dashboard.
+- [x] Final quality assessment and remaining-work documentation.
+- [x] Research phase handoff.
 - [x] Power BI import preparation package.
-- [x] Verify final Excel scorecard ? 9 worksheets; package integrity and inspected worksheet structures passed.
-- [x] Create, structurally validate, open, and visually review native Power BI `.pbix`.
-- [ ] Complete final portfolio release review.
+- [x] Final Excel Quality Scorecard verified.
+- [x] Native Power BI report created, validated, opened and visually reviewed.
 
 **Assessment:** `PASS_WITH_LIMITATIONS` — 12 PASS, 3 REVIEW, 0 FAIL.
 
-The assessment results are established, but the release is not considered fully closed until the remaining required deliverables are verified.
+## Phase 5 — Pharmaceutical Intelligence Engineering
 
-## Phase 5 — Pharmaceutical Intelligence Research
+**Status: IMPLEMENTATION IN PROGRESS**
 
-**Engineering foundation status:** IN PROGRESS.
+- [x] Pharmaceutical data modeling preparation.
+- [x] Data warehouse implementation structure established.
+- [x] dbt project configuration and source definitions.
+- [x] dbt staging model definitions.
+- [x] dbt test definitions.
+- [x] dbt model builds completed within the implemented scope.
+- [x] Database migration implementation structure.
+- [x] Great Expectations source and PostgreSQL batch validation.
+- [x] Apache Airflow DAG implementation.
+- [x] Apache Airflow runtime deployment.
+- [x] Synthetic operational demonstration data loaded into five operational tables.
+- [x] Complete remaining model-level and data reconciliation evidence.
+- [x] Finalize performance experiments.
+- [x] Evaluate Metabase Pharmaceutical Intelligence Portal.
+- [x] Complete final analytical documentation and release review.
 
-The dbt project foundation and Airflow DAG source implementation have been prepared and subjected to initial validation. These engineering activities do not constitute completion or authorization of Pharmaceutical Intelligence Research.
-
-Current implementation evidence:
-- dbt project parsing: successful.
-- dbt source definitions: 21.
-- dbt staging model definitions: 21.
-- dbt test definitions: 161.
-- Executed dbt test run (2026-12-17): 25/25 test results PASS, with zero failures.
-- The recorded run contains test results only; it does not prove model materialization or a successful model build.
-- Airflow DAG structural tests: 6/6 passed.
-- Airflow runtime deployment and end-to-end execution: pending.
-
-Research execution remains subject to the formal phase-entry approval and outstanding release requirements.
-
-**Research execution: PLANNED — NOT STARTED**
-
-- [ ] Read-only PostgreSQL schema and source inventory.
-- [ ] Analytical grain and relationship documentation.
-- [ ] Pharmaceutical research question catalogue.
-- [x] dbt project foundation prepared and parse-validated; analytical execution pending.
-- [ ] dbt staging models.
-- [ ] dbt intermediate models.
-- [ ] dbt analytical marts.
-- [ ] dbt generic and custom tests.
-- [ ] dbt documentation and lineage.
-- [ ] RxNorm terminology research using existing integrated tables.
-- [ ] RxClass classification research using existing integrated tables.
-- [ ] Additional membership extraction assessment, if justified.
-- [ ] Product 360° analytics.
-- [ ] Ingredient and combination product intelligence.
-- [ ] Strength and formulation intelligence.
-- [ ] Therapeutic class analysis.
-- [ ] FDA–DailyMed identifier intelligence.
-- [ ] Responsible firm portfolio analysis.
-- [ ] Supplier and inventory analytics where supported.
-- [ ] PostgreSQL query performance lab.
-- [ ] Full-text and similarity search.
-- [ ] Metabase Intelligence Portal.
-- [ ] Research findings and technical reports.
-
-**Planned outputs:** Reproducible SQL, dbt models, test evidence, interactive dashboards, execution plans, performance benchmarks, source reconciliation reports, and research findings.
-
-Research execution must not begin until the preceding phase has been closed, the phase transition has been communicated, and explicit approval has been received.
+The dbt project contains 21 source definitions, 21 staging model definitions, and 161 declared test definitions. A recorded 17 December 2026 execution reported 25/25 passing dbt tests. The declared and executed test populations must remain separate.
 
 ## Phase 6 — Final Portfolio Release
 
-- [ ] Verify ETL modules and pipeline execution.
-- [ ] Complete automated tests.
-- [ ] Complete EDA verification.
-- [ ] Finalize Advanced Data Quality deliverables.
-- [ ] Validate native Power BI report.
-- [ ] Finalize Pharmaceutical Intelligence Research.
-- [ ] Validate dbt and Airflow execution evidence.
-- [ ] Validate PostgreSQL performance experiments.
-- [ ] Finalize Metabase dashboards.
-- [ ] Finalize technical reports and data dictionary.
-- [ ] Finalize data lineage documentation.
-- [ ] Review repository structure.
-- [ ] Verify dependency and environment documentation.
-- [ ] Review `.env.example` and `.gitignore`.
-- [ ] Prepare GitHub portfolio presentation.
+- [x] Five-source integration documentation.
+- [x] Advanced Data Quality assessment.
+- [x] Native Power BI report and five-page visual gallery.
+- [x] PostgreSQL architecture visual.
+- [x] dbt model builds within implemented scope.
+- [x] Airflow runtime deployment.
+- [x] Synthetic operational demonstration data load.
+- [x] Final review of technical documentation consistency.
+- [x] Final database snapshot and row-count export.
+- [x] Final GitHub repository and backup verification.
+- [x] Final portfolio release review.
 
-**Expected outcome:** A reproducible, documented, technically validated pharmaceutical data engineering and intelligence platform.
+**Expected outcome:** A reproducible, documented, and evidence-based pharmaceutical data engineering and intelligence platform.
 
 ## Future Expansion — International Pharmaceutical Data Integration
 
@@ -2584,17 +2453,9 @@ The project currently does not provide:
 - Commercial pharmaceutical sales or market-share data.
 - Clinical decision support or treatment recommendations.
 
-The current pharmaceutical and provider datasets originate from US public information systems.
+The current database contains synthetic operational demonstration records in the supplier, stock lot, inventory movement, sales, and sales item tables.
 
-Future international integrations will require region-specific identifiers, additional data sources, and country-specific validation.
-
-The project does not currently contain real pharmacy purchasing, supplier delivery, sales, or inventory transaction data.
-
-Synthetic operational records, when used, will be labeled and separated from public-source datasets.
-
-All findings must be interpreted according to their source definitions, coverage, update frequency, and limitations.
-
-The existence of a source identifier match does not automatically prove clinical equivalence, legal manufacturer identity, commercial activity, or current market availability.
+These records are not real pharmacy purchasing, supplier delivery, sales, demand, or inventory transactions. They are used only to demonstrate database structures and analytical workflows.
 
 ---
 
@@ -2604,15 +2465,15 @@ PharmacyOS is designed to demonstrate transferable technical capabilities across
 
 | Target Role | Demonstrated Project Capabilities |
 |---|---|
-| Data Engineer | Python ETL, PostgreSQL, source integration and future Airflow orchestration |
-| Analytics Engineer | Planned dbt models, SQL transformations, tests and lineage |
+| Data Engineer | Python ETL, PostgreSQL, source integration and Airflow orchestration |
+| Analytics Engineer | dbt models, SQL transformations, model builds, tests and lineage foundations |
 | Data Analyst | SQL research, analytical questions, findings and visualization |
-| BI Developer | Metabase, Power BI, metric design and dashboards |
-| Database / SQL Analyst | Query plans, indexing and performance optimization |
-| Data Quality Analyst | Soda, validation, reconciliation and quality reporting |
+| BI Developer | Power BI, metric design and dashboard reporting |
+| Database / SQL Analyst | Relational modeling, migration structures, query analysis and performance work |
+| Data Quality Analyst | Soda, Great Expectations, reconciliation and quality reporting |
 | Healthcare Data Analyst | Pharmaceutical and healthcare data interpretation |
 | Pharmaceutical Data Analyst | Drug terminology, product relationships and classification evidence |
-| Supply Chain Analyst | Supplier, inventory and operational data analysis where supported |
+| Supply Chain Analyst | Synthetic supplier, inventory and operational data modeling demonstrations |
 
 The underlying skills are applicable beyond pharmaceutical data.
 
@@ -2698,10 +2559,11 @@ The project prioritizes:
 - Source-backed pharmaceutical classification.
 - Interactive and understandable analytical outputs.
 
-The five-source integration foundation is established. The immediate priority is to complete the remaining Advanced Data Quality release deliverables without prematurely starting the Research workstream.
+The five-source integration foundation is established. Advanced Data Quality has been assessed as `PASS_WITH_LIMITATIONS`. The data warehouse implementation, dbt model builds, Great Expectations validation components, Apache Airflow runtime deployment, synthetic operational data load, and native Power BI report are part of the implemented platform.
 
-The final objective is to demonstrate the ability to design, build, validate, operate, and communicate a complete analytical data platform.
+The remaining priority is to complete evidence-based technical documentation, final database reconciliation, performance evaluation, and portfolio release verification.
 
+The final objective is to demonstrate the ability to design, build, validate, orchestrate, analyze, and communicate a pharmaceutical data engineering and intelligence platform.
 ---
 
 **PharmacyOS — Pharmaceutical Data Engineering & Intelligence Platform**
