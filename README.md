@@ -132,11 +132,11 @@ Python remains responsible for source extraction and loading. Airflow orchestrat
 
 ## Business Intelligence
 
-The native Power BI report is available for download:
+The native PharmacyOS Power BI Dashboard is available for download:
 
-[**Download the Power BI Dashboard — PharmacyOS_Intelligence_Dashboard.v3**](https://github.com/cigdemsehitoglu/PharmacyOS/raw/refs/heads/main/implementation/visualization/power_bi/PharmacyOS_Intelligence_Dashboard.v3.pbix)
+[**Download the PharmacyOS Intelligence Dashboard**](https://github.com/cigdemsehitoglu/PharmacyOS/raw/refs/heads/main/implementation/visualization/power_bi/PharmacyOS_Intelligence_Dashboard.v3.pbix)
 
-The V3 package passed structural readability checks and opened in Power BI Desktop. It contains five report pages and 37 visual definitions:
+The interactive Power BI dashboard was opened and reviewed in Power BI Desktop. It contains five analytical report pages and 37 visual definitions:
 
 1. Executive Overview
 2. Database Intelligence
@@ -144,8 +144,7 @@ The V3 package passed structural readability checks and opened in Power BI Deskt
 4. Data Quality
 5. Provider Intelligence
 
-The report is a portfolio deliverable, not evidence of a continuously refreshed production reporting service.
-
+The dashboard is a portfolio deliverable and is not represented as a continuously refreshed production reporting service.
 
 ## Visual Gallery
 
