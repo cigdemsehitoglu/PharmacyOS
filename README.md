@@ -78,33 +78,30 @@ The report is a portfolio deliverable, not evidence of a live-refresh production
 
 ### Database Architecture
 
-The entity-relationship diagrams illustrate the integrated database structure and the provider data domain.
+[![PharmacyOS Database Architecture](reports/final/figures/pharmacyos_erd_overview.png)](reports/final/figures/pharmacyos_erd_overview.png)
 
-![PharmacyOS database ERD overview](reports/final/figures/pharmacyos_erd_overview.png)
+### Power BI Dashboard
 
-![NPPES provider data model](reports/final/figures/pharmacyos_erd_nppes.png)
+**1. Executive Overview**
 
-### Pharmaceutical Product Analytics
+[![Executive Overview](implementation/visualization/power_bi/screenshots/Executive%20Overview.png)](implementation/visualization/power_bi/screenshots/Executive%20Overview.png)
 
-EDA outputs summarize active ingredient and dosage form distributions across the integrated pharmaceutical product data.
+**2. Database Intelligence**
 
-![Top active ingredients](reports/final/figures/top_active_ingredients.png)
+[![Database Intelligence](implementation/visualization/power_bi/screenshots/Database%20Intelligence.png)](implementation/visualization/power_bi/screenshots/Database%20Intelligence.png)
 
-![Dosage form distribution](reports/final/figures/top_dosage_forms.png)
+**3. Source Integration**
 
-### Source Coverage and Data Quality
+[![Source Integration](implementation/visualization/power_bi/screenshots/Source%20Integration.png)](implementation/visualization/power_bi/screenshots/Source%20Integration.png)
 
-These figures illustrate DailyMed product coverage and package identifier quality checks.
+**4. Data Quality**
 
-![DailyMed product coverage](reports/final/figures/dailymed_product_coverage.png)
+[![Data Quality](implementation/visualization/power_bi/screenshots/Data%20Quality.png)](implementation/visualization/power_bi/screenshots/Data%20Quality.png)
 
-![Package identifier quality](reports/final/figures/package_identifier_quality.png)
+**5. Provider Intelligence**
 
-These figures illustrate DailyMed product coverage and package identifier quality checks.
+[![Provider Intelligence](implementation/visualization/power_bi/screenshots/Provider%20Intelligence.png)](implementation/visualization/power_bi/screenshots/Provider%20Intelligence.png)
 
-![DailyMed product coverage](reports/final/figures/dailymed_product_coverage.png)
-
-![Package identifier quality](reports/final/figures/package_identifier_quality.png)
 ## Technology
 
 **Python · Pandas · PostgreSQL · SQL · Soda · Great Expectations · dbt Core · Apache Airflow · pytest · Power BI Desktop · Jupyter Notebook · Git**
