@@ -1,0 +1,24 @@
+﻿domain,entity,existing_table,grain,candidate_key,source_system,layer,status,notes
+Pharmaceutical,Drug Product,products,One FDA-listed drug product,product_id,FDA openFDA / NDC,core,EXISTING,Historical inventory: 136485 rows; verify current baseline.
+Pharmaceutical,Drug Package,product_packages,One package belonging to a drug product,package_id,FDA NDC,core,EXISTING,Historical inventory: 257248 rows; verify current baseline.
+Pharmaceutical,Product Ingredient,drug_ingredients,One product-ingredient-strength association,ingredient_id,FDA Drug Product Data,core,EXISTING,Historical inventory: 218460 rows; canonical identity unresolved.
+DailyMed,SPL Label,dailymed_labels,One SPL set identifier,set_id,DailyMed SPL,core,EXISTING,Historical inventory: 303 rows; verify current baseline.
+DailyMed,Label Product Association,dailymed_label_products,One SPL label-product association,label_product_id,DailyMed SPL / FDA NDC,core,EXISTING,Historical inventory: 426 rows; preserve evidence semantics.
+Provider,Healthcare Provider,nppes_providers,One NPI provider record,provider_id,CMS NPPES,core,EXISTING,Historical inventory: 112753 rows; verify current baseline.
+Provider,Provider Taxonomy,nppes_provider_taxonomies,One provider-taxonomy association,taxonomy_id,CMS NPPES,core,EXISTING,Historical inventory: 187237 rows; verify current baseline.
+RxNorm,RxNorm Concept,rxnorm_concepts,One RxNorm concept identified by RXCUI,rxcui,NLM RxNorm,core,EXISTING,Historical inventory: 83087 rows.
+RxNorm,RxNorm Atom,rxnorm_atoms,One source terminology atom,rxaui,NLM RxNorm,core,EXISTING,Historical inventory: 248232 rows; RXAUI is not RXCUI.
+RxNorm,RxNorm Attribute,rxnorm_attributes,One source attribute record,attribute_id,NLM RxNorm,core,EXISTING,Historical inventory: 3391518 rows.
+RxNorm,RxNorm Relationship,rxnorm_relationships,One source terminology relationship assertion,relationship_id,NLM RxNorm,core,EXISTING,Historical inventory: 2600682 rows; endpoint integrity requires validation.
+RxNorm,RxNorm NDC Assertion,rxnorm_ndc_crosswalk,One source NDC assertion,ndc_assertion_id,NLM RxNorm,core,EXISTING,Historical inventory: 444348 rows; source assertion is not clinical confirmation.
+Reconciliation,FDA Package RxNorm Crosswalk,rxnorm_fda_package_crosswalk,One package-NDC assertion match,crosswalk_id,PharmacyOS reconciliation,intermediate,EXISTING,Historical inventory: 336580 rows; revalidate against current database.
+Supply Chain,Supplier,suppliers,One supplier master record,supplier_id,Internal master data,core,EXISTING_EMPTY,Historical inventory: zero rows; keep separate from manufacturer.
+Pharmaceutical,Canonical Ingredient Concept,,One governed canonical ingredient concept,,Reviewed source mappings,core,PROPOSED,Blocked pending ingredient identity review.
+Pharmaceutical,Product Ingredient Bridge,,One product-canonical ingredient-strength association,,FDA product ingredients plus approved mappings,core,PROPOSED,Blocked pending canonical ingredient identity.
+DailyMed,Product Label Evidence,,One product-label evidence assertion,,DailyMed SPL and FDA NDC,intermediate,PROPOSED,"Define provenance, matching method, rule version and status."
+Organization,Organization,,One governed organization identity,,FDA and other reviewed sources,core,PROPOSED,Manufacturer identity and roles require design.
+Organization,Organization Role,,One organization-role association,,Reviewed source assertions,core,PROPOSED,Do not conflate manufacturer and supplier.
+RxClass,RxClass Classification,,One source classification record,,NLM RxClass,staging / intermediate,PROPOSED,Coverage and source grain must be verified before physical design.
+Pharmacy Operations,Prescription,,One prescription lifecycle record,,Future pharmacy operational source,core,FUTURE_SCOPE,Requires separate operational and privacy design.
+Pharmacy Operations,Purchase Order,,One purchase order,,Future pharmacy operational source,core,FUTURE_SCOPE,Requires workflow and source validation.
+Pharmacy Operations,Cash Register Session,,One cash register session,,Future pharmacy operational source,core,FUTURE_SCOPE,Requires operational requirements and access controls.

@@ -1,0 +1,33 @@
+{
+  "name": "PharmacyOS Professional",
+  "dataColors": [
+    "#2563EB",
+    "#0F766E",
+    "#7C3AED",
+    "#D97706",
+    "#0891B2",
+    "#64748B",
+    "#DC2626",
+    "#65A30D"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#172033",
+  "tableAccent": "#2563EB",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 12,
+            "color": {
+              "solid": {
+                "color": "#172033"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

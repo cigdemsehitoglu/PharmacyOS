@@ -1,0 +1,23 @@
+dataset: "pharmacyos/pharmacyos/public/nppes_provider_taxonomies"
+
+checks:
+  - schema:
+      allow_extra_columns: false
+      allow_other_column_order: true
+  - row_count:
+
+columns:
+  - name: "taxonomy_id"
+    checks:
+      - missing:
+      - duplicate:
+  - name: "npi"
+    checks:
+      - missing:
+      - invalid:
+          valid_reference_data:
+            dataset: "pharmacyos/pharmacyos/public/nppes_providers"
+            column: "npi"
+  - name: "taxonomy_code"
+  - name: "is_primary_taxonomy"
+  - name: "created_at"

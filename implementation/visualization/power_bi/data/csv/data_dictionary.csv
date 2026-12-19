@@ -1,0 +1,42 @@
+﻿dataset,field_name,description
+executive_kpis.csv,metric_id,Stable KPI identifier.
+executive_kpis.csv,metric_name,Human-readable KPI name.
+executive_kpis.csv,metric_value,Numeric KPI value.
+executive_kpis.csv,unit,Unit of measurement.
+executive_kpis.csv,snapshot_date,Date of the underlying snapshot or evidence.
+source_inventory.csv,source_name,Source system name.
+source_inventory.csv,provider,Official source organization.
+source_inventory.csv,domain,Business / data domain.
+source_inventory.csv,implementation_status,Project source registry implementation status.
+source_inventory.csv,primary_tables,Related PostgreSQL tables.
+source_inventory.csv,key_volume,Selected observed volume evidence.
+source_inventory.csv,scope_note,Important scope limitations and reconciliation notes.
+source_inventory.csv,snapshot_date,Database baseline date.
+table_row_counts.csv,table_name,Public PostgreSQL table name.
+table_row_counts.csv,row_count,Observed row count.
+table_row_counts.csv,table_group,Reference/source data or operational tables empty in this baseline.
+table_row_counts.csv,snapshot_date,Database baseline date.
+data_quality_summary.csv,framework,Quality framework or control group.
+data_quality_summary.csv,total_checks,Number of checks represented by the evidence.
+data_quality_summary.csv,passed_checks,Passing check count.
+data_quality_summary.csv,review_checks,Review check count.
+data_quality_summary.csv,failed_checks,Failing check count.
+data_quality_summary.csv,overall_status,Reported overall result.
+data_quality_summary.csv,checkpoint_count,Checkpoint count where applicable; blank when not applicable.
+data_quality_summary.csv,passed_checkpoints,Passed checkpoint count; blank when not applicable.
+data_quality_summary.csv,evidence_date,Date of the evidence report.
+data_quality_summary.csv,evidence_reference,Supporting report identifier.
+data_quality_evidence.csv,framework,Quality framework.
+data_quality_evidence.csv,evidence_item,"Contract, source group, review item or batch checkpoint."
+data_quality_evidence.csv,item_type,Evidence item classification.
+data_quality_evidence.csv,status,Reported status.
+data_quality_evidence.csv,evidence_date,Evidence date.
+data_quality_evidence.csv,evidence_reference,Supporting report identifier.
+data_quality_evidence.csv,observed_note,Short evidence interpretation.
+data_quality_findings.csv,finding_id,Stable finding identifier.
+data_quality_findings.csv,source,Associated source system.
+data_quality_findings.csv,finding_name,Description of the finding.
+data_quality_findings.csv,observed_value,Observed numeric value.
+data_quality_findings.csv,unit,Unit of measurement.
+data_quality_findings.csv,status,PASS or REVIEW.
+data_quality_findings.csv,note,Interpretation / scope note.

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PharmacyOS | Advanced Data Quality</title>
+<style>
+body {font-family:Segoe UI,Arial,sans-serif;background:#f4f7fb;color:#1f2937;margin:0}
+header {background:#17365d;color:white;padding:28px 5%}
+main {max-width:1400px;margin:25px auto;padding:0 22px}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card {background:white;padding:18px;border:1px solid #e2e8f0;border-radius:10px}
+.score {font-size:28px;font-weight:bold;color:#17365d}
+h2 {color:#17365d;margin-top:30px}
+table {border-collapse:collapse;width:100%;background:white;font-size:13px}
+th,td {padding:10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+th {background:#eaf1f8;color:#17365d}
+.wrap {overflow-x:auto;border-radius:9px}
+footer {text-align:center;color:#65748b;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>PharmacyOS — Advanced Data Quality</h1>
+<p>Final evidence-based assessment · 15 December 2026</p>
+</header>
+<main>
+<div class="grid">
+<div class="card"><h3>Overall assessment</h3><div class="score">PASS WITH LIMITATIONS</div></div>
+<div class="card"><h3>PASS findings</h3><div class="score">12</div></div>
+<div class="card"><h3>REVIEW findings</h3><div class="score">3</div></div>
+<div class="card"><h3>Soda contracts</h3><div class="score">7 / 7</div></div>
+</div>
+
+<h2>Quality dimensions</h2>
+<div class="grid"><div class="card">
+            <h3>Completeness</h3>
+            <div class="score">99.9984%</div>
+            <p>Tested: 2,158,192 |
+            Exceptions: 35</p>
+            </div><div class="card">
+            <h3>Uniqueness</h3>
+            <div class="score">100.0000%</div>
+            <p>Tested: 912,912 |
+            Exceptions: 0</p>
+            </div><div class="card">
+            <h3>Validity</h3>
+            <div class="score">100.0000%</div>
+            <p>Tested: 112,753 |
+            Exceptions: 0</p>
+            </div><div class="card">
+            <h3>Consistency</h3>
+            <div class="score">100.0000%</div>
+            <p>Tested: 663,797 |
+            Exceptions: 0</p>
+            </div></div>
+
+<h2>Final findings</h2>
+<div class="wrap"><table>
+<thead><tr><th>ID</th><th>Area</th><th>Finding</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody><tr><td>DM-001</td><td>DailyMed</td><td>Source archive label identity</td><td>PASS</td><td>303/303 labels identified in the source archive; duplicate set_id=0; duplicate document_id=0.</td></tr><tr><td>DM-002</td><td>DailyMed</td><td>Label-product relationship integrity</td><td>PASS</td><td>426/426 links reference existing labels and FDA products; 426/426 NDC comparisons match; no missing relationships.</td></tr><tr><td>DM-003</td><td>DailyMed</td><td>Labels without product links</td><td>REVIEW</td><td>6/6 source XMLs located and parsed. 14 NDC occurrences across the six labels have no exact FDA product/package match in the December 11, 2026 snapshot.</td></tr><tr><td>DM-004</td><td>DailyMed</td><td>Labels with multiple product links</td><td>PASS</td><td>70/70 source XMLs and SPL ZIPs validated; 70 multi-product labels and 199 product relationships reviewed. Product-set differences=0; invalid relationship rows=0.</td></tr><tr><td>DM-005</td><td>DailyMed</td><td>NDCs associated with multiple labels</td><td>PASS</td><td>2 NDCs linked to multiple labels. All 4 corresponding source XML records confirm the NDC-label relationships; zero parse errors.</td></tr><tr><td>DM-006</td><td>DailyMed</td><td>Missing label titles</td><td>REVIEW</td><td>19/19 source XMLs located and parsed. 15 documents have no direct document/title element; 4 have an empty title element. All 19 database titles are NULL.</td></tr><tr><td>DM-007</td><td>DailyMed</td><td>Package/product NDC comparison</td><td>PASS</td><td>426/426 DailyMed relationship rows match FDA product NDCs exactly across 424 distinct NDCs and 297 linked labels. Zero relationship mismatches and zero missing product references. Historical 229+68=297 represents the linked-label population.</td></tr><tr><td>FDA-001</td><td>FDA</td><td>Final batch-first product reconciliation</td><td>PASS</td><td>136,485/136,485 database products matched the final batch-first source policy; unexplained=0; missing=0; field differences=0 under this comparison.</td></tr><tr><td>FDA-002</td><td>FDA</td><td>Package reconciliation</td><td>PASS</td><td>257,248/257,248 package matches.</td></tr><tr><td>FDA-003</td><td>FDA</td><td>Database-only ingredient keys</td><td>REVIEW</td><td>158 database-only ingredient keys were not found in the available raw FDA source occurrences. No destructive cleanup was performed.</td></tr><tr><td>FDA-004</td><td>FDA</td><td>Previously reported 14-field product mismatch</td><td>PASS</td><td>Final batch-first reconciliation matched 136,485/136,485 database products; unexplained=0; missing=0; field differences=0. Earlier comparisons used different source-variant and cross-NDC signature matching rules.</td></tr><tr><td>FDA-005</td><td>FDA</td><td>Duplicate and conflicting source NDC variants</td><td>PASS</td><td>138,921 source product records; 136,485 unique NDCs; 2,436 excess duplicate occurrences across 1,902 duplicated NDC groups; 1,818 NDCs repeated across batches; 1,902 conflicting source signatures. Database matches final batch policy for 136,485/136,485 products; unexplained=0.</td></tr><tr><td>NP-001</td><td>NPPES</td><td>Provider NPI and primary-key integrity</td><td>PASS</td><td>112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique.</td></tr><tr><td>NP-002</td><td>NPPES</td><td>Taxonomy relationship integrity</td><td>PASS</td><td>187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0.</td></tr><tr><td>NP-003</td><td>NPPES</td><td>Primary taxonomy flag consistency</td><td>PASS</td><td>The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0. The remaining 2,303 NPIs each have exactly one Y across all 15 source taxonomy slots, and that primary code is outside the pharmacy taxonomy subset.</td></tr></tbody>
+</table></div>
+
+<h2>Project phase status</h2>
+<div class="wrap"><table>
+<thead><tr><th>Phase</th><th>Status</th><th>Result</th></tr></thead>
+<tbody><tr><td>FDA Data Quality</td><td>REVIEW</td><td>4 PASS / 1 REVIEW. FDA-003 retains 158 database-only ingredient provenance keys; FDA-004 and FDA-005 are reconciled.</td></tr><tr><td>DailyMed Reconciliation</td><td>REVIEW</td><td>5 PASS / 2 REVIEW / 0 FAIL. DM-003 source coverage and DM-006 source title limitations remain.</td></tr><tr><td>NPPES Data Quality</td><td>PASS</td><td>13/13 NPPES controls PASS; primary taxonomy source resolution completed.</td></tr><tr><td>Cross-Dataset Reconciliation</td><td>REVIEW</td><td>9 PASS / 3 REVIEW / 0 FAIL. The NPPES primary taxonomy consistency review is resolved. Three DailyMed-related review items remain. Aggregate counts overlap with source-specific findings.</td></tr><tr><td>Soda Quality Contracts</td><td>PASS</td><td>7/7 contracts passed the latest final verification run. Prior check-level execution evidence records 50/50 PASS.</td></tr><tr><td>Quality Scoring</td><td>PASS_WITH_LIMITATIONS</td><td>Four structural dimensions recalculated from evidence: Completeness 99.9984%; Uniqueness 100.0000%; Validity 100.0000%; Consistency 100.0000%. Three source/provenance REVIEW limitations remain.</td></tr><tr><td>Quality Reports &amp; Dashboard</td><td>IN_PROGRESS</td><td>HTML dashboard exists and final Excel scorecard is prepared. Power BI PBIX has not yet been verified in the project directory.</td></tr></tbody>
+</table></div>
+
+<h2>Outstanding source limitations</h2>
+<div class="card">
+<p><b>FDA-003:</b> 158 database-only ingredient keys lack confirmed source provenance.</p>
+<p><b>DM-003:</b> Six DailyMed labels have no product links in the checked FDA snapshot.</p>
+<p><b>DM-006:</b> Nineteen labels have no usable direct source title.</p>
+<p>These limitations are retained transparently. No unsupported associations are created.</p>
+</div>
+</main>
+<footer>PharmacyOS · Generated 2026-12-15 19:49</footer>
+</body>
+</html>

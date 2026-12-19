@@ -1,0 +1,13 @@
+﻿entity,layer,grain,purpose
+pharmacies,core,One record per pharmacy,Pharmacy identity and operational ownership
+pharmacy_staff,core,One record per staff member,Staff identity and role assignment
+prescriptions,core,One record per prescription,Prescription lifecycle and dispensing workflow
+prescription_items,core,One record per prescribed product line,"Product, quantity and dosage instructions"
+customers,core,One record per customer,Customer identity and transaction linkage
+suppliers,core,One record per supplier,Supplier identity and procurement linkage
+purchase_orders,core,One record per purchase order,Procurement workflow
+purchase_order_items,core,One record per purchase order line,Ordered pharmaceutical products and quantities
+returns,core,One record per return transaction,Customer and supplier return management
+pharmacy_shifts,core,One record per pharmacy staff shift,Operational scheduling and shift tracking
+cash_register_sessions,core,One record per cash register session,Cash reconciliation and payment control
+pharmacy_operations_mart,marts,One record per defined operational reporting period,"Sales, procurement, stock and workflow analytics"

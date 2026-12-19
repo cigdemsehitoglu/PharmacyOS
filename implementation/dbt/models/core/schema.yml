@@ -1,0 +1,164 @@
+version: 2
+
+models:
+  - name: dim_drug_product
+    description: >
+      One row per FDA-listed drug product. Preserves source product identifiers,
+      NDC, descriptive attributes, manufacturer text, and marketing dates.
+      Manufacturer text is not treated as a conformed organization identity.
+    columns:
+      - name: product_id
+        description: Source product key and dimension grain.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_drug_package
+    description: >
+      One row per drug package. Retains the parent product key and source
+      package NDC; package identity is not collapsed into product identity.
+    columns:
+      - name: package_id
+        description: Source package key and dimension grain.
+        data_tests:
+          - not_null
+          - unique
+      - name: product_id
+        description: Parent product identifier.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug_product')
+                field: product_id
+
+  - name: dim_spl_label
+    description: >
+      One row per DailyMed SPL set identifier. Missing titles are retained as
+      source evidence and are not synthesized.
+    columns:
+      - name: set_id
+        description: DailyMed SPL set identifier and dimension grain.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_rxnorm_concept
+    description: >
+      One row per RxNorm RXCUI. Atom and attribute rows are aggregated to
+      concept-level summaries so the concept grain is preserved. Multiple
+      preferred atom-term candidates are retained rather than arbitrarily
+      selecting a single display term.
+    columns:
+      - name: rxcui
+        description: RxNorm concept identifier and dimension grain.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_healthcare_provider
+    description: >
+      One row per NPPES provider record. NPI and the source provider-level
+      taxonomy fields are preserved without inferring missing primary
+      taxonomy associations.
+    columns:
+      - name: provider_id
+        description: PharmacyOS provider record key and dimension grain.
+        data_tests:
+          - not_null
+          - unique
+      - name: npi
+        description: National Provider Identifier.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: bridge_product_label
+    description: >
+      One row per DailyMed label-product relationship. Exact NDC comparison
+      and document_id-to-product_spl_id comparison remain separate evidence
+      dimensions; neither is presented as clinical confirmation.
+    columns:
+      - name: label_product_id
+        description: Source label-product relationship key and bridge grain.
+        data_tests:
+          - not_null
+          - unique
+      - name: set_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_spl_label')
+                field: set_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug_product')
+                field: product_id
+
+  - name: bridge_package_rxnorm
+    description: >
+      One row per FDA package-to-RxNorm crosswalk assertion. Raw and
+      normalized NDC values, source, method, status, and release evidence
+      are retained without treating the source assertion as clinical
+      confirmation.
+    columns:
+      - name: crosswalk_id
+        description: Crosswalk assertion key and bridge grain.
+        data_tests:
+          - not_null
+          - unique
+      - name: package_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug_package')
+                field: package_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug_product')
+                field: product_id
+      - name: rxcui
+        description: RxNorm concept referenced by the crosswalk assertion.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_rxnorm_concept')
+                field: rxcui
+
+  - name: bridge_provider_taxonomy
+    description: >
+      One row per NPI-taxonomy association. The source primary flag is
+      preserved. Providers without a primary association remain visible;
+      no primary taxonomy is inferred.
+    columns:
+      - name: taxonomy_id
+        description: Source provider-taxonomy association identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: provider_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_healthcare_provider')
+                field: provider_id
+      - name: npi
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_healthcare_provider')
+                field: npi
+      - name: taxonomy_code
+        data_tests:
+          - not_null

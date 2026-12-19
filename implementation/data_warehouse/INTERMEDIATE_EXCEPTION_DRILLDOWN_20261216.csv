@@ -1,0 +1,9 @@
+﻿category,count,expiration_before_received,metric,negative_on_hand,negative_received,negative_unit_price,nonpositive_quantity,null_line_total,null_movement_date,null_movement_type,null_product_id,null_quantity,null_quantity_change,null_supplier_id,null_unit_price,provider_count
+EXACT_PRIMARY_MATCH,,,provider_taxonomy_categories,,,,,,,,,,,,,110450
+NO_PRIMARY_ASSOCIATION,,,provider_taxonomy_categories,,,,,,,,,,,,,2303
+,0,,sales_line_lot_product_mismatch,,,,,,,,,,,,,
+,,,sales_line_null_or_nonpositive_values,,,0,0,0,,,,0,,,0,
+,,0,stock_lot_anomalies,0,0,,,,,,0,,,0,,
+,0,,inventory_movement_lot_product_mismatch,,,,,,,,,,,,,
+,0,,inventory_movement_sale_missing,,,,,,,,,,,,,
+,,,inventory_movement_null_fields,,,,,,0,0,,,0,,,

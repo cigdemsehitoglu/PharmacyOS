@@ -1,0 +1,19 @@
+﻿layer,model_name,grain,source_relations,materialization_candidate,purpose,key_tests,implementation_status
+staging,stg_fda_products,One source FDA product record,products,VIEW,Standardize FDA product attributes,"Schema, source key, raw identifier preservation",READY_FOR_DESIGN
+staging,stg_fda_packages,One source FDA package record,product_packages,VIEW,Standardize package identifiers,"Package key, product reference, package NDC format",READY_FOR_DESIGN
+staging,stg_fda_ingredients,One source product-ingredient record,drug_ingredients,VIEW,Preserve ingredient and strength source values,"Ingredient key, product reference, source completeness",READY_FOR_DESIGN
+staging,stg_dailymed_labels,One SPL label,dailymed_labels,VIEW,Standardize SPL metadata,"Set ID, document metadata, publication date",READY_FOR_DESIGN
+staging,stg_dailymed_label_products,One label-product association,dailymed_label_products,VIEW,Preserve source relationship identifiers,"Relationship key, label reference, product reference",READY_FOR_DESIGN
+staging,stg_rxnorm_concepts,One RXCUI concept,rxnorm_concepts,VIEW,Prepare terminology concepts,"RXCUI uniqueness, release date, required attributes",READY_FOR_DESIGN
+staging,stg_rxnorm_atoms,One RXAUI atom,rxnorm_atoms,VIEW,Prepare terminology atoms,"RXAUI uniqueness, RXCUI reference, vocabulary source",READY_FOR_DESIGN
+staging,stg_rxnorm_attributes,One source attribute record,rxnorm_attributes,VIEW,Preserve source attribute evidence,"Attribute key, source hash, release information",READY_FOR_DESIGN
+staging,stg_rxnorm_relationships,One terminology relationship assertion,rxnorm_relationships,VIEW,Preserve relationship endpoints and semantics,"Relationship key, endpoint validity, source release",READY_FOR_DESIGN
+staging,stg_rxnorm_ndc_assertions,One RxNorm NDC assertion,rxnorm_ndc_crosswalk,VIEW,Preserve raw and normalized NDC evidence,"Assertion key, attribute reference, RXCUI reference",READY_FOR_DESIGN
+staging,stg_nppes_providers,One NPI provider,nppes_providers,VIEW,Standardize provider attributes,"Provider key, NPI uniqueness, entity type",READY_FOR_DESIGN
+staging,stg_nppes_provider_taxonomies,One NPI-taxonomy association,nppes_provider_taxonomies,VIEW,Preserve multiple taxonomy assignments,"Taxonomy key, NPI reference, taxonomy code",READY_FOR_DESIGN
+intermediate,int_product_package,One product-package association,stg_fda_products + stg_fda_packages,VIEW,Prepare package-level product analytical relationships,"Package-product consistency, NDC hierarchy",READY_FOR_DESIGN
+intermediate,int_product_ingredient,One product-ingredient-strength association,stg_fda_products + stg_fda_ingredients,VIEW,Prepare product composition and ingredient coverage,"Combination composition, strength completeness",READY_FOR_DESIGN
+intermediate,int_dailymed_relationship_evidence,One label-product evidence record,stg_dailymed_labels + stg_dailymed_label_products + stg_fda_products,VIEW,Classify NDC and SPL identifier corroboration,"Exact NDC, evidence class, relationship status",READY_FOR_DESIGN
+intermediate,int_rxnorm_package_matches,One package-assertion match,stg_fda_packages + stg_rxnorm_ndc_assertions + rxnorm_fda_package_crosswalk,VIEW,Prepare package-to-RxNorm reconciliation,"Package-product identity, assertion reference, match evidence",READY_FOR_DESIGN
+intermediate,int_ingredient_rxnorm_candidates,One ingredient-name candidate,stg_fda_ingredients + stg_rxnorm_atoms,VIEW,Prepare source-aware ingredient identity candidates,"Candidate cardinality, RXCUI, vocabulary and atom type",BLOCKED_ON_REVIEW
+intermediate,int_provider_taxonomy,One provider-taxonomy association,stg_nppes_providers + stg_nppes_provider_taxonomies,VIEW,Prepare provider classification and primary taxonomy checks,"NPI consistency, primary taxonomy consistency",READY_FOR_DESIGN

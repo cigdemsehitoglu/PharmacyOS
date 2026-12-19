@@ -1,0 +1,136 @@
+name: PharmacyOS Airflow DAG Runtime CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pharmacyos-airflow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  airflow-dag-runtime:
+    name: Airflow 3.4.1 DAG Runtime Smoke Test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    env:
+      AIRFLOW_VERSION: "3.4.1"
+      AIRFLOW_HOME: ${{ runner.temp }}/pharmacyos-airflow-home
+
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/implementation/orchestration/airflow/dags
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+
+      PHARMACYOS_PROJECT_ROOT: ${{ github.workspace }}
+
+      PHARMACYOS_SODA_CONTRACTS_COMMAND: >-
+        python -c "print('CI_STUB_SODA_SOURCE_QUALITY_PASS')"
+
+      PHARMACYOS_GX_SOURCE_COMMAND: >-
+        python -c "print('CI_STUB_GX_SOURCE_QUALITY_PASS')"
+
+      PHARMACYOS_DBT_STAGING_COMMAND: >-
+        python -c "print('CI_STUB_DBT_STAGING_PASS')"
+
+      PHARMACYOS_DBT_INTERMEDIATE_COMMAND: >-
+        python -c "print('CI_STUB_DBT_INTERMEDIATE_PASS')"
+
+      PHARMACYOS_GX_BATCH_COMMAND: >-
+        python -c "print('CI_STUB_GX_BATCH_QUALITY_PASS')"
+
+      PHARMACYOS_DBT_CORE_COMMAND: >-
+        python -c "print('CI_STUB_DBT_CORE_PASS')"
+
+      PHARMACYOS_DBT_MARTS_COMMAND: >-
+        python -c "print('CI_STUB_DBT_MARTS_PASS')"
+
+      PYTHONUNBUFFERED: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+    steps:
+      - name: Checkout PharmacyOS
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Apache Airflow and providers
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          CONSTRAINT_URL="https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-3.12.txt"
+
+          python -m pip install --upgrade pip
+
+          python -m pip install \
+            "apache-airflow==${AIRFLOW_VERSION}" \
+            "apache-airflow-providers-standard" \
+            pytest \
+            --constraint "${CONSTRAINT_URL}"
+
+          python -m pip check
+
+          airflow version
+
+          python -c "from airflow.providers.standard.operators.python import PythonOperator; print('STANDARD_PYTHON_OPERATOR_IMPORT: PASS')"
+
+      - name: Initialize isolated Airflow metadata database
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p "${AIRFLOW_HOME}"
+
+          airflow db migrate
+          airflow db check
+
+      - name: Run PharmacyOS Airflow static tests
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python -m pytest -q \
+            implementation/orchestration/airflow/tests/test_dag_scaffold.py
+
+      - name: Discover PharmacyOS DAG
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          airflow dags list
+
+      - name: Execute real Airflow DAG run
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          airflow dags test \
+            --show-dagrun \
+            pharmacyos_quality_and_dbt_pipeline
+
+      - name: Publish CI execution summary
+        if: success()
+        shell: bash
+        run: |
+          {
+            echo "## PharmacyOS Apache Airflow Runtime"
+            echo ""
+            echo "- Airflow version: ${AIRFLOW_VERSION}"
+            echo "- Python version: 3.12"
+            echo "- DAG ID: pharmacyos_quality_and_dbt_pipeline"
+            echo "- DAG tasks: 8"
+            echo "- Runtime execution: PASS"
+            echo "- External command mode: CI test stubs"
+            echo "- PharmacyOS database accessed: NO"
+            echo ""
+            echo "This run validates the actual Airflow DAG execution path."
+            echo "It does not execute production Soda, GX, or dbt workloads."
+          } >> "${GITHUB_STEP_SUMMARY}"

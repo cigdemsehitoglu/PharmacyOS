@@ -1,0 +1,65 @@
+flowchart LR
+
+    subgraph PHARMA["Pharmaceutical Domain"]
+        PRODUCT["Drug Product"]
+        PACKAGE["Drug Package"]
+        INGREDIENT["Canonical Ingredient"]
+        PRODUCT_INGREDIENT["Product Ingredient Association"]
+        NDC["NDC Identifier"]
+        NDC_ASSIGNMENT["NDC Identifier Assignment"]
+        ORGANIZATION["Organization"]
+        ORG_ROLE["Organization Role"]
+    end
+
+    subgraph LABEL["Label and Evidence Domain"]
+        SPL["SPL Label"]
+        LABEL_LINK["Label Product Association"]
+        EVIDENCE["Relationship Evidence"]
+    end
+
+    subgraph RXNORM["Terminology Domain"]
+        CONCEPT["RxNorm Concept"]
+        ATOM["RxNorm Atom"]
+        ATTRIBUTE["RxNorm Attribute"]
+        ASSERTION["RxNorm NDC Assertion"]
+        RX_REL["RxNorm Relationship"]
+        PACKAGE_MATCH["Package RxNorm Match"]
+    end
+
+    subgraph PROVIDER["Provider Domain"]
+        PROVIDER_ENTITY["Healthcare Provider"]
+        TAXONOMY["Provider Taxonomy"]
+    end
+
+    PRODUCT --> PACKAGE
+
+    PRODUCT -.-> PRODUCT_INGREDIENT
+    PRODUCT_INGREDIENT -.-> INGREDIENT
+
+    PRODUCT -.-> NDC_ASSIGNMENT
+    PACKAGE -.-> NDC_ASSIGNMENT
+    NDC_ASSIGNMENT -.-> NDC
+
+    PRODUCT -.-> ORG_ROLE
+    ORG_ROLE -.-> ORGANIZATION
+
+    SPL --> LABEL_LINK
+    PRODUCT --> LABEL_LINK
+    LABEL_LINK -.-> EVIDENCE
+
+    CONCEPT --> ATOM
+    CONCEPT -.-> ATTRIBUTE
+    CONCEPT -.-> RX_REL
+    CONCEPT --> ASSERTION
+    ATTRIBUTE --> ASSERTION
+    PACKAGE --> PACKAGE_MATCH
+    ASSERTION --> PACKAGE_MATCH
+    CONCEPT --> PACKAGE_MATCH
+
+    PROVIDER_ENTITY --> TAXONOMY
+
+    classDef existing fill:#e8f1fb,stroke:#4776a8,color:#17324d
+    classDef proposed fill:#fff2d9,stroke:#be8b36,color:#513b15
+
+    class PRODUCT,PACKAGE,SPL,LABEL_LINK,CONCEPT,ATOM,ATTRIBUTE,ASSERTION,PACKAGE_MATCH,PROVIDER_ENTITY,TAXONOMY existing
+    class INGREDIENT,PRODUCT_INGREDIENT,NDC,NDC_ASSIGNMENT,ORGANIZATION,ORG_ROLE,EVIDENCE,RX_REL proposed

@@ -1,0 +1,22 @@
+table_schema,table_name,table_type,column_count
+public,dailymed_label_products,BASE TABLE,4
+public,dailymed_labels,BASE TABLE,8
+public,drug_ingredients,BASE TABLE,4
+public,inventory_movements,BASE TABLE,9
+public,nppes_provider_taxonomies,BASE TABLE,5
+public,nppes_providers,BASE TABLE,22
+public,product_packages,BASE TABLE,6
+public,products,BASE TABLE,19
+public,rxclass_classes,BASE TABLE,6
+public,rxclass_memberships,BASE TABLE,15
+public,rxclass_source_versions,BASE TABLE,4
+public,rxnorm_atoms,BASE TABLE,20
+public,rxnorm_attributes,BASE TABLE,17
+public,rxnorm_concepts,BASE TABLE,5
+public,rxnorm_fda_package_crosswalk,BASE TABLE,14
+public,rxnorm_ndc_crosswalk,BASE TABLE,13
+public,rxnorm_relationships,BASE TABLE,20
+public,sale_items,BASE TABLE,7
+public,sales,BASE TABLE,7
+public,stock_lots,BASE TABLE,10
+public,suppliers,BASE TABLE,8

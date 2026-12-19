@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: mart_product_360
+    description: >
+      One row per FDA-listed product. Package, DailyMed relationship, and
+      RxNorm assertion metrics are separately aggregated before joining so
+      multi-valued relationships cannot multiply product rows.
+    columns:
+      - name: product_id
+        description: Product grain and source product key.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: mart_ndc_reconciliation
+    description: >
+      One row per FDA package-to-RxNorm crosswalk assertion. Raw and normalized
+      NDC evidence and source assertion status are retained; no clinical
+      confirmation is implied.
+    columns:
+      - name: crosswalk_id
+        description: Assertion grain.
+        data_tests:
+          - not_null
+          - unique
+      - name: package_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug_package')
+                field: package_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug_product')
+                field: product_id
+      - name: rxcui
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_rxnorm_concept')
+                field: rxcui
+
+  - name: mart_dailymed_label_coverage
+    description: >
+      One row per DailyMed label-product relationship. Exact NDC comparison
+      and document/SPL identifier comparison remain separate evidence fields.
+    columns:
+      - name: label_product_id
+        description: Label-product relationship grain.
+        data_tests:
+          - not_null
+          - unique
+      - name: set_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_spl_label')
+                field: set_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug_product')
+                field: product_id
+
+  - name: mart_rxnorm_terminology
+    description: >
+      One row per RxNorm RXCUI. Atom and attribute coverage are explicitly
+      represented; concepts without observed attributes are retained.
+    columns:
+      - name: rxcui
+        description: RxNorm concept grain.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: mart_provider_directory
+    description: >
+      One row per NPPES provider. Taxonomy associations are aggregated to
+      provider grain and source primary flags are not inferred or rewritten.
+    columns:
+      - name: provider_id
+        description: Provider record grain.
+        data_tests:
+          - not_null
+          - unique
+      - name: npi
+        description: NPI, unique in the reviewed provider source.
+        data_tests:
+          - not_null
+          - unique

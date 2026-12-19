@@ -1,0 +1,16 @@
+﻿metric_id,metric_name,metric_value,unit,snapshot_date
+integrated_sources,Integrated data sources,5,sources,2026-12-16
+public_tables,Public PostgreSQL tables,21,tables,2026-12-16
+database_views,Public database views,0,views,2026-12-16
+database_columns,Database columns,223,columns,2026-12-16
+database_constraints,Database constraints,232,constraints,2026-12-16
+database_indexes,Database indexes,58,indexes,2026-12-16
+adq_pass,ADQ passed checks,12,checks,2026-12-16
+adq_review,ADQ review checks,3,checks,2026-12-16
+adq_fail,ADQ failed checks,0,checks,2026-12-16
+soda_pass,Soda passed contracts,7,contracts,2026-12-17
+gx_source_pass,GX source passed checks,10,checks,2026-12-17
+gx_source_review,GX source review checks,1,checks,2026-12-17
+gx_batch_pass,GX PostgreSQL batch checkpoints passed,3,checkpoints,2026-12-17
+dailymed_exact_links,DailyMed exact NDC links,426,links,2026-12-16
+nppes_primary_mismatches,NPPES primary taxonomy mismatches,0,mismatches,2026-12-16

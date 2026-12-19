@@ -1,0 +1,80 @@
+Integrated Sources =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "integrated_sources"
+)
+
+Public Tables =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "public_tables"
+)
+
+Database Columns =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "database_columns"
+)
+
+Database Constraints =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "database_constraints"
+)
+
+Database Indexes =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "database_indexes"
+)
+
+ADQ Passed Checks =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "adq_pass"
+)
+
+ADQ Review Checks =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "adq_review"
+)
+
+ADQ Failed Checks =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "adq_fail"
+)
+
+Soda Passed Contracts =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "soda_pass"
+)
+
+DailyMed Exact Links =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "dailymed_exact_links"
+)
+
+NPPES Primary Mismatches =
+CALCULATE(
+    MAX('Executive_KPIs'[metric_value]),
+    'Executive_KPIs'[metric_id] = "nppes_primary_mismatches"
+)
+
+Total Source Records =
+SUM('Table_Row_Counts'[row_count])
+
+Source Count =
+COUNTROWS('Source_Inventory')
+
+Quality Findings =
+COUNTROWS('Data_Quality_Findings')
+
+Quality Evidence Items =
+COUNTROWS('Data_Quality_Evidence')
+
+Tracked Database Tables =
+COUNTROWS('Table_Row_Counts')

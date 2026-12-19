@@ -1,0 +1,8 @@
+table,verification,exit_code
+products,PASS,0
+drug_ingredients,PASS,0
+product_packages,PASS,0
+dailymed_labels,PASS,0
+dailymed_label_products,PASS,0
+nppes_providers,PASS,0
+nppes_provider_taxonomies,PASS,0

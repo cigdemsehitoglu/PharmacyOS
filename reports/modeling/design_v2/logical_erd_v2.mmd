@@ -1,0 +1,100 @@
+erDiagram
+
+    PRODUCTS ||--o{ RXCLASS_CLASS_MEMBERSHIPS : classified_by
+    RXCLASS_CLASSES ||--o{ RXCLASS_CLASS_MEMBERSHIPS : contains
+    RXCLASS_SOURCES ||--o{ RXCLASS_CLASSES : publishes
+
+    PHARMACIES ||--o{ PHARMACY_STAFF : employs
+    PHARMACIES ||--o{ SALES : records
+    PHARMACIES ||--o{ PRESCRIPTIONS : processes
+
+    CUSTOMERS ||--o{ SALES : makes
+    CUSTOMERS ||--o{ PRESCRIPTIONS : receives
+
+    PRESCRIPTIONS ||--|{ PRESCRIPTION_ITEMS : contains
+    PRODUCTS ||--o{ PRESCRIPTION_ITEMS : references
+
+    SUPPLIERS ||--o{ PURCHASE_ORDERS : receives
+    PURCHASE_ORDERS ||--|{ PURCHASE_ORDER_ITEMS : contains
+    PRODUCTS ||--o{ PURCHASE_ORDER_ITEMS : ordered
+
+    PHARMACY_STAFF ||--o{ PHARMACY_SHIFTS : assigned
+    PHARMACIES ||--o{ CASH_REGISTER_SESSIONS : operates
+
+    SALES ||--o{ RETURNS : may_generate
+    PRODUCTS ||--o{ RETURNS : returned_product
+
+    PRODUCTS {
+        bigint product_id PK
+    }
+
+    RXCLASS_SOURCES {
+        bigint source_version_id PK
+        string source_name
+        string source_version
+    }
+
+    RXCLASS_CLASSES {
+        bigint rxclass_class_id PK
+        string class_id
+        string class_name
+        bigint source_version_id FK
+    }
+
+    RXCLASS_CLASS_MEMBERSHIPS {
+        bigint membership_id PK
+        bigint rxclass_class_id FK
+        string rxcui
+        string relationship
+    }
+
+    PHARMACIES {
+        bigint pharmacy_id PK
+    }
+
+    PHARMACY_STAFF {
+        bigint staff_id PK
+        bigint pharmacy_id FK
+    }
+
+    CUSTOMERS {
+        bigint customer_id PK
+    }
+
+    PRESCRIPTIONS {
+        bigint prescription_id PK
+        bigint customer_id FK
+        bigint pharmacy_id FK
+    }
+
+    PRESCRIPTION_ITEMS {
+        bigint prescription_item_id PK
+        bigint prescription_id FK
+        bigint product_id FK
+    }
+
+    PURCHASE_ORDERS {
+        bigint purchase_order_id PK
+        bigint supplier_id FK
+    }
+
+    PURCHASE_ORDER_ITEMS {
+        bigint purchase_order_item_id PK
+        bigint purchase_order_id FK
+        bigint product_id FK
+    }
+
+    PHARMACY_SHIFTS {
+        bigint shift_id PK
+        bigint staff_id FK
+    }
+
+    CASH_REGISTER_SESSIONS {
+        bigint session_id PK
+        bigint pharmacy_id FK
+    }
+
+    RETURNS {
+        bigint return_id PK
+        bigint product_id FK
+    }

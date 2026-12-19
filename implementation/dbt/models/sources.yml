@@ -1,0 +1,49 @@
+version: 2
+
+sources:
+  - name: pharmacyos
+    description: "Existing PharmacyOS PostgreSQL source tables."
+    schema: public
+    tables:
+      - name: dailymed_label_products
+        description: "Existing public.dailymed_label_products source table."
+      - name: dailymed_labels
+        description: "Existing public.dailymed_labels source table."
+      - name: drug_ingredients
+        description: "Existing public.drug_ingredients source table."
+      - name: inventory_movements
+        description: "Existing public.inventory_movements source table."
+      - name: nppes_provider_taxonomies
+        description: "Existing public.nppes_provider_taxonomies source table."
+      - name: nppes_providers
+        description: "Existing public.nppes_providers source table."
+      - name: product_packages
+        description: "Existing public.product_packages source table."
+      - name: products
+        description: "Existing public.products source table."
+      - name: rxclass_classes
+        description: "Existing public.rxclass_classes source table."
+      - name: rxclass_memberships
+        description: "Existing public.rxclass_memberships source table."
+      - name: rxclass_source_versions
+        description: "Existing public.rxclass_source_versions source table."
+      - name: rxnorm_atoms
+        description: "Existing public.rxnorm_atoms source table."
+      - name: rxnorm_attributes
+        description: "Existing public.rxnorm_attributes source table."
+      - name: rxnorm_concepts
+        description: "Existing public.rxnorm_concepts source table."
+      - name: rxnorm_fda_package_crosswalk
+        description: "Existing public.rxnorm_fda_package_crosswalk source table."
+      - name: rxnorm_ndc_crosswalk
+        description: "Existing public.rxnorm_ndc_crosswalk source table."
+      - name: rxnorm_relationships
+        description: "Existing public.rxnorm_relationships source table."
+      - name: sale_items
+        description: "Existing public.sale_items source table."
+      - name: sales
+        description: "Existing public.sales source table."
+      - name: stock_lots
+        description: "Existing public.stock_lots source table."
+      - name: suppliers
+        description: "Existing public.suppliers source table."

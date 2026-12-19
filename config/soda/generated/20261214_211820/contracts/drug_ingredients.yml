@@ -1,0 +1,27 @@
+dataset: "pharmacyos/pharmacyos/public/drug_ingredients"
+
+checks:
+  - schema:
+      allow_extra_columns: false
+      allow_other_column_order: true
+  - row_count:
+  - duplicate:
+      columns: ["product_id", "ingredient_name", "strength"]
+
+columns:
+  - name: "ingredient_id"
+    checks:
+      - duplicate:
+  - name: "product_id"
+    checks:
+      - missing:
+      - invalid:
+          valid_reference_data:
+            dataset: "pharmacyos/pharmacyos/public/products"
+            column: "product_id"
+  - name: "ingredient_name"
+    checks:
+      - missing:
+  - name: "strength"
+    checks:
+      - missing:

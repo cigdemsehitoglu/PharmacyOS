@@ -1,0 +1,5 @@
+﻿dimension,score,tested,exceptions,scope
+Completeness,99.9984,2158192,35,Critical fields in seven populated source tables
+Uniqueness,100.0,912912,0,Seven populated primary-key checks
+Validity,100.0,112753,0,NPI format and checksum only
+Consistency,100.0,663797,0,Populated declared foreign-key relationships only

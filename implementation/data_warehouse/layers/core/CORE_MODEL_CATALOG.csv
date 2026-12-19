@@ -1,0 +1,11 @@
+model_name,layer,grain,primary_key,source_relations,materialization,status,known_constraints
+dim_drug_product,core,One row per FDA-listed product,product_id,staging.stg_public__products,view,DEPLOYED_VALIDATED,Manufacturer remains source text
+dim_drug_package,core,One row per drug package,package_id,intermediate.int_product_package,view,DEPLOYED_VALIDATED,Parent product relationship tested
+dim_spl_label,core,One row per DailyMed SPL set identifier,set_id,staging.stg_public__dailymed_labels,view,DEPLOYED_VALIDATED,Title may legitimately be NULL
+dim_rxnorm_concept,core,One row per RxNorm concept,RXCUI,staging.stg_public__rxnorm_concepts; staging.stg_public__rxnorm_atoms; staging.stg_public__rxnorm_attributes,view,DEPLOYED_VALIDATED,Atom and attribute rows are aggregated by RXCUI
+dim_healthcare_provider,core,One row per NPPES provider record,provider_id,staging.stg_public__nppes_providers,view,DEPLOYED_VALIDATED,Provider NPI is unique
+bridge_product_label,core,One row per DailyMed label-product relationship,label_product_id,intermediate.int_dailymed_label_product,view,DEPLOYED_VALIDATED,NDC and document/SPL evidence remain separate
+bridge_package_rxnorm,core,One row per package-RxNorm assertion,crosswalk_id,intermediate.int_rxnorm_package_match,view,DEPLOYED_VALIDATED,RXCUI parent coverage must pass preflight
+bridge_provider_taxonomy,core,One row per provider-taxonomy association,taxonomy_id,staging.stg_public__nppes_provider_taxonomies; core.dim_healthcare_provider,view,DEPLOYED_VALIDATED,Preserve source primary flag and 2303 no-primary cases
+dim_ingredient_concept,core,One row per approved canonical ingredient,canonical_ingredient_id,approved ingredient identity mapping,table,BLOCKED_CANONICAL_INGREDIENT_IDENTITY,Do not infer canonical identity from ingredient name
+bridge_product_ingredient,core,One row per product-ingredient-strength association,approved canonical ingredient mapping,products and approved ingredient mapping,view,BLOCKED_CANONICAL_INGREDIENT_IDENTITY,Combination-product and strength rules require approval

@@ -1,0 +1,20 @@
+{
+    "assessment_name": "RxClass Scope Validation",
+    "api_base": "https://rxnav.nlm.nih.gov/REST/rxclass",
+    "previously_recorded_class_count": 22667,
+    "previously_recorded_source_version_records": 10,
+    "previously_recorded_membership_count": 327,
+    "expected_stratified_query_count": 5,
+    "sample_rxcuids": [],
+    "sample_scope_validation": "PENDING_EVIDENCE",
+    "full_rxnorm_coverage_claim": false,
+    "coverage_limitation": "Five stratified RxCUI queries represent a sample only. They do not establish coverage of all 13,362 RxCUIs.",
+    "timestamp_utc": "2026-12-16T15:58:55.973953+00:00",
+    "live_api_response": {
+        "api_base": "https://rxnav.nlm.nih.gov/REST/rxclass",
+        "status": "LIVE_CHECK_UNAVAILABLE",
+        "sources_endpoint": null,
+        "response_summary": "404 Client Error: Not Found for url: https://rxnav.nlm.nih.gov/REST/rxclass/allSources.json",
+        "checked_at_utc": "2026-12-16T15:58:55.973953+00:00"
+    }
+}

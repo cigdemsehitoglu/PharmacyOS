@@ -1,0 +1,59 @@
+﻿schema_name,table_name,index_name,index_definition
+public,dailymed_label_products,dailymed_label_products_pkey,CREATE UNIQUE INDEX dailymed_label_products_pkey ON public.dailymed_label_products USING btree (label_product_id)
+public,dailymed_label_products,dailymed_label_products_set_id_product_id_key,"CREATE UNIQUE INDEX dailymed_label_products_set_id_product_id_key ON public.dailymed_label_products USING btree (set_id, product_id)"
+public,dailymed_labels,dailymed_labels_pkey,CREATE UNIQUE INDEX dailymed_labels_pkey ON public.dailymed_labels USING btree (set_id)
+public,drug_ingredients,drug_ingredients_pkey,CREATE UNIQUE INDEX drug_ingredients_pkey ON public.drug_ingredients USING btree (ingredient_id)
+public,drug_ingredients,drug_ingredients_product_id_ingredient_name_strength_key,"CREATE UNIQUE INDEX drug_ingredients_product_id_ingredient_name_strength_key ON public.drug_ingredients USING btree (product_id, ingredient_name, strength)"
+public,drug_ingredients,idx_ingredients_product,CREATE INDEX idx_ingredients_product ON public.drug_ingredients USING btree (product_id)
+public,inventory_movements,idx_movements_lot,CREATE INDEX idx_movements_lot ON public.inventory_movements USING btree (lot_id)
+public,inventory_movements,idx_movements_product_date,"CREATE INDEX idx_movements_product_date ON public.inventory_movements USING btree (product_id, movement_date)"
+public,inventory_movements,inventory_movements_pkey,CREATE UNIQUE INDEX inventory_movements_pkey ON public.inventory_movements USING btree (movement_id)
+public,nppes_provider_taxonomies,nppes_provider_taxonomies_npi_taxonomy_code_key,"CREATE UNIQUE INDEX nppes_provider_taxonomies_npi_taxonomy_code_key ON public.nppes_provider_taxonomies USING btree (npi, taxonomy_code)"
+public,nppes_provider_taxonomies,nppes_provider_taxonomies_pkey,CREATE UNIQUE INDEX nppes_provider_taxonomies_pkey ON public.nppes_provider_taxonomies USING btree (taxonomy_id)
+public,nppes_providers,nppes_providers_npi_key,CREATE UNIQUE INDEX nppes_providers_npi_key ON public.nppes_providers USING btree (npi)
+public,nppes_providers,nppes_providers_pkey,CREATE UNIQUE INDEX nppes_providers_pkey ON public.nppes_providers USING btree (provider_id)
+public,product_packages,idx_packages_product,CREATE INDEX idx_packages_product ON public.product_packages USING btree (product_id)
+public,product_packages,product_packages_package_ndc_key,CREATE UNIQUE INDEX product_packages_package_ndc_key ON public.product_packages USING btree (package_ndc)
+public,product_packages,product_packages_pkey,CREATE UNIQUE INDEX product_packages_pkey ON public.product_packages USING btree (package_id)
+public,products,idx_products_name,CREATE INDEX idx_products_name ON public.products USING btree (product_name)
+public,products,products_ndc_key,CREATE UNIQUE INDEX products_ndc_key ON public.products USING btree (ndc)
+public,products,products_pkey,CREATE UNIQUE INDEX products_pkey ON public.products USING btree (product_id)
+public,rxclass_classes,rxclass_classes_pkey,"CREATE UNIQUE INDEX rxclass_classes_pkey ON public.rxclass_classes USING btree (class_type, class_id)"
+public,rxclass_memberships,rxclass_memberships_pkey,CREATE UNIQUE INDEX rxclass_memberships_pkey ON public.rxclass_memberships USING btree (membership_id)
+public,rxclass_memberships,rxclass_memberships_query_rxcui_member_rxcui_class_type_cla_key,"CREATE UNIQUE INDEX rxclass_memberships_query_rxcui_member_rxcui_class_type_cla_key ON public.rxclass_memberships USING btree (query_rxcui, member_rxcui, class_type, class_id, rela, rela_source)"
+public,rxclass_source_versions,rxclass_source_versions_pkey,CREATE UNIQUE INDEX rxclass_source_versions_pkey ON public.rxclass_source_versions USING btree (rela_source)
+public,rxnorm_atoms,idx_rxnorm_atoms_rxcui,CREATE INDEX idx_rxnorm_atoms_rxcui ON public.rxnorm_atoms USING btree (rxcui)
+public,rxnorm_atoms,idx_rxnorm_atoms_sab_tty,"CREATE INDEX idx_rxnorm_atoms_sab_tty ON public.rxnorm_atoms USING btree (sab, tty)"
+public,rxnorm_atoms,idx_rxnorm_atoms_term,CREATE INDEX idx_rxnorm_atoms_term ON public.rxnorm_atoms USING btree (str)
+public,rxnorm_atoms,rxnorm_atoms_pkey,CREATE UNIQUE INDEX rxnorm_atoms_pkey ON public.rxnorm_atoms USING btree (rxaui)
+public,rxnorm_attributes,idx_rxnorm_attributes_atn_sab,"CREATE INDEX idx_rxnorm_attributes_atn_sab ON public.rxnorm_attributes USING btree (atn, sab)"
+public,rxnorm_attributes,idx_rxnorm_attributes_rxcui,CREATE INDEX idx_rxnorm_attributes_rxcui ON public.rxnorm_attributes USING btree (rxcui)
+public,rxnorm_attributes,rxnorm_attributes_pkey,CREATE UNIQUE INDEX rxnorm_attributes_pkey ON public.rxnorm_attributes USING btree (attribute_id)
+public,rxnorm_attributes,rxnorm_attributes_source_row_hash_key,CREATE UNIQUE INDEX rxnorm_attributes_source_row_hash_key ON public.rxnorm_attributes USING btree (source_row_hash)
+public,rxnorm_concepts,rxnorm_concepts_pkey,CREATE UNIQUE INDEX rxnorm_concepts_pkey ON public.rxnorm_concepts USING btree (rxcui)
+public,rxnorm_fda_package_crosswalk,idx_rxnorm_fda_crosswalk_ndc,CREATE INDEX idx_rxnorm_fda_crosswalk_ndc ON public.rxnorm_fda_package_crosswalk USING btree (fda_ndc_normalized)
+public,rxnorm_fda_package_crosswalk,idx_rxnorm_fda_crosswalk_product,CREATE INDEX idx_rxnorm_fda_crosswalk_product ON public.rxnorm_fda_package_crosswalk USING btree (product_id)
+public,rxnorm_fda_package_crosswalk,idx_rxnorm_fda_crosswalk_rxcui,CREATE INDEX idx_rxnorm_fda_crosswalk_rxcui ON public.rxnorm_fda_package_crosswalk USING btree (rxnorm_rxcui)
+public,rxnorm_fda_package_crosswalk,rxnorm_fda_package_crosswalk_pkey,CREATE UNIQUE INDEX rxnorm_fda_package_crosswalk_pkey ON public.rxnorm_fda_package_crosswalk USING btree (crosswalk_id)
+public,rxnorm_fda_package_crosswalk,uq_rxnorm_fda_package_assertion,"CREATE UNIQUE INDEX uq_rxnorm_fda_package_assertion ON public.rxnorm_fda_package_crosswalk USING btree (package_id, ndc_assertion_id)"
+public,rxnorm_ndc_crosswalk,idx_rxnorm_ndc_normalized,CREATE INDEX idx_rxnorm_ndc_normalized ON public.rxnorm_ndc_crosswalk USING btree (ndc_normalized)
+public,rxnorm_ndc_crosswalk,idx_rxnorm_ndc_rxcui,CREATE INDEX idx_rxnorm_ndc_rxcui ON public.rxnorm_ndc_crosswalk USING btree (rxcui)
+public,rxnorm_ndc_crosswalk,idx_rxnorm_ndc_source,CREATE INDEX idx_rxnorm_ndc_source ON public.rxnorm_ndc_crosswalk USING btree (source_sab)
+public,rxnorm_ndc_crosswalk,rxnorm_ndc_crosswalk_attribute_hash_key,CREATE UNIQUE INDEX rxnorm_ndc_crosswalk_attribute_hash_key ON public.rxnorm_ndc_crosswalk USING btree (attribute_hash)
+public,rxnorm_ndc_crosswalk,rxnorm_ndc_crosswalk_pkey,CREATE UNIQUE INDEX rxnorm_ndc_crosswalk_pkey ON public.rxnorm_ndc_crosswalk USING btree (ndc_assertion_id)
+public,rxnorm_relationships,idx_rxnorm_relationships_rela,CREATE INDEX idx_rxnorm_relationships_rela ON public.rxnorm_relationships USING btree (rela)
+public,rxnorm_relationships,idx_rxnorm_relationships_rxcui1,CREATE INDEX idx_rxnorm_relationships_rxcui1 ON public.rxnorm_relationships USING btree (rxcui1)
+public,rxnorm_relationships,idx_rxnorm_relationships_rxcui2,CREATE INDEX idx_rxnorm_relationships_rxcui2 ON public.rxnorm_relationships USING btree (rxcui2)
+public,rxnorm_relationships,idx_rxnorm_relationships_sab,CREATE INDEX idx_rxnorm_relationships_sab ON public.rxnorm_relationships USING btree (sab)
+public,rxnorm_relationships,rxnorm_relationships_pkey,CREATE UNIQUE INDEX rxnorm_relationships_pkey ON public.rxnorm_relationships USING btree (relationship_id)
+public,rxnorm_relationships,rxnorm_relationships_source_row_hash_key,CREATE UNIQUE INDEX rxnorm_relationships_source_row_hash_key ON public.rxnorm_relationships USING btree (source_row_hash)
+public,sale_items,idx_sale_items_product,CREATE INDEX idx_sale_items_product ON public.sale_items USING btree (product_id)
+public,sale_items,sale_items_pkey,CREATE UNIQUE INDEX sale_items_pkey ON public.sale_items USING btree (sale_item_id)
+public,sales,idx_sales_sold_at,CREATE INDEX idx_sales_sold_at ON public.sales USING btree (sold_at)
+public,sales,sales_pkey,CREATE UNIQUE INDEX sales_pkey ON public.sales USING btree (sale_id)
+public,sales,sales_sale_number_key,CREATE UNIQUE INDEX sales_sale_number_key ON public.sales USING btree (sale_number)
+public,stock_lots,idx_stock_lots_expiration,CREATE INDEX idx_stock_lots_expiration ON public.stock_lots USING btree (expiration_date)
+public,stock_lots,idx_stock_lots_product,CREATE INDEX idx_stock_lots_product ON public.stock_lots USING btree (product_id)
+public,stock_lots,stock_lots_pkey,CREATE UNIQUE INDEX stock_lots_pkey ON public.stock_lots USING btree (lot_id)
+public,stock_lots,stock_lots_product_id_lot_number_key,"CREATE UNIQUE INDEX stock_lots_product_id_lot_number_key ON public.stock_lots USING btree (product_id, lot_number)"
+public,suppliers,suppliers_pkey,CREATE UNIQUE INDEX suppliers_pkey ON public.suppliers USING btree (supplier_id)

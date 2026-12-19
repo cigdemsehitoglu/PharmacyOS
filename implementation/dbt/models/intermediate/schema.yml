@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: int_product_package
+    description: "Package-grain model preserving package records and product match status."
+    columns:
+      - name: package_id
+        tests:
+          - not_null
+          - unique
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_public__products')
+                field: product_id
+
+  - name: int_dailymed_label_product
+    description: "DailyMed label-product relationships with separate NDC and SPL identifier evidence."
+    columns:
+      - name: label_product_id
+        tests:
+          - not_null
+          - unique
+      - name: set_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_public__dailymed_labels')
+                field: set_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_public__products')
+                field: product_id
+
+  - name: int_rxnorm_package_match
+    description: "Package-level FDA and RxNorm NDC assertions with source evidence retained."
+    columns:
+      - name: crosswalk_id
+        tests:
+          - not_null
+          - unique
+      - name: package_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_public__product_packages')
+                field: package_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_public__products')
+                field: product_id
+
+  - name: int_rxclass_membership
+    description: "RxClass membership records with class and source-version registry evidence."
+    columns:
+      - name: membership_id
+        tests:
+          - not_null
+          - unique
+      - name: class_type
+        tests:
+          - not_null
+      - name: class_id
+        tests:
+          - not_null

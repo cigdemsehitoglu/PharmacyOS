@@ -1,0 +1,35 @@
+dataset: "pharmacyos/pharmacyos/public/products"
+
+checks:
+  - schema:
+      allow_extra_columns: false
+      allow_other_column_order: true
+  - row_count:
+
+columns:
+  - name: "product_id"
+    checks:
+      - duplicate:
+  - name: "ndc"
+    checks:
+      - missing:
+      - duplicate:
+  - name: "product_name"
+    checks:
+      - missing:
+  - name: "brand_name"
+  - name: "generic_name"
+  - name: "dosage_form"
+  - name: "strength"
+  - name: "manufacturer"
+  - name: "product_type"
+  - name: "route"
+  - name: "marketing_category"
+  - name: "application_number"
+  - name: "spl_id"
+  - name: "marketing_start_date"
+  - name: "marketing_end_date"
+  - name: "listing_expiration_date"
+  - name: "finished"
+  - name: "is_active"
+  - name: "created_at"

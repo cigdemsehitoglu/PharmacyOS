@@ -1,0 +1,19 @@
+﻿control_domain,owner,ownership_rule
+Primary key integrity,PostgreSQL,Soda/dbt duplicate ownership avoided
+Foreign key integrity,PostgreSQL,Soda/dbt duplicate ownership avoided
+Unique business key constraints,PostgreSQL,Only where source semantics justify uniqueness
+Check constraints,PostgreSQL,Database-level permitted values and structural rules
+Source schema drift,Soda,Source contract responsibility
+Source row-count monitoring,Soda,Monitor source volume changes
+Source completeness thresholds,Soda,Source-level data completeness
+Source anomaly monitoring,Soda,Source distributions and unexpected values
+dbt model uniqueness,dbt,Transformed model output
+dbt model not-null,dbt,Transformed model output
+dbt accepted values,dbt,Controlled model categories
+dbt relationships,dbt,Transformed model relationships
+Cross-model consistency,dbt,Singular model tests
+NDC normalization functions,pytest,Python unit tests
+NDC candidate matching functions,pytest,Python unit tests
+ETL parser and transformation behavior,pytest,Python unit and integration tests
+Ingredient mapping review,Controlled review workflow,Candidate mappings not auto-confirmed
+Historical evidence provenance,Core model,Preserve source and decision-level evidence

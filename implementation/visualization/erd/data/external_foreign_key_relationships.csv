@@ -1,0 +1,6 @@
+constraint_name,constraint_type,source_schema,source_table,source_column,target_schema,target_table,target_column,ordinal_position
+inventory_movements_product_id_fkey,FOREIGN KEY,public,inventory_movements,product_id,public,products,product_id,1
+rxnorm_fda_package_crosswalk_package_id_fkey,FOREIGN KEY,public,rxnorm_fda_package_crosswalk,package_id,public,product_packages,package_id,1
+rxnorm_fda_package_crosswalk_product_id_fkey,FOREIGN KEY,public,rxnorm_fda_package_crosswalk,product_id,public,products,product_id,1
+sale_items_product_id_fkey,FOREIGN KEY,public,sale_items,product_id,public,products,product_id,1
+stock_lots_product_id_fkey,FOREIGN KEY,public,stock_lots,product_id,public,products,product_id,1

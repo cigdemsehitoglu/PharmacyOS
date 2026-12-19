@@ -1,0 +1,12 @@
+﻿gap_id,domain,current_state,required_action,workstream,status
+GAP-001,Ingredient identity,Ingredient names are stored as text.,Evaluate canonical ingredient identifiers and source mappings.,Logical modeling,OPEN
+GAP-002,NDC identity,Multiple source formats and normalization representations exist.,"Define raw value, segments, normalized value, and normalization version.",Identity design,OPEN
+GAP-003,Manufacturer identity,Manufacturer is stored as source text.,Design organization identity and organization-role relationships.,Logical modeling,OPEN
+GAP-004,Supplier identity,Supplier table currently contains zero records.,Keep supplier separate from manufacturer; assess future source availability.,Source modeling,OPEN
+GAP-005,DailyMed evidence,Existing relationship stores NDC but not full matching provenance.,"Design evidence source, matching rule, version, and relationship status.",Evidence modeling,OPEN
+GAP-006,Combination products,Ingredient relationships exist but semantic completeness is not yet validated.,"Validate ingredient identity, strength, and combination-product coverage.",Data validation,OPEN
+GAP-007,RxNorm relationship integrity,Relationship endpoints are not enforced by physical foreign keys.,Add source-aware logical and model-level relationship tests.,Model validation,OPEN
+GAP-008,NPPES primary taxonomy,Provider and taxonomy tables exist separately.,Validate primary taxonomy consistency and accepted values.,Data validation,OPEN
+GAP-009,Package-product consistency,Package and crosswalk product identifiers are separate columns.,Retain the verified consistency rule as an automated model test.,Model validation,VALIDATED
+GAP-010,Analytical model layers,Reusable analytical marts have not yet been implemented.,"Design staging, intermediate, core, and mart transformations.",Analytics architecture,OPEN
+GAP-011,RxClass integration,RxClass representation has not been established in this inventory.,Verify source coverage and design therapeutic classification mapping.,Source mapping,OPEN

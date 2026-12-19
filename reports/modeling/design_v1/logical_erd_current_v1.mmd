@@ -1,0 +1,33 @@
+erDiagram
+
+    PRODUCTS ||--o{ PRODUCT_PACKAGES : contains
+    PRODUCTS ||--o{ DRUG_INGREDIENTS : has
+    PRODUCTS ||--o{ DAILYMED_LABEL_PRODUCTS : linked_to
+    DAILYMED_LABELS ||--o{ DAILYMED_LABEL_PRODUCTS : identifies
+
+    NPPES_PROVIDERS ||--o{ NPPES_PROVIDER_TAXONOMIES : classified_by
+
+    RXNORM_CONCEPTS ||--o{ RXNORM_ATOMS : represented_by
+    RXNORM_CONCEPTS ||--o{ RXNORM_NDC_CROSSWALK : asserted_by
+    RXNORM_ATTRIBUTES ||--o| RXNORM_NDC_CROSSWALK : supports
+
+    PRODUCT_PACKAGES ||--o{ RXNORM_FDA_PACKAGE_CROSSWALK : matched_by
+    PRODUCTS ||--o{ RXNORM_FDA_PACKAGE_CROSSWALK : identifies
+    RXNORM_NDC_CROSSWALK ||--o{ RXNORM_FDA_PACKAGE_CROSSWALK : supports
+    RXNORM_CONCEPTS ||--o{ RXNORM_FDA_PACKAGE_CROSSWALK : maps_to
+
+    RXNORM_RELATIONSHIPS {
+        bigint relationship_id PK
+        varchar source_row_hash
+        varchar rxcui1
+        varchar rxcui2
+        text rel
+        text rela
+        date source_release_date
+    }
+
+    SUPPLIERS {
+        bigint supplier_id PK
+        varchar supplier_name
+        boolean is_active
+    }

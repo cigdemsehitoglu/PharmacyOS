@@ -1,0 +1,47 @@
+﻿layer,model_name,source_relations,materialization_candidate,implementation_status,notes
+staging,stg_public__dailymed_label_products,public.dailymed_label_products,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__dailymed_labels,public.dailymed_labels,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__drug_ingredients,public.drug_ingredients,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__inventory_movements,public.inventory_movements,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__nppes_provider_taxonomies,public.nppes_provider_taxonomies,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__nppes_providers,public.nppes_providers,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__product_packages,public.product_packages,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__products,public.products,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__rxclass_classes,public.rxclass_classes,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__rxclass_memberships,public.rxclass_memberships,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__rxclass_source_versions,public.rxclass_source_versions,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__rxnorm_atoms,public.rxnorm_atoms,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__rxnorm_attributes,public.rxnorm_attributes,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__rxnorm_concepts,public.rxnorm_concepts,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__rxnorm_fda_package_crosswalk,public.rxnorm_fda_package_crosswalk,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__rxnorm_ndc_crosswalk,public.rxnorm_ndc_crosswalk,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__rxnorm_relationships,public.rxnorm_relationships,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__sale_items,public.sale_items,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__sales,public.sales,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__stock_lots,public.stock_lots,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+staging,stg_public__suppliers,public.suppliers,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 161/161 PASS. Evidence: DBT_STAGING_TESTS_20261217_123315.log.
+intermediate,int_product_package,product_packages + products,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 20/20 PASS. Evidence: DBT_INTERMEDIATE_DEPLOYMENT_20261217_123557.log.
+intermediate,int_dailymed_label_product,dailymed_label_products + dailymed_labels + products,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 20/20 PASS. Evidence: DBT_INTERMEDIATE_DEPLOYMENT_20261217_123557.log.
+intermediate,int_rxnorm_package_match,rxnorm_fda_package_crosswalk + product_packages + products,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 20/20 PASS. Evidence: DBT_INTERMEDIATE_DEPLOYMENT_20261217_123557.log.
+intermediate,int_rxclass_membership,rxclass_memberships + rxclass_classes + rxclass_source_versions,view,DEPLOYED_AND_TESTED,Deployment verified as PostgreSQL view. Layer-level dbt tests: 20/20 PASS. Evidence: DBT_INTERMEDIATE_DEPLOYMENT_20261217_123557.log.
+intermediate,int_product_ingredient,drug_ingredients + products,view,BLOCKED_CANONICAL_INGREDIENT_IDENTITY,Canonical ingredient mapping is not approved
+intermediate,int_provider_taxonomy,nppes_providers + nppes_provider_taxonomies,view,REVIEW_REQUIRED,2303 providers have taxonomy associations but no primary association; do not infer one
+intermediate,int_sales_line,sales + sale_items + products + stock_lots,view,BLOCKED_NO_SOURCE_DATA,Operational source tables were confirmed empty
+intermediate,int_inventory_movement,inventory_movements + stock_lots + products,view,BLOCKED_NO_SOURCE_DATA,Operational source tables were confirmed empty
+core,dim_drug_product,products,view,DEPLOYED_VALIDATED,Target model catalog; no core SQL model executed
+core,dim_drug_package,product_packages,view,DEPLOYED_VALIDATED,Target model catalog; no core SQL model executed
+core,dim_ingredient_concept,approved ingredient identity mappings,table,BLOCKED_CANONICAL_INGREDIENT_IDENTITY,Target model catalog; no core SQL model executed
+core,dim_spl_label,dailymed_labels,view,DEPLOYED_VALIDATED,Target model catalog; no core SQL model executed
+core,dim_rxnorm_concept,rxnorm_concepts + rxnorm_atoms + rxnorm_attributes,view,DEPLOYED_VALIDATED,Target model catalog; no core SQL model executed
+core,dim_healthcare_provider,nppes_providers,view,DEPLOYED_VALIDATED,Target model catalog; no core SQL model executed
+core,bridge_product_ingredient,products + approved ingredient concepts,view,BLOCKED_CANONICAL_INGREDIENT_IDENTITY,Target model catalog; no core SQL model executed
+core,bridge_product_label,dailymed_label_products + evidence classification,view,DEPLOYED_VALIDATED,Target model catalog; no core SQL model executed
+core,bridge_package_rxnorm,product_packages + rxnorm_fda_package_crosswalk,view,DEPLOYED_VALIDATED,Target model catalog; no core SQL model executed
+core,bridge_provider_taxonomy,nppes_providers + nppes_provider_taxonomies,view,DEPLOYED_VALIDATED,Target model catalog; no core SQL model executed
+marts,mart_product_360,approved core/intermediate models,view_or_table_after_review,DEPLOYED_AND_TESTED,"Requires grain, KPI, and consumer approval"
+marts,mart_product_composition,approved core/intermediate models,view_or_table_after_review,PLANNED_NOT_IMPLEMENTED,"Requires grain, KPI, and consumer approval"
+marts,mart_ndc_reconciliation,approved core/intermediate models,view_or_table_after_review,DEPLOYED_AND_TESTED,"Requires grain, KPI, and consumer approval"
+marts,mart_dailymed_label_coverage,approved core/intermediate models,view_or_table_after_review,DEPLOYED_AND_TESTED,"Requires grain, KPI, and consumer approval"
+marts,mart_rxnorm_terminology,approved core/intermediate models,view_or_table_after_review,DEPLOYED_AND_TESTED,"Requires grain, KPI, and consumer approval"
+marts,mart_provider_directory,approved core/intermediate models,view_or_table_after_review,DEPLOYED_AND_TESTED,"Requires grain, KPI, and consumer approval"
+marts,mart_source_quality,approved core/intermediate models,view_or_table_after_review,PLANNED_NOT_IMPLEMENTED,"Requires grain, KPI, and consumer approval"

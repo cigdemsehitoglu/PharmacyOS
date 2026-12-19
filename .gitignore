@@ -1,0 +1,116 @@
+﻿# Python environments
+.venv/
+.venv-*/
+**/.venv/
+**/.venv-*/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Logs and runtime artifacts
+*.log
+logs/
+**/logs/
+airflow/logs/
+implementation/orchestration/airflow/logs/
+tmp/
+temp/
+
+# Local databases and database backups
+*.db
+*.sqlite
+*.sqlite3
+/backups/
+
+# Raw and locally processed datasets
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Large generated reconciliation and EDA exports
+/reports/quality/reconciliation/fda_product_field_reconciliation.csv
+/reports/eda/tables/07_package_product_relationships.csv
+/reports/eda_execution_backup_20261214_184516/tables/07_package_product_relationships.csv
+
+# Generated backup copies
+*.backup_*
+*.bak_*
+*.before_*
+*.encoding_backup_*
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local backups and large generated exports
+/reports/eda_execution_backup_20261214_184516/
+/reports/quality/_backups/
+/implementation/backups/
+/reports/quality/reconciliation/fda_package_field_reconciliation.csv
+/reports/eda/tables/04_00_route_extracted_dataset.csv
+/phase2_review.zip
+
+# Excluded local backups, empty scaffolds, checkpoints, and duplicate bundles
+*.bak
+*.bak.*
+*.encoding_backup
+*.stderr.bin
+**/.ipynb_checkpoints/
+/reports/eda/verification/backups/
+/data/synthetic/
+/research/pharmaceutical_data_modeling/DATA_DICTIONARY.csv
+/research/pharmaceutical_data_modeling/ENTITY_GRAIN_MATRIX.csv
+/research/pharmaceutical_data_modeling/SOURCE_TO_TARGET_MAPPING.csv
+/research/pharmaceutical_data_modeling/LOGICAL_MODEL.mmd
+/docs/README.md
+/docs/architecture/README.md
+/docs/data_sources/README.md
+/docs/database/README.md
+/docs/development/README.md
+/database/seeds/README.md
+/=
+/MISSING
+/classCode
+/element.attrib.get
+/setup_eda_notebooks.ps1
+/setup_eda_reports_modules.ps1
+/PHARMACYOS_CORE_IMPLEMENTATION_BUNDLE.zip
+/PHARMACYOS_MART_IMPLEMENTATION_BUNDLE.zip
+/implementation/data_warehouse/audit/CORE_READINESS_EVIDENCE_BUNDLE.zip
+/implementation/data_warehouse/layers/intermediate/PHARMACYOS_INTERMEDIATE_DOCUMENTATION_BUNDLE.zip
+
+# Superseded Power BI versions
+/implementation/visualization/power_bi/_archive/
+
+# Superseded ERD release archives
+/implementation/visualization/erd/releases/pharmacyos_erd_release_20261218_131934.zip
+/implementation/visualization/erd/releases/pharmacyos_erd_release_20261218_132225_430430.zip
+/implementation/visualization/erd/releases/pharmacyos_erd_release_20261218_132600_846037.zip
+
+# Generated Airflow and Great Expectations audit logs
+/implementation/orchestration/airflow/audit/
+/implementation/quality/gx/logs/
+
+# Superseded ERD archive checksums
+/implementation/visualization/erd/releases/pharmacyos_erd_release_20261218_131934.zip.sha256
+/implementation/visualization/erd/releases/pharmacyos_erd_release_20261218_132225_430430.zip.sha256
+/implementation/visualization/erd/releases/pharmacyos_erd_release_20261218_132600_846037.zip.sha256

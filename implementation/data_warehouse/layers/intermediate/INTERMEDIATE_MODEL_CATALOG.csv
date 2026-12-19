@@ -1,0 +1,5 @@
+model_name,layer,materialization,grain,source_relations,row_count,distinct_grain_count,null_grain_count,dbt_tests,model_run_status,test_status,limitations
+int_product_package,intermediate,view,package_id,staging.stg_public__product_packages; staging.stg_public__products,257248,257248,0,4,PASS,PASS,Preserves one row per package and parent-product match status.
+int_dailymed_label_product,intermediate,view,label_product_id,staging.stg_public__dailymed_label_products; staging.stg_public__dailymed_labels; staging.stg_public__products,426,426,0,6,PASS,PASS,NDC and document_id/spl_id evidence are separate dimensions.
+int_rxnorm_package_match,intermediate,view,crosswalk_id,staging.stg_public__rxnorm_fda_package_crosswalk; staging.stg_public__product_packages; staging.stg_public__products,336580,336580,0,6,PASS,PASS,Raw NDC comparison is not normalized NDC validation.
+int_rxclass_membership,intermediate,view,membership_id,staging.stg_public__rxclass_memberships; staging.stg_public__rxclass_classes; staging.stg_public__rxclass_source_versions,327,327,0,4,PASS,PASS,Stratified sample only; not full RxCUI population coverage.

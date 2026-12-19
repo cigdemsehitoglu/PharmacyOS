@@ -1,0 +1,6 @@
+query_rxcui,http_status,membership_count,returned_drug_rxcui_count,distinct_relationship_count,source_counts
+1000000,200,98,6,98,"{""ATCPROD"": 2, ""VA"": 2, ""ATC"": 3, ""MEDRT"": 66, ""SNOMEDCT"": 5, ""DAILYMED"": 10, ""FDASPL"": 10}"
+1000001,200,98,6,98,"{""ATCPROD"": 2, ""VA"": 2, ""ATC"": 3, ""MEDRT"": 66, ""SNOMEDCT"": 5, ""DAILYMED"": 10, ""FDASPL"": 10}"
+1000003,200,98,6,98,"{""ATCPROD"": 2, ""VA"": 2, ""ATC"": 3, ""MEDRT"": 66, ""SNOMEDCT"": 5, ""DAILYMED"": 10, ""FDASPL"": 10}"
+1000005,200,98,6,98,"{""ATCPROD"": 2, ""VA"": 2, ""ATC"": 3, ""MEDRT"": 66, ""SNOMEDCT"": 5, ""DAILYMED"": 10, ""FDASPL"": 10}"
+1000009,200,56,4,56,"{""SNOMEDCT"": 4, ""MEDRT"": 37, ""DAILYMED"": 3, ""FDASPL"": 3, ""ATC"": 7, ""FMTSME"": 2}"

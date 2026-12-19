@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PharmacyOS | ERD Gallery</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --background: #0b1220;
+    --surface: #141f30;
+    --surface-light: #1a2a40;
+    --border: #2c5279;
+    --accent: #48a9ff;
+    --text: #e7f0fa;
+    --muted: #9db0c5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 5%;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+}
+
+header {
+    padding: 36px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #132b46, #101b2c);
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(27px, 4vw, 42px);
+    margin: 16px 0 10px;
+}
+
+header p {
+    color: var(--muted);
+    max-width: 850px;
+    line-height: 1.7;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 35px;
+}
+
+.summary-item {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.summary-item strong {
+    display: block;
+    font-size: 28px;
+    color: var(--accent);
+}
+
+.summary-item span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section-title {
+    margin: 35px 0 18px;
+    font-size: 21px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.diagram-card {
+    min-width: 0;
+    overflow: hidden;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-number {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.format-tag {
+    padding: 5px 9px;
+    color: #b9d8f5;
+    background: #183550;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.diagram-card h2 {
+    margin: 18px 0 8px;
+    font-size: 20px;
+}
+
+.description {
+    min-height: 42px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.preview-link {
+    display: block;
+    margin-top: 18px;
+    padding: 10px;
+    background: #0d1828;
+    border: 1px solid #253e5c;
+    border-radius: 9px;
+}
+
+.preview-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.metrics div {
+    padding: 10px 4px;
+    text-align: center;
+    background: var(--surface-light);
+    border-radius: 7px;
+}
+
+.metrics strong {
+    display: block;
+    font-size: 17px;
+}
+
+.metrics span {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.card-actions a,
+.navigation a {
+    color: var(--accent);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.card-actions a:hover,
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 35px;
+    padding: 23px;
+    border-top: 1px solid var(--border);
+}
+
+footer {
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 18px;
+    }
+
+    header {
+        padding: 23px;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="eyebrow">PHARMACEUTICAL DATA ENGINEERING</div>
+    <h1>PharmacyOS Entity Relationship Diagrams</h1>
+    <p>
+        PostgreSQL-derived schema documentation and domain-level
+        entity relationship diagrams. All displayed physical
+        relationships are based on declared database constraints.
+    </p>
+</header>
+
+<section class="summary">
+    <div class="summary-item">
+        <strong>21</strong>
+        <span>PostgreSQL Tables</span>
+    </div>
+    <div class="summary-item">
+        <strong>223</strong>
+        <span>Database Columns</span>
+    </div>
+    <div class="summary-item">
+        <strong>21</strong>
+        <span>Primary Key Constraints</span>
+    </div>
+    <div class="summary-item">
+        <strong>20</strong>
+        <span>Foreign Key Constraints</span>
+    </div>
+</section>
+
+<h2 class="section-title">Schema Diagram Collection</h2>
+
+<section class="gallery">
+
+    <article class="diagram-card">
+        <div class="card-top">
+            <span class="card-number">DIAGRAM 01</span>
+            <span class="format-tag">PNG + SVG</span>
+        </div>
+
+        <h2>Complete PostgreSQL Schema</h2>
+
+        <p class="description">
+            All 21 tables and all 20 declared foreign key relationships.
+        </p>
+
+        <a class="preview-link" href="../diagrams/overview/pharmacyos_erd_overview.svg">
+            <img
+                src="../diagrams/overview/pharmacyos_erd_overview.png"
+                alt="Complete PostgreSQL Schema entity relationship diagram"
+                loading="lazy"
+            >
+        </a>
+
+        <div class="metrics">
+            <div>
+                <strong>21</strong>
+                <span>Tables</span>
+            </div>
+            <div>
+                <strong>223</strong>
+                <span>Columns</span>
+            </div>
+            <div>
+                <strong>20</strong>
+                <span>Internal FKs</span>
+            </div>
+            <div>
+                <strong>0</strong>
+                <span>External FKs</span>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <a href="../diagrams/overview/pharmacyos_erd_overview.png">Open PNG</a>
+            <a href="../diagrams/overview/pharmacyos_erd_overview.svg">Open SVG</a>
+        </div>
+    </article>
+
+
+    <article class="diagram-card">
+        <div class="card-top">
+            <span class="card-number">DIAGRAM 02</span>
+            <span class="format-tag">PNG + SVG</span>
+        </div>
+
+        <h2>Product &amp; DailyMed</h2>
+
+        <p class="description">
+            Domain-level PostgreSQL schema with actual columns, data types, and declared foreign key relationships.
+        </p>
+
+        <a class="preview-link" href="../diagrams/domains/pharmacyos_erd_product_dailymed.svg">
+            <img
+                src="../diagrams/domains/pharmacyos_erd_product_dailymed.png"
+                alt="Product &amp; DailyMed entity relationship diagram"
+                loading="lazy"
+            >
+        </a>
+
+        <div class="metrics">
+            <div>
+                <strong>5</strong>
+                <span>Tables</span>
+            </div>
+            <div>
+                <strong>41</strong>
+                <span>Columns</span>
+            </div>
+            <div>
+                <strong>4</strong>
+                <span>Internal FKs</span>
+            </div>
+            <div>
+                <strong>0</strong>
+                <span>External FKs</span>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <a href="../diagrams/domains/pharmacyos_erd_product_dailymed.png">Open PNG</a>
+            <a href="../diagrams/domains/pharmacyos_erd_product_dailymed.svg">Open SVG</a>
+        </div>
+    </article>
+
+
+    <article class="diagram-card">
+        <div class="card-top">
+            <span class="card-number">DIAGRAM 03</span>
+            <span class="format-tag">PNG + SVG</span>
+        </div>
+
+        <h2>RxNorm Terminology</h2>
+
+        <p class="description">
+            Domain-level PostgreSQL schema with actual columns, data types, and declared foreign key relationships.
+        </p>
+
+        <a class="preview-link" href="../diagrams/domains/pharmacyos_erd_rxnorm.svg">
+            <img
+                src="../diagrams/domains/pharmacyos_erd_rxnorm.png"
+                alt="RxNorm Terminology entity relationship diagram"
+                loading="lazy"
+            >
+        </a>
+
+        <div class="metrics">
+            <div>
+                <strong>6</strong>
+                <span>Tables</span>
+            </div>
+            <div>
+                <strong>89</strong>
+                <span>Columns</span>
+            </div>
+            <div>
+                <strong>5</strong>
+                <span>Internal FKs</span>
+            </div>
+            <div>
+                <strong>2</strong>
+                <span>External FKs</span>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <a href="../diagrams/domains/pharmacyos_erd_rxnorm.png">Open PNG</a>
+            <a href="../diagrams/domains/pharmacyos_erd_rxnorm.svg">Open SVG</a>
+        </div>
+    </article>
+
+
+    <article class="diagram-card">
+        <div class="card-top">
+            <span class="card-number">DIAGRAM 04</span>
+            <span class="format-tag">PNG + SVG</span>
+        </div>
+
+        <h2>RxClass Classification</h2>
+
+        <p class="description">
+            Domain-level PostgreSQL schema with actual columns, data types, and declared foreign key relationships.
+        </p>
+
+        <a class="preview-link" href="../diagrams/domains/pharmacyos_erd_rxclass.svg">
+            <img
+                src="../diagrams/domains/pharmacyos_erd_rxclass.png"
+                alt="RxClass Classification entity relationship diagram"
+                loading="lazy"
+            >
+        </a>
+
+        <div class="metrics">
+            <div>
+                <strong>3</strong>
+                <span>Tables</span>
+            </div>
+            <div>
+                <strong>25</strong>
+                <span>Columns</span>
+            </div>
+            <div>
+                <strong>0</strong>
+                <span>Internal FKs</span>
+            </div>
+            <div>
+                <strong>0</strong>
+                <span>External FKs</span>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <a href="../diagrams/domains/pharmacyos_erd_rxclass.png">Open PNG</a>
+            <a href="../diagrams/domains/pharmacyos_erd_rxclass.svg">Open SVG</a>
+        </div>
+    </article>
+
+
+    <article class="diagram-card">
+        <div class="card-top">
+            <span class="card-number">DIAGRAM 05</span>
+            <span class="format-tag">PNG + SVG</span>
+        </div>
+
+        <h2>NPPES Provider Directory</h2>
+
+        <p class="description">
+            Domain-level PostgreSQL schema with actual columns, data types, and declared foreign key relationships.
+        </p>
+
+        <a class="preview-link" href="../diagrams/domains/pharmacyos_erd_nppes.svg">
+            <img
+                src="../diagrams/domains/pharmacyos_erd_nppes.png"
+                alt="NPPES Provider Directory entity relationship diagram"
+                loading="lazy"
+            >
+        </a>
+
+        <div class="metrics">
+            <div>
+                <strong>2</strong>
+                <span>Tables</span>
+            </div>
+            <div>
+                <strong>27</strong>
+                <span>Columns</span>
+            </div>
+            <div>
+                <strong>1</strong>
+                <span>Internal FKs</span>
+            </div>
+            <div>
+                <strong>0</strong>
+                <span>External FKs</span>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <a href="../diagrams/domains/pharmacyos_erd_nppes.png">Open PNG</a>
+            <a href="../diagrams/domains/pharmacyos_erd_nppes.svg">Open SVG</a>
+        </div>
+    </article>
+
+
+    <article class="diagram-card">
+        <div class="card-top">
+            <span class="card-number">DIAGRAM 06</span>
+            <span class="format-tag">PNG + SVG</span>
+        </div>
+
+        <h2>Pharmacy Operations</h2>
+
+        <p class="description">
+            Domain-level PostgreSQL schema with actual columns, data types, and declared foreign key relationships.
+        </p>
+
+        <a class="preview-link" href="../diagrams/domains/pharmacyos_erd_pharmacy_operations.svg">
+            <img
+                src="../diagrams/domains/pharmacyos_erd_pharmacy_operations.png"
+                alt="Pharmacy Operations entity relationship diagram"
+                loading="lazy"
+            >
+        </a>
+
+        <div class="metrics">
+            <div>
+                <strong>5</strong>
+                <span>Tables</span>
+            </div>
+            <div>
+                <strong>41</strong>
+                <span>Columns</span>
+            </div>
+            <div>
+                <strong>5</strong>
+                <span>Internal FKs</span>
+            </div>
+            <div>
+                <strong>3</strong>
+                <span>External FKs</span>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <a href="../diagrams/domains/pharmacyos_erd_pharmacy_operations.png">Open PNG</a>
+            <a href="../diagrams/domains/pharmacyos_erd_pharmacy_operations.svg">Open SVG</a>
+        </div>
+    </article>
+
+</section>
+
+<nav class="navigation">
+    <a href="../README.md">ERD Project README</a>
+    <a href="../docs/ERD_DELIVERY_INDEX.md">Delivery Index</a>
+    <a href="../data/foreign_key_relationships.csv">Foreign Key Inventory</a>
+    <a href="../data/column_inventory.csv">Column Inventory</a>
+    <a href="../releases/RELEASE_CATALOG.csv">Release Catalog</a>
+</nav>
+
+<footer>
+    <strong>PharmacyOS</strong> | PostgreSQL Schema Documentation
+    <br>
+    Database: pharmacyos | Schema: public
+    <br>
+    This gallery is a local static HTML artifact. No external
+    dashboard service or remote JavaScript dependency is required.
+</footer>
+
+</div>
+</body>
+</html>

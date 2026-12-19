@@ -1,0 +1,165 @@
+dictionary_id,layer,entity,attribute_name,logical_data_type,physical_data_type,nullable,definition,source_system,source_field,key_or_role,status,notes
+DD-001,core,products,product_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing product record identifier,PharmacyOS,product_id,Primary key,EXISTING_FIELD,Physical definition pending database inspection
+DD-002,staging,products,ndc_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Original FDA product NDC value,FDA openFDA / NDC,ndc,Source identifier,EXISTING_FIELD,Preserve raw value
+DD-003,intermediate,products,ndc_normalized,String,PENDING_INSPECTION,PENDING_INSPECTION,Normalized product NDC used for comparison,FDA openFDA / NDC,ndc,Derived identifier,PROPOSED_ATTRIBUTE,Normalization rule and version must be documented
+DD-004,staging,products,product_name,String,PENDING_INSPECTION,PENDING_INSPECTION,Source product name,FDA openFDA / NDC,product_name,Descriptive attribute,EXISTING_FIELD,
+DD-005,staging,products,brand_name,String,PENDING_INSPECTION,PENDING_INSPECTION,Source brand name,FDA openFDA / NDC,brand_name,Descriptive attribute,EXISTING_FIELD,
+DD-006,staging,products,generic_name,String,PENDING_INSPECTION,PENDING_INSPECTION,Source generic name,FDA openFDA / NDC,generic_name,Descriptive attribute,EXISTING_FIELD,
+DD-007,staging,products,dosage_form,String,PENDING_INSPECTION,PENDING_INSPECTION,Source dosage form,FDA openFDA / NDC,dosage_form,Descriptive attribute,EXISTING_FIELD,
+DD-008,staging,products,strength,String,PENDING_INSPECTION,PENDING_INSPECTION,Source product strength representation,FDA openFDA / NDC,strength,Descriptive attribute,EXISTING_FIELD,Do not assume normalized clinical strength
+DD-009,staging,products,manufacturer_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Manufacturer name as supplied by source,FDA openFDA / NDC,manufacturer,Source descriptive attribute,EXISTING_FIELD,Not a canonical organization identifier
+DD-010,staging,products,product_type,String,PENDING_INSPECTION,PENDING_INSPECTION,Source product type,FDA openFDA / NDC,product_type,Descriptive attribute,EXISTING_FIELD,
+DD-011,staging,products,route,String,PENDING_INSPECTION,PENDING_INSPECTION,Source route of administration,FDA openFDA / NDC,route,Descriptive attribute,EXISTING_FIELD,
+DD-012,staging,products,marketing_category,String,PENDING_INSPECTION,PENDING_INSPECTION,Source marketing category,FDA openFDA / NDC,marketing_category,Descriptive attribute,EXISTING_FIELD,
+DD-013,staging,products,application_number,String,PENDING_INSPECTION,PENDING_INSPECTION,Source application number,FDA openFDA / NDC,application_number,Source attribute,EXISTING_FIELD,
+DD-014,staging,products,spl_id,String,PENDING_INSPECTION,PENDING_INSPECTION,Source SPL identifier associated with product,FDA openFDA / NDC,spl_id,Source reference,EXISTING_FIELD,Not assumed unique
+DD-015,staging,products,marketing_start_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Marketing start date from source,FDA openFDA / NDC,marketing_start_date,Date attribute,EXISTING_FIELD,
+DD-016,staging,products,marketing_end_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Marketing end date from source,FDA openFDA / NDC,marketing_end_date,Date attribute,EXISTING_FIELD,
+DD-017,staging,products,listing_expiration_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Listing expiration date from source,FDA openFDA / NDC,listing_expiration_date,Date attribute,EXISTING_FIELD,
+DD-018,staging,products,finished,String,PENDING_INSPECTION,PENDING_INSPECTION,Source finished status value,FDA openFDA / NDC,finished,Source attribute,EXISTING_FIELD,Preserve source semantics
+DD-019,core,product_packages,package_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing package record identifier,PharmacyOS,package_id,Primary key,EXISTING_FIELD,
+DD-020,core,product_packages,product_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Parent product identifier,FDA NDC,product_id,Foreign key candidate,EXISTING_FIELD,Verify physical constraint during baseline inspection
+DD-021,staging,product_packages,package_ndc_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Original package NDC value,FDA NDC,package_ndc,Source identifier,EXISTING_FIELD,Preserve raw value
+DD-022,staging,product_packages,description,String,PENDING_INSPECTION,PENDING_INSPECTION,Package description,FDA NDC,description,Descriptive attribute,EXISTING_FIELD,
+DD-023,staging,product_packages,marketing_start_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Package marketing start date,FDA NDC,marketing_start_date,Date attribute,EXISTING_FIELD,
+DD-024,staging,product_packages,sample,String,PENDING_INSPECTION,PENDING_INSPECTION,Source package sample indicator,FDA NDC,sample,Source attribute,EXISTING_FIELD,Preserve source representation
+DD-025,core,drug_ingredients,ingredient_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing product ingredient association identifier,PharmacyOS,ingredient_id,Primary key,EXISTING_FIELD,Not a canonical ingredient identifier
+DD-026,core,drug_ingredients,product_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Product associated with ingredient,FDA Drug Product Data,product_id,Foreign key candidate,EXISTING_FIELD,Verify physical constraint
+DD-027,staging,drug_ingredients,ingredient_name_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Original source ingredient name,FDA Drug Product Data,ingredient_name,Source descriptive attribute,EXISTING_FIELD,Canonical ingredient identity unresolved
+DD-028,staging,drug_ingredients,strength_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Original ingredient strength representation,FDA Drug Product Data,strength,Source descriptive attribute,EXISTING_FIELD,Combination product coverage requires validation
+DD-029,core,dailymed_labels,set_id,String,PENDING_INSPECTION,PENDING_INSPECTION,DailyMed SPL set identifier,DailyMed SPL,set_id,Primary key,EXISTING_FIELD,Source identifier
+DD-030,staging,dailymed_labels,document_id,String,PENDING_INSPECTION,PENDING_INSPECTION,DailyMed document identifier,DailyMed SPL,document_id,Source identifier,EXISTING_FIELD,Not assumed unique
+DD-031,staging,dailymed_labels,title,String,PENDING_INSPECTION,PENDING_INSPECTION,Source SPL label title,DailyMed SPL,title,Descriptive attribute,EXISTING_FIELD,Do not synthesize missing titles
+DD-032,staging,dailymed_labels,published_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Source label publication date,DailyMed SPL,published_date,Date attribute,EXISTING_FIELD,
+DD-033,staging,dailymed_labels,manufacturer_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Manufacturer text in SPL source,DailyMed SPL,manufacturer,Source descriptive attribute,EXISTING_FIELD,Not a canonical organization identifier
+DD-034,staging,dailymed_labels,category,String,PENDING_INSPECTION,PENDING_INSPECTION,Source label category,DailyMed SPL,category,Descriptive attribute,EXISTING_FIELD,
+DD-035,staging,dailymed_labels,source_filename,String,PENDING_INSPECTION,PENDING_INSPECTION,Original source filename,DailyMed SPL,source_filename,Provenance attribute,EXISTING_FIELD,Retain source file traceability
+DD-036,core,dailymed_label_products,label_product_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing label-product association identifier,PharmacyOS,label_product_id,Primary key,EXISTING_FIELD,
+DD-037,core,dailymed_label_products,set_id,String,PENDING_INSPECTION,PENDING_INSPECTION,Associated SPL label identifier,DailyMed SPL,set_id,Relationship reference,EXISTING_FIELD,Verify physical constraint
+DD-038,core,dailymed_label_products,product_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Associated product identifier,FDA NDC,product_id,Relationship reference,EXISTING_FIELD,Verify physical constraint
+DD-039,intermediate,dailymed_label_products,ndc_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Source NDC used in label-product matching,DailyMed SPL + FDA NDC,ndc,Match evidence,EXISTING_FIELD,Preserve raw evidence
+DD-040,intermediate,dailymed_label_products,match_status,String,PENDING_INSPECTION,PENDING_INSPECTION,Classification of label-product relationship evidence,PharmacyOS reconciliation,TBD,Relationship status,PROPOSED_ATTRIBUTE,Status vocabulary requires approval
+DD-041,intermediate,dailymed_label_products,match_method,String,PENDING_INSPECTION,PENDING_INSPECTION,Method used to establish label-product relationship,PharmacyOS reconciliation,TBD,Relationship provenance,PROPOSED_ATTRIBUTE,Distinguish exact NDC match from corroboration
+DD-042,core,nppes_providers,provider_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing provider record identifier,PharmacyOS,provider_id,Primary key,EXISTING_FIELD,
+DD-043,staging,nppes_providers,npi,String,PENDING_INSPECTION,PENDING_INSPECTION,National Provider Identifier,CMS NPPES,npi,Source business identifier,EXISTING_FIELD,Validate uniqueness
+DD-044,staging,nppes_providers,entity_type,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider entity type,CMS NPPES,entity_type,Descriptive attribute,EXISTING_FIELD,
+DD-045,staging,nppes_providers,organization_name,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider organization name,CMS NPPES,organization_name,Descriptive attribute,EXISTING_FIELD,
+DD-046,staging,nppes_providers,last_name,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider last name,CMS NPPES,last_name,Descriptive attribute,EXISTING_FIELD,
+DD-047,staging,nppes_providers,first_name,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider first name,CMS NPPES,first_name,Descriptive attribute,EXISTING_FIELD,
+DD-048,staging,nppes_providers,middle_name,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider middle name,CMS NPPES,middle_name,Descriptive attribute,EXISTING_FIELD,
+DD-049,staging,nppes_providers,credential,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider credential,CMS NPPES,credential,Descriptive attribute,EXISTING_FIELD,
+DD-050,staging,nppes_providers,address_line_1,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider address line one,CMS NPPES,address_line_1,Address attribute,EXISTING_FIELD,
+DD-051,staging,nppes_providers,address_line_2,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider address line two,CMS NPPES,address_line_2,Address attribute,EXISTING_FIELD,
+DD-052,staging,nppes_providers,city,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider city,CMS NPPES,city,Address attribute,EXISTING_FIELD,
+DD-053,staging,nppes_providers,state,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider state,CMS NPPES,state,Address attribute,EXISTING_FIELD,
+DD-054,staging,nppes_providers,postal_code,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider postal code,CMS NPPES,postal_code,Address attribute,EXISTING_FIELD,
+DD-055,staging,nppes_providers,country_code,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider country code,CMS NPPES,country_code,Address attribute,EXISTING_FIELD,
+DD-056,staging,nppes_providers,telephone,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider telephone,CMS NPPES,telephone,Contact attribute,EXISTING_FIELD,
+DD-057,staging,nppes_providers,deactivation_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Provider deactivation date,CMS NPPES,deactivation_date,Status attribute,EXISTING_FIELD,
+DD-058,staging,nppes_providers,reactivation_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Provider reactivation date,CMS NPPES,reactivation_date,Status attribute,EXISTING_FIELD,
+DD-059,staging,nppes_providers,last_update_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Provider record last update date,CMS NPPES,last_update_date,Audit attribute,EXISTING_FIELD,
+DD-060,core,nppes_provider_taxonomies,taxonomy_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing provider-taxonomy association identifier,PharmacyOS,taxonomy_id,Primary key,EXISTING_FIELD,
+DD-061,core,nppes_provider_taxonomies,npi,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider NPI associated with taxonomy,CMS NPPES,npi,Relationship reference,EXISTING_FIELD,Validate provider reference
+DD-062,core,nppes_provider_taxonomies,taxonomy_code,String,PENDING_INSPECTION,PENDING_INSPECTION,Provider taxonomy code,CMS NPPES,taxonomy_code,Relationship attribute,EXISTING_FIELD,Multiple taxonomy associations may exist
+DD-063,core,nppes_provider_taxonomies,is_primary_taxonomy,Boolean,PENDING_INSPECTION,PENDING_INSPECTION,Indicates primary taxonomy association,CMS NPPES,is_primary_taxonomy,Relationship attribute,EXISTING_FIELD,Primary taxonomy validation pending
+DD-064,core,rxnorm_concepts,rxcui,String,PENDING_INSPECTION,PENDING_INSPECTION,RxNorm concept identifier,NLM RxNorm,rxcui,Primary key,EXISTING_FIELD,Concept identifier
+DD-065,staging,rxnorm_concepts,source_release_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,RxNorm source release date,NLM RxNorm,source_release_date,Provenance attribute,EXISTING_FIELD,
+DD-066,staging,rxnorm_concepts,release_label,String,PENDING_INSPECTION,PENDING_INSPECTION,RxNorm release label,NLM RxNorm,release_label,Provenance attribute,EXISTING_FIELD,
+DD-067,staging,rxnorm_concepts,atom_count,Integer,PENDING_INSPECTION,PENDING_INSPECTION,Source atom count associated with concept,NLM RxNorm,atom_count,Descriptive attribute,EXISTING_FIELD,Reconcile with atom records
+DD-068,core,rxnorm_atoms,rxaui,String,PENDING_INSPECTION,PENDING_INSPECTION,RxNorm atom identifier,NLM RxNorm,rxaui,Primary key,EXISTING_FIELD,Distinct from RXCUI
+DD-069,core,rxnorm_atoms,rxcui,String,PENDING_INSPECTION,PENDING_INSPECTION,Concept identifier associated with atom,NLM RxNorm,rxcui,Relationship reference,EXISTING_FIELD,Validate concept reference
+DD-070,staging,rxnorm_atoms,lat,String,PENDING_INSPECTION,PENDING_INSPECTION,Language identifier,NLM RxNorm,lat,Source attribute,EXISTING_FIELD,
+DD-071,staging,rxnorm_atoms,ts,String,PENDING_INSPECTION,PENDING_INSPECTION,Term status,NLM RxNorm,ts,Source attribute,EXISTING_FIELD,
+DD-072,staging,rxnorm_atoms,lui,String,PENDING_INSPECTION,PENDING_INSPECTION,Lexical unique identifier,NLM RxNorm,lui,Source attribute,EXISTING_FIELD,
+DD-073,staging,rxnorm_atoms,stt,String,PENDING_INSPECTION,PENDING_INSPECTION,String type,NLM RxNorm,stt,Source attribute,EXISTING_FIELD,
+DD-074,staging,rxnorm_atoms,sui,String,PENDING_INSPECTION,PENDING_INSPECTION,String unique identifier,NLM RxNorm,sui,Source attribute,EXISTING_FIELD,
+DD-075,staging,rxnorm_atoms,ispref,String,PENDING_INSPECTION,PENDING_INSPECTION,Preferred term indicator,NLM RxNorm,ispref,Source attribute,EXISTING_FIELD,Preserve source representation until type verified
+DD-076,staging,rxnorm_atoms,saui,String,PENDING_INSPECTION,PENDING_INSPECTION,Source atom unique identifier,NLM RxNorm,saui,Source attribute,EXISTING_FIELD,
+DD-077,staging,rxnorm_atoms,scui,String,PENDING_INSPECTION,PENDING_INSPECTION,Source concept unique identifier,NLM RxNorm,scui,Source attribute,EXISTING_FIELD,
+DD-078,staging,rxnorm_atoms,sdui,String,PENDING_INSPECTION,PENDING_INSPECTION,Source description unique identifier,NLM RxNorm,sdui,Source attribute,EXISTING_FIELD,
+DD-079,staging,rxnorm_atoms,sab,String,PENDING_INSPECTION,PENDING_INSPECTION,Source abbreviation,NLM RxNorm,sab,Source vocabulary,EXISTING_FIELD,
+DD-080,staging,rxnorm_atoms,tty,String,PENDING_INSPECTION,PENDING_INSPECTION,Term type identifier,NLM RxNorm,tty,Source attribute,EXISTING_FIELD,
+DD-081,staging,rxnorm_atoms,code,String,PENDING_INSPECTION,PENDING_INSPECTION,Source code,NLM RxNorm,code,Source attribute,EXISTING_FIELD,
+DD-082,staging,rxnorm_atoms,str,String,PENDING_INSPECTION,PENDING_INSPECTION,Source atom string,NLM RxNorm,str,Descriptive attribute,EXISTING_FIELD,
+DD-083,staging,rxnorm_atoms,srl,String,PENDING_INSPECTION,PENDING_INSPECTION,Source restriction level,NLM RxNorm,srl,Source attribute,EXISTING_FIELD,
+DD-084,staging,rxnorm_atoms,suppress,String,PENDING_INSPECTION,PENDING_INSPECTION,Source suppression indicator,NLM RxNorm,suppress,Source attribute,EXISTING_FIELD,
+DD-085,staging,rxnorm_atoms,cvf,String,PENDING_INSPECTION,PENDING_INSPECTION,Source CVF value,NLM RxNorm,cvf,Source attribute,EXISTING_FIELD,
+DD-086,staging,rxnorm_atoms,source_release_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Source release date,NLM RxNorm,source_release_date,Provenance attribute,EXISTING_FIELD,
+DD-087,core,rxnorm_attributes,attribute_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing RxNorm attribute record identifier,PharmacyOS,attribute_id,Primary key,EXISTING_FIELD,
+DD-088,staging,rxnorm_attributes,source_row_hash,String,PENDING_INSPECTION,PENDING_INSPECTION,Hash representing source attribute row,NLM RxNorm,source_row_hash,Traceability attribute,EXISTING_FIELD,
+DD-089,staging,rxnorm_attributes,rxcui,String,PENDING_INSPECTION,PENDING_INSPECTION,Associated RxNorm concept identifier,NLM RxNorm,rxcui,Relationship reference,EXISTING_FIELD,
+DD-090,staging,rxnorm_attributes,rxaui,String,PENDING_INSPECTION,PENDING_INSPECTION,Associated RxNorm atom identifier,NLM RxNorm,rxaui,Relationship reference,EXISTING_FIELD,
+DD-091,staging,rxnorm_attributes,stype,String,PENDING_INSPECTION,PENDING_INSPECTION,Source attribute type,NLM RxNorm,stype,Source attribute,EXISTING_FIELD,
+DD-092,staging,rxnorm_attributes,code,String,PENDING_INSPECTION,PENDING_INSPECTION,Source code,NLM RxNorm,code,Source attribute,EXISTING_FIELD,
+DD-093,staging,rxnorm_attributes,atui,String,PENDING_INSPECTION,PENDING_INSPECTION,Attribute identifier,NLM RxNorm,atui,Source identifier,EXISTING_FIELD,
+DD-094,staging,rxnorm_attributes,satui,String,PENDING_INSPECTION,PENDING_INSPECTION,Source attribute identifier,NLM RxNorm,satui,Source identifier,EXISTING_FIELD,
+DD-095,staging,rxnorm_attributes,atn,String,PENDING_INSPECTION,PENDING_INSPECTION,Attribute name,NLM RxNorm,atn,Descriptive attribute,EXISTING_FIELD,
+DD-096,staging,rxnorm_attributes,sab,String,PENDING_INSPECTION,PENDING_INSPECTION,Source vocabulary abbreviation,NLM RxNorm,sab,Source vocabulary,EXISTING_FIELD,
+DD-097,staging,rxnorm_attributes,atv,String,PENDING_INSPECTION,PENDING_INSPECTION,Attribute value,NLM RxNorm,atv,Source attribute,EXISTING_FIELD,
+DD-098,staging,rxnorm_attributes,suppress,String,PENDING_INSPECTION,PENDING_INSPECTION,Source suppression indicator,NLM RxNorm,suppress,Source attribute,EXISTING_FIELD,
+DD-099,staging,rxnorm_attributes,cvf,String,PENDING_INSPECTION,PENDING_INSPECTION,Source CVF value,NLM RxNorm,cvf,Source attribute,EXISTING_FIELD,
+DD-100,staging,rxnorm_attributes,source_release_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Source release date,NLM RxNorm,source_release_date,Provenance attribute,EXISTING_FIELD,
+DD-101,core,rxnorm_relationships,relationship_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing RxNorm relationship record identifier,PharmacyOS,relationship_id,Primary key,EXISTING_FIELD,
+DD-102,staging,rxnorm_relationships,source_row_hash,String,PENDING_INSPECTION,PENDING_INSPECTION,Hash representing source relationship row,NLM RxNorm,source_row_hash,Traceability attribute,EXISTING_FIELD,
+DD-103,staging,rxnorm_relationships,rxcui1,String,PENDING_INSPECTION,PENDING_INSPECTION,First concept endpoint,NLM RxNorm,rxcui1,Relationship endpoint,EXISTING_FIELD,Logical endpoint validation required
+DD-104,staging,rxnorm_relationships,rxaui1,String,PENDING_INSPECTION,PENDING_INSPECTION,First atom endpoint,NLM RxNorm,rxaui1,Relationship endpoint,EXISTING_FIELD,Logical endpoint validation required
+DD-105,staging,rxnorm_relationships,stype1,String,PENDING_INSPECTION,PENDING_INSPECTION,First endpoint type,NLM RxNorm,stype1,Relationship semantics,EXISTING_FIELD,
+DD-106,staging,rxnorm_relationships,rel,String,PENDING_INSPECTION,PENDING_INSPECTION,Relationship type,NLM RxNorm,rel,Relationship semantics,EXISTING_FIELD,
+DD-107,staging,rxnorm_relationships,rxcui2,String,PENDING_INSPECTION,PENDING_INSPECTION,Second concept endpoint,NLM RxNorm,rxcui2,Relationship endpoint,EXISTING_FIELD,Logical endpoint validation required
+DD-108,staging,rxnorm_relationships,rxaui2,String,PENDING_INSPECTION,PENDING_INSPECTION,Second atom endpoint,NLM RxNorm,rxaui2,Relationship endpoint,EXISTING_FIELD,Logical endpoint validation required
+DD-109,staging,rxnorm_relationships,stype2,String,PENDING_INSPECTION,PENDING_INSPECTION,Second endpoint type,NLM RxNorm,stype2,Relationship semantics,EXISTING_FIELD,
+DD-110,staging,rxnorm_relationships,rela,String,PENDING_INSPECTION,PENDING_INSPECTION,Relationship attribute,NLM RxNorm,rela,Relationship semantics,EXISTING_FIELD,
+DD-111,staging,rxnorm_relationships,rui,String,PENDING_INSPECTION,PENDING_INSPECTION,Relationship unique identifier,NLM RxNorm,rui,Source identifier,EXISTING_FIELD,
+DD-112,staging,rxnorm_relationships,srui,String,PENDING_INSPECTION,PENDING_INSPECTION,Source relationship unique identifier,NLM RxNorm,srui,Source identifier,EXISTING_FIELD,
+DD-113,staging,rxnorm_relationships,sab,String,PENDING_INSPECTION,PENDING_INSPECTION,Source vocabulary abbreviation,NLM RxNorm,sab,Source vocabulary,EXISTING_FIELD,
+DD-114,staging,rxnorm_relationships,sl,String,PENDING_INSPECTION,PENDING_INSPECTION,Source relationship value,NLM RxNorm,sl,Source attribute,EXISTING_FIELD,
+DD-115,staging,rxnorm_relationships,dir,String,PENDING_INSPECTION,PENDING_INSPECTION,Relationship direction indicator,NLM RxNorm,dir,Relationship semantics,EXISTING_FIELD,
+DD-116,staging,rxnorm_relationships,rg,String,PENDING_INSPECTION,PENDING_INSPECTION,Source relationship group,NLM RxNorm,rg,Source attribute,EXISTING_FIELD,
+DD-117,staging,rxnorm_relationships,suppress,String,PENDING_INSPECTION,PENDING_INSPECTION,Source suppression indicator,NLM RxNorm,suppress,Source attribute,EXISTING_FIELD,
+DD-118,staging,rxnorm_relationships,cvf,String,PENDING_INSPECTION,PENDING_INSPECTION,Source CVF value,NLM RxNorm,cvf,Source attribute,EXISTING_FIELD,
+DD-119,staging,rxnorm_relationships,source_release_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Source release date,NLM RxNorm,source_release_date,Provenance attribute,EXISTING_FIELD,
+DD-120,core,rxnorm_ndc_crosswalk,ndc_assertion_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing RxNorm NDC assertion identifier,PharmacyOS,ndc_assertion_id,Primary key,EXISTING_FIELD,
+DD-121,staging,rxnorm_ndc_crosswalk,attribute_hash,String,PENDING_INSPECTION,PENDING_INSPECTION,Source attribute hash,NLM RxNorm,attribute_hash,Traceability attribute,EXISTING_FIELD,
+DD-122,staging,rxnorm_ndc_crosswalk,rxcui,String,PENDING_INSPECTION,PENDING_INSPECTION,Associated RxNorm concept identifier,NLM RxNorm,rxcui,Relationship reference,EXISTING_FIELD,
+DD-123,staging,rxnorm_ndc_crosswalk,rxaui,String,PENDING_INSPECTION,PENDING_INSPECTION,Associated RxNorm atom identifier,NLM RxNorm,rxaui,Relationship reference,EXISTING_FIELD,
+DD-124,staging,rxnorm_ndc_crosswalk,stype,String,PENDING_INSPECTION,PENDING_INSPECTION,Source attribute type,NLM RxNorm,stype,Source attribute,EXISTING_FIELD,
+DD-125,staging,rxnorm_ndc_crosswalk,code,String,PENDING_INSPECTION,PENDING_INSPECTION,Source code,NLM RxNorm,code,Source attribute,EXISTING_FIELD,
+DD-126,staging,rxnorm_ndc_crosswalk,atui,String,PENDING_INSPECTION,PENDING_INSPECTION,Attribute identifier,NLM RxNorm,atui,Source identifier,EXISTING_FIELD,
+DD-127,staging,rxnorm_ndc_crosswalk,source_sab,String,PENDING_INSPECTION,PENDING_INSPECTION,Source vocabulary abbreviation,NLM RxNorm,source_sab,Source vocabulary,EXISTING_FIELD,
+DD-128,staging,rxnorm_ndc_crosswalk,ndc_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Original RxNorm NDC assertion,NLM RxNorm,ndc_raw,Source identifier,EXISTING_FIELD,
+DD-129,intermediate,rxnorm_ndc_crosswalk,ndc_normalized,String,PENDING_INSPECTION,PENDING_INSPECTION,Normalized RxNorm NDC assertion,NLM RxNorm,ndc_normalized,Derived identifier,EXISTING_FIELD,Retain normalization rule version
+DD-130,staging,rxnorm_ndc_crosswalk,suppress,String,PENDING_INSPECTION,PENDING_INSPECTION,Source suppression indicator,NLM RxNorm,suppress,Source attribute,EXISTING_FIELD,
+DD-131,staging,rxnorm_ndc_crosswalk,source_release_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Source release date,NLM RxNorm,source_release_date,Provenance attribute,EXISTING_FIELD,
+DD-132,core,rxnorm_fda_package_crosswalk,crosswalk_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing FDA package and RxNorm reconciliation record identifier,PharmacyOS,crosswalk_id,Primary key,EXISTING_FIELD,
+DD-133,intermediate,rxnorm_fda_package_crosswalk,package_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Matched FDA package identifier,PharmacyOS,package_id,Relationship reference,EXISTING_FIELD,
+DD-134,intermediate,rxnorm_fda_package_crosswalk,product_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Associated FDA product identifier,PharmacyOS,product_id,Relationship reference,EXISTING_FIELD,
+DD-135,intermediate,rxnorm_fda_package_crosswalk,ndc_assertion_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Associated RxNorm NDC assertion identifier,PharmacyOS,ndc_assertion_id,Relationship reference,EXISTING_FIELD,
+DD-136,intermediate,rxnorm_fda_package_crosswalk,fda_package_ndc_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Original FDA package NDC,PharmacyOS,fda_package_ndc_raw,Match evidence,EXISTING_FIELD,
+DD-137,intermediate,rxnorm_fda_package_crosswalk,fda_ndc_normalized,String,PENDING_INSPECTION,PENDING_INSPECTION,Normalized FDA NDC,PharmacyOS,fda_ndc_normalized,Match evidence,EXISTING_FIELD,
+DD-138,intermediate,rxnorm_fda_package_crosswalk,rxnorm_ndc_raw,String,PENDING_INSPECTION,PENDING_INSPECTION,Original RxNorm NDC assertion,PharmacyOS,rxnorm_ndc_raw,Match evidence,EXISTING_FIELD,
+DD-139,intermediate,rxnorm_fda_package_crosswalk,rxnorm_ndc_normalized,String,PENDING_INSPECTION,PENDING_INSPECTION,Normalized RxNorm NDC,PharmacyOS,rxnorm_ndc_normalized,Match evidence,EXISTING_FIELD,
+DD-140,intermediate,rxnorm_fda_package_crosswalk,rxnorm_rxcui,String,PENDING_INSPECTION,PENDING_INSPECTION,Associated RxNorm concept identifier,PharmacyOS,rxnorm_rxcui,Relationship reference,EXISTING_FIELD,
+DD-141,intermediate,rxnorm_fda_package_crosswalk,evidence_source,String,PENDING_INSPECTION,PENDING_INSPECTION,Source used to establish reconciliation,PharmacyOS,evidence_source,Provenance attribute,EXISTING_FIELD,
+DD-142,intermediate,rxnorm_fda_package_crosswalk,match_method,String,PENDING_INSPECTION,PENDING_INSPECTION,Method used to match package and NDC assertion,PharmacyOS,match_method,Provenance attribute,EXISTING_FIELD,
+DD-143,intermediate,rxnorm_fda_package_crosswalk,match_status,String,PENDING_INSPECTION,PENDING_INSPECTION,Reconciliation result status,PharmacyOS,match_status,Status attribute,EXISTING_FIELD,
+DD-144,intermediate,rxnorm_fda_package_crosswalk,source_release_date,Date,PENDING_INSPECTION,PENDING_INSPECTION,Source terminology release date,PharmacyOS,source_release_date,Provenance attribute,EXISTING_FIELD,
+DD-145,core,suppliers,supplier_id,Identifier,PENDING_INSPECTION,PENDING_INSPECTION,Existing supplier master record identifier,PharmacyOS,supplier_id,Primary key,EXISTING_FIELD,Existing table reported empty
+DD-146,staging,suppliers,supplier_name,String,PENDING_INSPECTION,PENDING_INSPECTION,Supplier name,Internal Master Data,supplier_name,Descriptive attribute,PENDING_SOURCE,Source feed not confirmed
+DD-147,staging,suppliers,contact_name,String,PENDING_INSPECTION,PENDING_INSPECTION,Supplier contact name,Internal Master Data,contact_name,Contact attribute,PENDING_SOURCE,Source feed not confirmed
+DD-148,staging,suppliers,email,String,PENDING_INSPECTION,PENDING_INSPECTION,Supplier contact email,Internal Master Data,email,Contact attribute,PENDING_SOURCE,Source feed not confirmed
+DD-149,staging,suppliers,phone,String,PENDING_INSPECTION,PENDING_INSPECTION,Supplier contact phone,Internal Master Data,phone,Contact attribute,PENDING_SOURCE,Source feed not confirmed
+DD-150,staging,suppliers,address,String,PENDING_INSPECTION,PENDING_INSPECTION,Supplier address,Internal Master Data,address,Address attribute,PENDING_SOURCE,Source feed not confirmed
+DD-151,staging,suppliers,is_active,Boolean,PENDING_INSPECTION,PENDING_INSPECTION,Supplier active status,Internal Master Data,is_active,Status attribute,PENDING_SOURCE,Source feed not confirmed
+DD-152,core,dim_ingredient_concept,ingredient_concept_id,Identifier,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed canonical ingredient identifier,Reviewed ingredient identity mappings,TBD,Proposed primary key,PROPOSED_ATTRIBUTE,Blocked pending canonical identity approval
+DD-153,core,dim_ingredient_concept,canonical_ingredient_name,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed approved canonical ingredient name,Reviewed ingredient identity mappings,TBD,Descriptive attribute,PROPOSED_ATTRIBUTE,Not an existing physical field
+DD-154,core,bridge_product_ingredient,product_id,Identifier,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Product linked to canonical ingredient,PharmacyOS products,product_id,Proposed relationship,PROPOSED_ATTRIBUTE,Blocked pending canonical identity approval
+DD-155,core,bridge_product_ingredient,ingredient_concept_id,Identifier,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Canonical ingredient linked to product,Reviewed ingredient identity mappings,TBD,Proposed relationship,PROPOSED_ATTRIBUTE,Blocked pending canonical identity approval
+DD-156,core,bridge_product_ingredient,strength,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Ingredient strength within product association,Source ingredient data,strength,Proposed relationship attribute,PROPOSED_ATTRIBUTE,Strength semantics and units require review
+DD-157,core,bridge_product_label,match_status,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed product-label relationship status,DailyMed and FDA evidence,TBD,Proposed status,PROPOSED_ATTRIBUTE,Use approved relationship status vocabulary
+DD-158,core,bridge_product_label,match_method,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed product-label matching method,DailyMed and FDA evidence,TBD,Proposed provenance,PROPOSED_ATTRIBUTE,Preserve evidence distinctions
+DD-159,core,bridge_product_label,evidence_source,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed evidence source reference,DailyMed and FDA evidence,TBD,Proposed provenance,PROPOSED_ATTRIBUTE,Exact implementation grain pending
+DD-160,core,rxclass_sources,source_name,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed RxClass source name,NLM RxClass,TBD,Proposed source attribute,PROPOSED_ATTRIBUTE,Source inspection required
+DD-161,core,rxclass_sources,source_version,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed RxClass source version,NLM RxClass,TBD,Proposed provenance attribute,PROPOSED_ATTRIBUTE,Version coverage pending
+DD-162,core,rxclass_classes,class_id,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed source-specific classification identifier,NLM RxClass,TBD,Proposed identifier,PROPOSED_ATTRIBUTE,Source-specific identity must be preserved
+DD-163,core,rxclass_class_memberships,rxcui,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed RxNorm concept linked to classification,NLM RxClass,TBD,Proposed relationship reference,PROPOSED_ATTRIBUTE,Membership coverage pending
+DD-164,core,rxclass_class_memberships,class_id,String,NOT_IMPLEMENTED,NOT_IMPLEMENTED,Proposed classification class reference,NLM RxClass,TBD,Proposed relationship reference,PROPOSED_ATTRIBUTE,Membership grain pending

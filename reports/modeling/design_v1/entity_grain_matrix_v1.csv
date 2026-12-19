@@ -1,0 +1,15 @@
+﻿domain,entity,table,grain,primary_key,row_count,source,status
+Pharmaceutical,Drug Product,products,One FDA-listed drug product,product_id,136485,FDA openFDA / NDC,EXISTING
+Pharmaceutical,Drug Package,product_packages,One package belonging to a drug product,package_id,257248,FDA NDC,EXISTING
+Pharmaceutical,Product Ingredient,drug_ingredients,One product-ingredient-strength association,ingredient_id,218460,FDA drug product data,EXISTING
+DailyMed,SPL Label,dailymed_labels,One SPL set identifier,set_id,303,DailyMed SPL,EXISTING
+DailyMed,Label Product Association,dailymed_label_products,One SPL label-product association,label_product_id,426,DailyMed SPL / FDA NDC reconciliation,EXISTING
+Provider,Healthcare Provider,nppes_providers,One NPI provider record,provider_id,112753,CMS NPPES,EXISTING
+Provider,Provider Taxonomy,nppes_provider_taxonomies,One provider-taxonomy association,taxonomy_id,187237,CMS NPPES,EXISTING
+RxNorm,RxNorm Concept,rxnorm_concepts,One RxNorm concept identified by RXCUI,rxcui,83087,NLM RxNorm,EXISTING
+RxNorm,RxNorm Atom,rxnorm_atoms,One source terminology atom,rxaui,248232,NLM RxNorm,EXISTING
+RxNorm,RxNorm Attribute,rxnorm_attributes,One source attribute record,attribute_id,3391518,NLM RxNorm,EXISTING
+RxNorm,RxNorm Relationship,rxnorm_relationships,One source terminology relationship assertion,relationship_id,2600682,NLM RxNorm,EXISTING
+RxNorm,RxNorm NDC Assertion,rxnorm_ndc_crosswalk,One source NDC assertion,ndc_assertion_id,444348,NLM RxNorm,EXISTING
+Reconciliation,FDA Package RxNorm Crosswalk,rxnorm_fda_package_crosswalk,One package-NDC assertion match,crosswalk_id,336580,PharmacyOS reconciliation,EXISTING
+Supply Chain,Supplier,suppliers,One supplier master record,supplier_id,0,Internal master data,EXISTING_EMPTY

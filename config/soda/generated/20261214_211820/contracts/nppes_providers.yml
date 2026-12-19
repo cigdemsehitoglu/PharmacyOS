@@ -1,0 +1,39 @@
+dataset: "pharmacyos/pharmacyos/public/nppes_providers"
+
+checks:
+  - schema:
+      allow_extra_columns: false
+      allow_other_column_order: true
+  - row_count:
+
+columns:
+  - name: "provider_id"
+    checks:
+      - missing:
+      - duplicate:
+  - name: "npi"
+    checks:
+      - missing:
+      - duplicate:
+  - name: "entity_type"
+    checks:
+      - missing:
+  - name: "organization_name"
+  - name: "last_name"
+  - name: "first_name"
+  - name: "middle_name"
+  - name: "credential"
+  - name: "address_line_1"
+  - name: "address_line_2"
+  - name: "city"
+  - name: "state"
+  - name: "postal_code"
+  - name: "country_code"
+  - name: "telephone"
+  - name: "taxonomy_code"
+  - name: "is_primary_taxonomy"
+  - name: "deactivation_date"
+  - name: "reactivation_date"
+  - name: "last_update_date"
+  - name: "created_at"
+  - name: "updated_at"

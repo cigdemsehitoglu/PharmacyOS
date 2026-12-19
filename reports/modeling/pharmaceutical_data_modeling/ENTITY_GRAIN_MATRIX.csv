@@ -1,0 +1,35 @@
+domain,entity,table,layer,grain,primary_key,known_row_count,source,status,notes
+Pharmaceutical,Drug Product,products,core,One FDA-listed drug product,product_id,136485,FDA openFDA / NDC,EXISTING,Product-level entity
+Pharmaceutical,Drug Package,product_packages,core,One package belonging to a drug product,package_id,257248,FDA NDC,EXISTING,One product may have multiple packages
+Pharmaceutical,Product Ingredient,drug_ingredients,core,One product-ingredient-strength association,ingredient_id,218460,FDA drug product data,EXISTING,Combination products may have multiple ingredient rows
+DailyMed,SPL Label,dailymed_labels,core,One SPL set identifier,set_id,303,DailyMed SPL,EXISTING,Document ID is not assumed unique
+DailyMed,Label Product Association,dailymed_label_products,core,One SPL label-product association,label_product_id,426,DailyMed SPL / FDA NDC reconciliation,EXISTING,Preserve relationship evidence
+Provider,Healthcare Provider,nppes_providers,core,One NPI provider record,provider_id,112753,CMS NPPES,EXISTING,NPI is the source business identifier
+Provider,Provider Taxonomy,nppes_provider_taxonomies,core,One provider-taxonomy association,taxonomy_id,187237,CMS NPPES,EXISTING,Multiple taxonomy records may exist per NPI
+RxNorm,RxNorm Concept,rxnorm_concepts,core,One RxNorm concept identified by RXCUI,rxcui,83087,NLM RxNorm,EXISTING,RXCUI identifies a concept
+RxNorm,RxNorm Atom,rxnorm_atoms,core,One source terminology atom,rxaui,248232,NLM RxNorm,EXISTING,RXAUI is distinct from RXCUI
+RxNorm,RxNorm Attribute,rxnorm_attributes,core,One source attribute record,attribute_id,3391518,NLM RxNorm,EXISTING,Source row hash is available in mapping
+RxNorm,RxNorm Relationship,rxnorm_relationships,core,One source terminology relationship assertion,relationship_id,2600682,NLM RxNorm,EXISTING,Relationship endpoints require model-level validation
+RxNorm,RxNorm NDC Assertion,rxnorm_ndc_crosswalk,core,One source NDC assertion,ndc_assertion_id,444348,NLM RxNorm,EXISTING,Source assertion is not automatically clinically confirmed
+Reconciliation,FDA Package RxNorm Crosswalk,rxnorm_fda_package_crosswalk,intermediate,One package-NDC assertion match,crosswalk_id,336580,PharmacyOS reconciliation,EXISTING,Preserve evidence source and match method
+Supply Chain,Supplier,suppliers,core,One supplier master record,supplier_id,0,Internal master data,EXISTING_EMPTY,Separate from manufacturer identity
+Pharmaceutical,Canonical Ingredient Concept,dim_ingredient_concept,core,One approved canonical ingredient concept,TBD,NOT_VERIFIED,Reviewed source mappings,PROPOSED,Blocked pending canonical ingredient identity approval
+Pharmaceutical,Product Ingredient Bridge,bridge_product_ingredient,core,One product-ingredient-strength association,TBD,NOT_VERIFIED,Product and approved ingredient mappings,PROPOSED,Blocked pending canonical ingredient identity approval
+DailyMed,Product Label Bridge,bridge_product_label,core,One product-label association with evidence,TBD,NOT_VERIFIED,DailyMed and FDA relationship evidence,PROPOSED,Preserve match method and evidence status
+RxNorm,Package RxNorm Bridge,bridge_package_rxnorm,core,One package-assertion relationship,TBD,NOT_VERIFIED,FDA and RxNorm reconciliation,PROPOSED,Preserve source assertion and match evidence
+Provider,Provider Taxonomy Bridge,bridge_provider_taxonomy,core,One provider-taxonomy association,TBD,NOT_VERIFIED,CMS NPPES,PROPOSED,Validate primary taxonomy rules
+RxClass,Classification Source,rxclass_sources,staging,One classification source and version,TBD,NOT_VERIFIED,NLM RxClass,PROPOSED,Source coverage and version policy pending
+RxClass,Classification Class,rxclass_classes,core,One source-specific classification class,TBD,NOT_VERIFIED,NLM RxClass,PROPOSED,Source-specific identifiers must be preserved
+RxClass,Class Membership,rxclass_class_memberships,core,One class-member relationship assertion,TBD,NOT_VERIFIED,NLM RxClass,PROPOSED,Membership grain and source coverage require validation
+RxClass,Classification Relationship,rxclass_relationships,core,One source-specific classification relationship,TBD,NOT_VERIFIED,NLM RxClass,PROPOSED,Relationship semantics require source review
+Pharmacy Operations,Pharmacy,pharmacies,core,One record per pharmacy,TBD,NOT_VERIFIED,Operational master data,PROPOSED,Future operational scope
+Pharmacy Operations,Pharmacy Staff,pharmacy_staff,core,One record per staff member,TBD,NOT_VERIFIED,Operational master data,PROPOSED,Future operational scope
+Pharmacy Operations,Prescription,prescriptions,core,One record per prescription,TBD,NOT_VERIFIED,Pharmacy operational system,PROPOSED,Requires privacy and access-control design
+Pharmacy Operations,Prescription Item,prescription_items,core,One record per prescribed product line,TBD,NOT_VERIFIED,Pharmacy operational system,PROPOSED,Product quantity and dosage instructions
+Pharmacy Operations,Customer,customers,core,One record per customer,TBD,NOT_VERIFIED,Pharmacy operational system,PROPOSED,Requires privacy and access-control design
+Pharmacy Operations,Purchase Order,purchase_orders,core,One record per purchase order,TBD,NOT_VERIFIED,Pharmacy operational system,PROPOSED,Future procurement workflow
+Pharmacy Operations,Purchase Order Item,purchase_order_items,core,One record per purchase order line,TBD,NOT_VERIFIED,Pharmacy operational system,PROPOSED,Future procurement workflow
+Pharmacy Operations,Return,returns,core,One record per return transaction,TBD,NOT_VERIFIED,Pharmacy operational system,PROPOSED,Return type and lifecycle require definition
+Pharmacy Operations,Pharmacy Shift,pharmacy_shifts,core,One record per pharmacy staff shift,TBD,NOT_VERIFIED,Pharmacy operational system,PROPOSED,Future operational workflow
+Pharmacy Operations,Cash Register Session,cash_register_sessions,core,One record per cash register session,TBD,NOT_VERIFIED,Pharmacy operational system,PROPOSED,Future cash reconciliation workflow
+Analytical Reporting,Pharmacy Operations Mart,pharmacy_operations_mart,marts,One record per defined operational reporting period,TBD,NOT_VERIFIED,Operational core models,PROPOSED,Reporting period grain must be finalized

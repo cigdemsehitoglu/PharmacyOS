@@ -1,0 +1,16 @@
+﻿parent_entity,child_entity,cardinality,relationship_type,validation_status
+products,product_packages,1:N,Physical FK,VERIFIED
+products,drug_ingredients,1:N,Physical FK,VERIFIED
+products,dailymed_label_products,1:N,Physical FK,VERIFIED
+dailymed_labels,dailymed_label_products,1:N,Physical FK,VERIFIED
+nppes_providers,nppes_provider_taxonomies,1:N,NPI FK,VERIFIED
+rxnorm_concepts,rxnorm_atoms,1:N,Physical FK,VERIFIED
+rxnorm_concepts,rxnorm_ndc_crosswalk,1:N,Physical FK,VERIFIED
+rxnorm_attributes,rxnorm_ndc_crosswalk,1:0..1,Source hash FK and unique,VERIFIED
+product_packages,rxnorm_fda_package_crosswalk,1:N,Physical FK,VERIFIED
+products,rxnorm_fda_package_crosswalk,1:N,Physical FK,VERIFIED
+rxnorm_ndc_crosswalk,rxnorm_fda_package_crosswalk,1:N,Physical FK,VERIFIED
+rxnorm_concepts,rxnorm_fda_package_crosswalk,1:N,RXCUI FK,VERIFIED
+rxnorm_concepts,rxnorm_attributes,1:N,Logical source reference,REVIEW
+rxnorm_concepts,rxnorm_relationships,1:N per relationship endpoint,Logical source reference,REVIEW
+rxnorm_atoms,rxnorm_attributes,1:N,Logical source reference,REVIEW

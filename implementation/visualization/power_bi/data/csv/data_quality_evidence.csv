@@ -1,0 +1,17 @@
+﻿framework,evidence_item,item_type,status,evidence_date,evidence_reference,observed_note
+Soda,dailymed_label_products.yml,Source contract,PASS,2026-12-17,SODA_CONTRACT_RUN_20261217_201943,Source contract passed.
+Soda,dailymed_labels.yml,Source contract,PASS,2026-12-17,SODA_CONTRACT_RUN_20261217_201943,Source contract passed.
+Soda,drug_ingredients.yml,Source contract,PASS,2026-12-17,SODA_CONTRACT_RUN_20261217_201943,Source contract passed.
+Soda,nppes_provider_taxonomies.yml,Source contract,PASS,2026-12-17,SODA_CONTRACT_RUN_20261217_201943,Source contract passed.
+Soda,nppes_providers.yml,Source contract,PASS,2026-12-17,SODA_CONTRACT_RUN_20261217_201943,Source contract passed.
+Soda,product_packages.yml,Source contract,PASS,2026-12-17,SODA_CONTRACT_RUN_20261217_201943,Source contract passed.
+Soda,products.yml,Source contract,PASS,2026-12-17,SODA_CONTRACT_RUN_20261217_201943,Source contract passed.
+Great Expectations Source,FDA,Source checkpoint,PASS,2026-12-17,GX_SOURCE_QUALITY_AIRFLOW_20261217_205051.json,Source checkpoint passed.
+Great Expectations Source,DailyMed,Source checkpoint,PASS,2026-12-17,GX_SOURCE_QUALITY_AIRFLOW_20261217_205051.json,Source checkpoint passed.
+Great Expectations Source,NPPES,Source checkpoint,PASS,2026-12-17,GX_SOURCE_QUALITY_AIRFLOW_20261217_205051.json,Source checkpoint passed.
+Great Expectations Source,RxClass,Source checkpoint,PASS,2026-12-17,GX_SOURCE_QUALITY_AIRFLOW_20261217_205051.json,Source checkpoint passed.
+Great Expectations Source,RxNorm,Source checkpoint,PASS,2026-12-17,GX_SOURCE_QUALITY_AIRFLOW_20261217_205051.json,Source checkpoint passed.
+Great Expectations Source,DailyMed missing label titles,Review finding,REVIEW,2026-12-17,GX_SOURCE_QUALITY_AIRFLOW_20261217_205051.json,19 missing titles; this review item did not cause a source checkpoint failure.
+Great Expectations PostgreSQL Batch,RxNorm package summary,PostgreSQL batch checkpoint,PASS,2026-12-17,GX_POSTGRES_BATCH_CHECKPOINTS_20261217_202805.json,PostgreSQL batch checkpoint passed; read-only validation.
+Great Expectations PostgreSQL Batch,DailyMed label-product summary,PostgreSQL batch checkpoint,PASS,2026-12-17,GX_POSTGRES_BATCH_CHECKPOINTS_20261217_202805.json,PostgreSQL batch checkpoint passed; read-only validation.
+Great Expectations PostgreSQL Batch,RxClass membership summary,PostgreSQL batch checkpoint,PASS,2026-12-17,GX_POSTGRES_BATCH_CHECKPOINTS_20261217_202805.json,PostgreSQL batch checkpoint passed; read-only validation.

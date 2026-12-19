@@ -1,0 +1,26 @@
+dataset: "pharmacyos/pharmacyos/public/product_packages"
+
+checks:
+  - schema:
+      allow_extra_columns: false
+      allow_other_column_order: true
+  - row_count:
+
+columns:
+  - name: "package_id"
+    checks:
+      - duplicate:
+  - name: "product_id"
+    checks:
+      - missing:
+      - invalid:
+          valid_reference_data:
+            dataset: "pharmacyos/pharmacyos/public/products"
+            column: "product_id"
+  - name: "package_ndc"
+    checks:
+      - missing:
+      - duplicate:
+  - name: "description"
+  - name: "marketing_start_date"
+  - name: "sample"

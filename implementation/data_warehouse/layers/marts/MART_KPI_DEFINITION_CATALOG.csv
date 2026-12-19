@@ -1,0 +1,12 @@
+kpi_id,kpi_name,mart_name,grain,output_field,definition,source,interpretation_limit
+KPI-P360-001,Product package count,mart_product_360,One product,package_count,Count package rows aggregated by product_id,Core.dim_drug_package,Do not remove products with zero packages
+KPI-P360-002,Distinct package NDC count,mart_product_360,One product,distinct_package_ndc_count,Distinct package_ndc values per product,Core.dim_drug_package,Package NDC is distinct from product NDC
+KPI-P360-003,DailyMed relationship count,mart_product_360,One product,label_product_relationship_count,Count label-product bridge rows per product,Core.bridge_product_label,Relationship count is not distinct label count
+KPI-P360-004,Distinct DailyMed label count,mart_product_360,One product,distinct_dailymed_label_count,Distinct set_id values per product,Core.bridge_product_label,Labels may relate to multiple products
+KPI-P360-005,RxNorm assertion count,mart_product_360,One product,rxnorm_assertion_count,Count crosswalk assertion rows per product,Core.bridge_package_rxnorm,Source assertions are not clinical confirmation
+KPI-NDC-001,Crosswalk assertion count,mart_ndc_reconciliation,One crosswalk_id,One row per crosswalk_id,Count assertion rows; no deduplication,Core.bridge_package_rxnorm,Preserve source assertion grain
+KPI-DM-001,DailyMed label-product coverage records,mart_dailymed_label_coverage,One label_product_id,One row per label_product_id,Count relationship rows,Core.bridge_product_label,Do not equate NDC equality with SPL corroboration
+KPI-RXN-001,Observed attribute coverage status,mart_rxnorm_terminology,One RXCUI,attribute_coverage_status,OBSERVED_ATTRIBUTES or NO_OBSERVED_ATTRIBUTES,Core.dim_rxnorm_concept,"25,334 concepts had no observed attributes in the reviewed profile"
+KPI-RXN-002,Crosswalk assertions per concept,mart_rxnorm_terminology,One RXCUI,crosswalk_assertion_count,Count bridge rows aggregated by RXCUI,Core.bridge_package_rxnorm,Only observed source crosswalk assertions
+KPI-PRV-001,Taxonomy association count,mart_provider_directory,One provider_id,taxonomy_association_count,Count provider-taxonomy rows aggregated by provider,Core.bridge_provider_taxonomy,Do not count associations as providers
+KPI-PRV-002,Primary taxonomy association status,mart_provider_directory,One provider_id,primary_taxonomy_association_status,Classify using source-flagged primary association count,Core.bridge_provider_taxonomy,Never infer a primary taxonomy

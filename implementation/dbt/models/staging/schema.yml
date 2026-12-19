@@ -1,0 +1,839 @@
+version: 2
+
+models:
+  - name: stg_public__dailymed_label_products
+    description: "Staging view over public.dailymed_label_products."
+    columns:
+      - name: label_product_id
+        description: "Source column label_product_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: set_id
+        description: "Source column set_id (character varying)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__dailymed_labels') }}"
+                field: set_id
+      - name: product_id
+        description: "Source column product_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__products') }}"
+                field: product_id
+      - name: ndc
+        description: "Source column ndc (character varying)."
+  - name: stg_public__dailymed_labels
+    description: "Staging view over public.dailymed_labels."
+    columns:
+      - name: set_id
+        description: "Source column set_id (character varying)."
+        data_tests:
+          - not_null
+          - unique
+      - name: document_id
+        description: "Source column document_id (character varying)."
+      - name: title
+        description: "Source column title (text)."
+      - name: published_date
+        description: "Source column published_date (date)."
+      - name: manufacturer
+        description: "Source column manufacturer (text)."
+      - name: category
+        description: "Source column category (character varying)."
+      - name: source_filename
+        description: "Source column source_filename (text)."
+      - name: loaded_at
+        description: "Source column loaded_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__drug_ingredients
+    description: "Staging view over public.drug_ingredients."
+    columns:
+      - name: ingredient_id
+        description: "Source column ingredient_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: product_id
+        description: "Source column product_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__products') }}"
+                field: product_id
+      - name: ingredient_name
+        description: "Source column ingredient_name (text)."
+        data_tests:
+          - not_null
+      - name: strength
+        description: "Source column strength (text)."
+  - name: stg_public__inventory_movements
+    description: "Staging view over public.inventory_movements."
+    columns:
+      - name: movement_id
+        description: "Source column movement_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: product_id
+        description: "Source column product_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__products') }}"
+                field: product_id
+      - name: lot_id
+        description: "Source column lot_id (bigint)."
+        data_tests:
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__stock_lots') }}"
+                field: lot_id
+      - name: sale_id
+        description: "Source column sale_id (bigint)."
+        data_tests:
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__sales') }}"
+                field: sale_id
+      - name: movement_type
+        description: "Source column movement_type (character varying)."
+        data_tests:
+          - not_null
+      - name: quantity_change
+        description: "Source column quantity_change (integer)."
+        data_tests:
+          - not_null
+      - name: movement_date
+        description: "Source column movement_date (timestamp with time zone)."
+        data_tests:
+          - not_null
+      - name: notes
+        description: "Source column notes (text)."
+      - name: created_at
+        description: "Source column created_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__nppes_provider_taxonomies
+    description: "Staging view over public.nppes_provider_taxonomies."
+    columns:
+      - name: taxonomy_id
+        description: "Source column taxonomy_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: npi
+        description: "Source column npi (character varying)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__nppes_providers') }}"
+                field: npi
+      - name: taxonomy_code
+        description: "Source column taxonomy_code (character varying)."
+        data_tests:
+          - not_null
+      - name: is_primary_taxonomy
+        description: "Source column is_primary_taxonomy (boolean)."
+        data_tests:
+          - not_null
+      - name: created_at
+        description: "Source column created_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__nppes_providers
+    description: "Staging view over public.nppes_providers."
+    columns:
+      - name: provider_id
+        description: "Source column provider_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: npi
+        description: "Source column npi (character varying)."
+        data_tests:
+          - not_null
+          - unique
+      - name: entity_type
+        description: "Source column entity_type (text)."
+      - name: organization_name
+        description: "Source column organization_name (text)."
+      - name: last_name
+        description: "Source column last_name (text)."
+      - name: first_name
+        description: "Source column first_name (text)."
+      - name: middle_name
+        description: "Source column middle_name (text)."
+      - name: credential
+        description: "Source column credential (text)."
+      - name: address_line_1
+        description: "Source column address_line_1 (text)."
+      - name: address_line_2
+        description: "Source column address_line_2 (text)."
+      - name: city
+        description: "Source column city (text)."
+      - name: state
+        description: "Source column state (text)."
+      - name: postal_code
+        description: "Source column postal_code (character varying)."
+      - name: country_code
+        description: "Source column country_code (text)."
+      - name: telephone
+        description: "Source column telephone (character varying)."
+      - name: taxonomy_code
+        description: "Source column taxonomy_code (character varying)."
+      - name: is_primary_taxonomy
+        description: "Source column is_primary_taxonomy (boolean)."
+      - name: deactivation_date
+        description: "Source column deactivation_date (date)."
+      - name: reactivation_date
+        description: "Source column reactivation_date (date)."
+      - name: last_update_date
+        description: "Source column last_update_date (date)."
+      - name: created_at
+        description: "Source column created_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+      - name: updated_at
+        description: "Source column updated_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__product_packages
+    description: "Staging view over public.product_packages."
+    columns:
+      - name: package_id
+        description: "Source column package_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: product_id
+        description: "Source column product_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__products') }}"
+                field: product_id
+      - name: package_ndc
+        description: "Source column package_ndc (character varying)."
+        data_tests:
+          - unique
+      - name: description
+        description: "Source column description (text)."
+      - name: marketing_start_date
+        description: "Source column marketing_start_date (date)."
+      - name: sample
+        description: "Source column sample (boolean)."
+  - name: stg_public__products
+    description: "Staging view over public.products."
+    columns:
+      - name: product_id
+        description: "Source column product_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: ndc
+        description: "Source column ndc (character varying)."
+        data_tests:
+          - unique
+      - name: product_name
+        description: "Source column product_name (text)."
+        data_tests:
+          - not_null
+      - name: brand_name
+        description: "Source column brand_name (text)."
+      - name: generic_name
+        description: "Source column generic_name (text)."
+      - name: dosage_form
+        description: "Source column dosage_form (text)."
+      - name: strength
+        description: "Source column strength (text)."
+      - name: manufacturer
+        description: "Source column manufacturer (text)."
+      - name: product_type
+        description: "Source column product_type (text)."
+      - name: route
+        description: "Source column route (text)."
+      - name: marketing_category
+        description: "Source column marketing_category (text)."
+      - name: application_number
+        description: "Source column application_number (text)."
+      - name: spl_id
+        description: "Source column spl_id (character varying)."
+      - name: marketing_start_date
+        description: "Source column marketing_start_date (date)."
+      - name: marketing_end_date
+        description: "Source column marketing_end_date (date)."
+      - name: listing_expiration_date
+        description: "Source column listing_expiration_date (date)."
+      - name: finished
+        description: "Source column finished (boolean)."
+      - name: is_active
+        description: "Source column is_active (boolean)."
+        data_tests:
+          - not_null
+      - name: created_at
+        description: "Source column created_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__rxclass_classes
+    description: "Staging view over public.rxclass_classes."
+    columns:
+      - name: class_type
+        description: "Source column class_type (text)."
+        data_tests:
+          - not_null
+      - name: class_id
+        description: "Source column class_id (text)."
+        data_tests:
+          - not_null
+      - name: class_name
+        description: "Source column class_name (text)."
+      - name: class_url
+        description: "Source column class_url (text)."
+      - name: source_endpoint
+        description: "Source column source_endpoint (text)."
+        data_tests:
+          - not_null
+      - name: retrieved_at
+        description: "Source column retrieved_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__rxclass_memberships
+    description: "Staging view over public.rxclass_memberships."
+    columns:
+      - name: membership_id
+        description: "Source column membership_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: query_rxcui
+        description: "Source column query_rxcui (text)."
+        data_tests:
+          - not_null
+      - name: member_rxcui
+        description: "Source column member_rxcui (text)."
+        data_tests:
+          - not_null
+      - name: member_name
+        description: "Source column member_name (text)."
+      - name: member_tty
+        description: "Source column member_tty (text)."
+      - name: class_type
+        description: "Source column class_type (text)."
+        data_tests:
+          - not_null
+      - name: class_id
+        description: "Source column class_id (text)."
+        data_tests:
+          - not_null
+      - name: class_name
+        description: "Source column class_name (text)."
+      - name: class_url
+        description: "Source column class_url (text)."
+      - name: rela
+        description: "Source column rela (text)."
+        data_tests:
+          - not_null
+      - name: rela_source
+        description: "Source column rela_source (text)."
+        data_tests:
+          - not_null
+      - name: source_version
+        description: "Source column source_version (text)."
+      - name: version_status
+        description: "Source column version_status (text)."
+        data_tests:
+          - not_null
+      - name: sample_scope
+        description: "Source column sample_scope (text)."
+        data_tests:
+          - not_null
+      - name: retrieved_at
+        description: "Source column retrieved_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__rxclass_source_versions
+    description: "Staging view over public.rxclass_source_versions."
+    columns:
+      - name: rela_source
+        description: "Source column rela_source (text)."
+        data_tests:
+          - not_null
+          - unique
+      - name: source_version
+        description: "Source column source_version (text)."
+      - name: version_status
+        description: "Source column version_status (text)."
+        data_tests:
+          - not_null
+      - name: retrieved_at
+        description: "Source column retrieved_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__rxnorm_atoms
+    description: "Staging view over public.rxnorm_atoms."
+    columns:
+      - name: rxaui
+        description: "Source column rxaui (character varying)."
+        data_tests:
+          - not_null
+          - unique
+      - name: rxcui
+        description: "Source column rxcui (character varying)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__rxnorm_concepts') }}"
+                field: rxcui
+      - name: lat
+        description: "Source column lat (text)."
+      - name: ts
+        description: "Source column ts (text)."
+      - name: lui
+        description: "Source column lui (text)."
+      - name: stt
+        description: "Source column stt (text)."
+      - name: sui
+        description: "Source column sui (text)."
+      - name: ispref
+        description: "Source column ispref (text)."
+      - name: saui
+        description: "Source column saui (text)."
+      - name: scui
+        description: "Source column scui (text)."
+      - name: sdui
+        description: "Source column sdui (text)."
+      - name: sab
+        description: "Source column sab (text)."
+      - name: tty
+        description: "Source column tty (text)."
+      - name: code
+        description: "Source column code (text)."
+      - name: str
+        description: "Source column str (text)."
+      - name: srl
+        description: "Source column srl (text)."
+      - name: suppress
+        description: "Source column suppress (text)."
+      - name: cvf
+        description: "Source column cvf (text)."
+      - name: source_release_date
+        description: "Source column source_release_date (date)."
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: "Source column loaded_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__rxnorm_attributes
+    description: "Staging view over public.rxnorm_attributes."
+    columns:
+      - name: attribute_id
+        description: "Source column attribute_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: source_row_hash
+        description: "Source column source_row_hash (text)."
+        data_tests:
+          - not_null
+          - unique
+      - name: rxcui
+        description: "Source column rxcui (character varying)."
+      - name: lui
+        description: "Source column lui (text)."
+      - name: sui
+        description: "Source column sui (text)."
+      - name: rxaui
+        description: "Source column rxaui (text)."
+      - name: stype
+        description: "Source column stype (text)."
+      - name: code
+        description: "Source column code (text)."
+      - name: atui
+        description: "Source column atui (text)."
+      - name: satui
+        description: "Source column satui (text)."
+      - name: atn
+        description: "Source column atn (text)."
+      - name: sab
+        description: "Source column sab (text)."
+      - name: atv
+        description: "Source column atv (text)."
+      - name: suppress
+        description: "Source column suppress (text)."
+      - name: cvf
+        description: "Source column cvf (text)."
+      - name: source_release_date
+        description: "Source column source_release_date (date)."
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: "Source column loaded_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__rxnorm_concepts
+    description: "Staging view over public.rxnorm_concepts."
+    columns:
+      - name: rxcui
+        description: "Source column rxcui (character varying)."
+        data_tests:
+          - not_null
+          - unique
+      - name: source_release_date
+        description: "Source column source_release_date (date)."
+        data_tests:
+          - not_null
+      - name: release_label
+        description: "Source column release_label (text)."
+        data_tests:
+          - not_null
+      - name: atom_count
+        description: "Source column atom_count (integer)."
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: "Source column loaded_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__rxnorm_fda_package_crosswalk
+    description: "Staging view over public.rxnorm_fda_package_crosswalk."
+    columns:
+      - name: crosswalk_id
+        description: "Source column crosswalk_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: package_id
+        description: "Source column package_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__product_packages') }}"
+                field: package_id
+      - name: product_id
+        description: "Source column product_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__products') }}"
+                field: product_id
+      - name: ndc_assertion_id
+        description: "Source column ndc_assertion_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__rxnorm_ndc_crosswalk') }}"
+                field: ndc_assertion_id
+      - name: fda_package_ndc_raw
+        description: "Source column fda_package_ndc_raw (text)."
+        data_tests:
+          - not_null
+      - name: fda_ndc_normalized
+        description: "Source column fda_ndc_normalized (character varying)."
+        data_tests:
+          - not_null
+      - name: rxnorm_ndc_raw
+        description: "Source column rxnorm_ndc_raw (text)."
+        data_tests:
+          - not_null
+      - name: rxnorm_ndc_normalized
+        description: "Source column rxnorm_ndc_normalized (character varying)."
+        data_tests:
+          - not_null
+      - name: rxnorm_rxcui
+        description: "Source column rxnorm_rxcui (character varying)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__rxnorm_concepts') }}"
+                field: rxcui
+      - name: evidence_source
+        description: "Source column evidence_source (text)."
+        data_tests:
+          - not_null
+      - name: match_method
+        description: "Source column match_method (text)."
+        data_tests:
+          - not_null
+      - name: match_status
+        description: "Source column match_status (text)."
+        data_tests:
+          - not_null
+      - name: source_release_date
+        description: "Source column source_release_date (date)."
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: "Source column loaded_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__rxnorm_ndc_crosswalk
+    description: "Staging view over public.rxnorm_ndc_crosswalk."
+    columns:
+      - name: ndc_assertion_id
+        description: "Source column ndc_assertion_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: attribute_hash
+        description: "Source column attribute_hash (text)."
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__rxnorm_attributes') }}"
+                field: source_row_hash
+      - name: rxcui
+        description: "Source column rxcui (character varying)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__rxnorm_concepts') }}"
+                field: rxcui
+      - name: rxaui
+        description: "Source column rxaui (text)."
+      - name: stype
+        description: "Source column stype (text)."
+      - name: code
+        description: "Source column code (text)."
+      - name: atui
+        description: "Source column atui (text)."
+      - name: source_sab
+        description: "Source column source_sab (text)."
+        data_tests:
+          - not_null
+      - name: ndc_raw
+        description: "Source column ndc_raw (text)."
+        data_tests:
+          - not_null
+      - name: ndc_normalized
+        description: "Source column ndc_normalized (character varying)."
+      - name: suppress
+        description: "Source column suppress (text)."
+      - name: source_release_date
+        description: "Source column source_release_date (date)."
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: "Source column loaded_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__rxnorm_relationships
+    description: "Staging view over public.rxnorm_relationships."
+    columns:
+      - name: relationship_id
+        description: "Source column relationship_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: source_row_hash
+        description: "Source column source_row_hash (text)."
+        data_tests:
+          - not_null
+          - unique
+      - name: rxcui1
+        description: "Source column rxcui1 (character varying)."
+      - name: rxaui1
+        description: "Source column rxaui1 (text)."
+      - name: stype1
+        description: "Source column stype1 (text)."
+      - name: rel
+        description: "Source column rel (text)."
+      - name: rxcui2
+        description: "Source column rxcui2 (character varying)."
+      - name: rxaui2
+        description: "Source column rxaui2 (text)."
+      - name: stype2
+        description: "Source column stype2 (text)."
+      - name: rela
+        description: "Source column rela (text)."
+      - name: rui
+        description: "Source column rui (text)."
+      - name: srui
+        description: "Source column srui (text)."
+      - name: sab
+        description: "Source column sab (text)."
+      - name: sl
+        description: "Source column sl (text)."
+      - name: dir
+        description: "Source column dir (text)."
+      - name: rg
+        description: "Source column rg (text)."
+      - name: suppress
+        description: "Source column suppress (text)."
+      - name: cvf
+        description: "Source column cvf (text)."
+      - name: source_release_date
+        description: "Source column source_release_date (date)."
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: "Source column loaded_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__sale_items
+    description: "Staging view over public.sale_items."
+    columns:
+      - name: sale_item_id
+        description: "Source column sale_item_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: sale_id
+        description: "Source column sale_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__sales') }}"
+                field: sale_id
+      - name: product_id
+        description: "Source column product_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__products') }}"
+                field: product_id
+      - name: lot_id
+        description: "Source column lot_id (bigint)."
+        data_tests:
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__stock_lots') }}"
+                field: lot_id
+      - name: quantity
+        description: "Source column quantity (integer)."
+        data_tests:
+          - not_null
+      - name: unit_price
+        description: "Source column unit_price (numeric)."
+        data_tests:
+          - not_null
+      - name: line_total
+        description: "Source column line_total (numeric)."
+  - name: stg_public__sales
+    description: "Staging view over public.sales."
+    columns:
+      - name: sale_id
+        description: "Source column sale_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: sale_number
+        description: "Source column sale_number (character varying)."
+        data_tests:
+          - not_null
+          - unique
+      - name: sold_at
+        description: "Source column sold_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+      - name: sale_status
+        description: "Source column sale_status (character varying)."
+        data_tests:
+          - not_null
+      - name: payment_method
+        description: "Source column payment_method (character varying)."
+      - name: total_amount
+        description: "Source column total_amount (numeric)."
+        data_tests:
+          - not_null
+      - name: created_at
+        description: "Source column created_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__stock_lots
+    description: "Staging view over public.stock_lots."
+    columns:
+      - name: lot_id
+        description: "Source column lot_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: product_id
+        description: "Source column product_id (bigint)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__products') }}"
+                field: product_id
+      - name: supplier_id
+        description: "Source column supplier_id (bigint)."
+        data_tests:
+          - relationships:
+              arguments:
+                to: "{{ ref('stg_public__suppliers') }}"
+                field: supplier_id
+      - name: lot_number
+        description: "Source column lot_number (character varying)."
+        data_tests:
+          - not_null
+      - name: quantity_received
+        description: "Source column quantity_received (integer)."
+        data_tests:
+          - not_null
+      - name: quantity_on_hand
+        description: "Source column quantity_on_hand (integer)."
+        data_tests:
+          - not_null
+      - name: unit_cost
+        description: "Source column unit_cost (numeric)."
+        data_tests:
+          - not_null
+      - name: received_date
+        description: "Source column received_date (date)."
+        data_tests:
+          - not_null
+      - name: expiration_date
+        description: "Source column expiration_date (date)."
+      - name: created_at
+        description: "Source column created_at (timestamp with time zone)."
+        data_tests:
+          - not_null
+  - name: stg_public__suppliers
+    description: "Staging view over public.suppliers."
+    columns:
+      - name: supplier_id
+        description: "Source column supplier_id (bigint)."
+        data_tests:
+          - not_null
+          - unique
+      - name: supplier_name
+        description: "Source column supplier_name (character varying)."
+        data_tests:
+          - not_null
+      - name: contact_name
+        description: "Source column contact_name (character varying)."
+      - name: email
+        description: "Source column email (character varying)."
+      - name: phone
+        description: "Source column phone (character varying)."
+      - name: address
+        description: "Source column address (text)."
+      - name: is_active
+        description: "Source column is_active (boolean)."
+        data_tests:
+          - not_null
+      - name: created_at
+        description: "Source column created_at (timestamp with time zone)."
+        data_tests:
+          - not_null

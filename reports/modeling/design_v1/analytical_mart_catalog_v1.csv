@@ -1,0 +1,8 @@
+﻿mart_name,grain,source_models,analytical_purpose,materialization_candidate,acceptance_tests
+mart_product_360,One drug product,Product + package + ingredient + label + RxNorm summary,Unified product intelligence and product exploration,TABLE_OR_INCREMENTAL,"Core identity, no duplicate product rows, relationship coverage"
+mart_product_composition,One product-ingredient-strength association,Product + ingredient + source strength + identity status,Combination products and ingredient composition analysis,TABLE,"One row per component, source strength retained, identity status"
+mart_ndc_reconciliation,One package-NDC reconciliation record,FDA packages + RxNorm assertions + evidence,NDC reconciliation coverage and exception analysis,TABLE,"Raw values retained, normalization rules, evidence provenance"
+mart_dailymed_label_coverage,One product-label association,FDA products + SPL labels + evidence classification,"Label coverage, identifier corroboration and unresolved links",TABLE,"No NDC mismatch, evidence classes mutually exclusive"
+mart_rxnorm_terminology,One RxNorm concept or terminology relationship,Concepts + atoms + attributes + relationships,Terminology search and concept relationship analysis,TABLE,"RXCUI/RXAUI grain separation, valid relationship endpoints"
+mart_provider_directory,One provider-taxonomy association,NPPES providers + taxonomy records,Healthcare provider and taxonomy exploration,TABLE,"NPI consistency, primary taxonomy rules"
+mart_source_quality,One source-table quality assessment,Soda + dbt + pytest result metadata,Unified data quality monitoring and reporting,TABLE,"Single control owner, source evidence and run traceability"

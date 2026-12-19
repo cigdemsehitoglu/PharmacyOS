@@ -1,0 +1,26 @@
+dataset: "pharmacyos/pharmacyos/public/dailymed_labels"
+
+checks:
+  - schema:
+      allow_extra_columns: false
+      allow_other_column_order: true
+  - row_count:
+
+columns:
+  - name: "set_id"
+    checks:
+      - missing:
+      - duplicate:
+  - name: "document_id"
+    checks:
+      - missing:
+  - name: "title"
+    checks:
+      - missing:
+          threshold:
+            must_be_less_than: 20
+  - name: "published_date"
+  - name: "manufacturer"
+  - name: "category"
+  - name: "source_filename"
+  - name: "loaded_at"

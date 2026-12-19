@@ -1,0 +1,18 @@
+﻿entity,layer,grain,primary_key,purpose
+rxclass_sources,staging,One record per imported RxClass source version,source_version_id,Preserve source identity and release provenance
+rxclass_classes,intermediate,One record per source-specific RxClass classification,rxclass_class_id,Normalize classification identifiers and descriptions
+rxclass_class_memberships,intermediate,One record per RxCUI-to-class membership,membership_id,Represent drug classification membership
+rxclass_relationships,core,One record per normalized classification relationship,relationship_id,Connect pharmaceutical concepts with classifications
+rxclass_classification_mart,marts,One record per analytical classification unit,classification_mart_id,Support classification and pharmaceutical intelligence
+pharmacies,core,One record per pharmacy,,Pharmacy identity and operational ownership
+pharmacy_staff,core,One record per staff member,,Staff identity and role assignment
+prescriptions,core,One record per prescription,,Prescription lifecycle and dispensing workflow
+prescription_items,core,One record per prescribed product line,,"Product, quantity and dosage instructions"
+customers,core,One record per customer,,Customer identity and transaction linkage
+suppliers,core,One record per supplier,,Supplier identity and procurement linkage
+purchase_orders,core,One record per purchase order,,Procurement workflow
+purchase_order_items,core,One record per purchase order line,,Ordered pharmaceutical products and quantities
+returns,core,One record per return transaction,,Customer and supplier return management
+pharmacy_shifts,core,One record per pharmacy staff shift,,Operational scheduling and shift tracking
+cash_register_sessions,core,One record per cash register session,,Cash reconciliation and payment control
+pharmacy_operations_mart,marts,One record per defined operational reporting period,,"Sales, procurement, stock and workflow analytics"

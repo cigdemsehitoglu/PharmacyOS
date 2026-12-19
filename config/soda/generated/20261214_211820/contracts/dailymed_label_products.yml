@@ -1,0 +1,32 @@
+dataset: "pharmacyos/pharmacyos/public/dailymed_label_products"
+
+checks:
+  - schema:
+      allow_extra_columns: false
+      allow_other_column_order: true
+  - row_count:
+  - duplicate:
+      columns: ["set_id", "product_id", "ndc"]
+
+columns:
+  - name: "label_product_id"
+    checks:
+      - missing:
+      - duplicate:
+  - name: "set_id"
+    checks:
+      - missing:
+      - invalid:
+          valid_reference_data:
+            dataset: "pharmacyos/pharmacyos/public/dailymed_labels"
+            column: "set_id"
+  - name: "product_id"
+    checks:
+      - missing:
+      - invalid:
+          valid_reference_data:
+            dataset: "pharmacyos/pharmacyos/public/products"
+            column: "product_id"
+  - name: "ndc"
+    checks:
+      - missing:

@@ -1,0 +1,224 @@
+table_name,ordinal_position,column_name,data_type,is_nullable,column_default,is_primary_key,is_foreign_key
+dailymed_label_products,1,label_product_id,bigint,NO,,True,False
+dailymed_label_products,2,set_id,character varying,NO,,False,True
+dailymed_label_products,3,product_id,bigint,NO,,False,True
+dailymed_label_products,4,ndc,character varying,YES,,False,False
+dailymed_labels,1,set_id,character varying,NO,,True,False
+dailymed_labels,2,document_id,character varying,YES,,False,False
+dailymed_labels,3,title,text,YES,,False,False
+dailymed_labels,4,published_date,date,YES,,False,False
+dailymed_labels,5,manufacturer,text,YES,,False,False
+dailymed_labels,6,category,character varying,YES,,False,False
+dailymed_labels,7,source_filename,text,YES,,False,False
+dailymed_labels,8,loaded_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+drug_ingredients,1,ingredient_id,bigint,NO,,True,False
+drug_ingredients,2,product_id,bigint,NO,,False,True
+drug_ingredients,3,ingredient_name,text,NO,,False,False
+drug_ingredients,4,strength,text,YES,,False,False
+inventory_movements,1,movement_id,bigint,NO,,True,False
+inventory_movements,2,product_id,bigint,NO,,False,True
+inventory_movements,3,lot_id,bigint,YES,,False,True
+inventory_movements,4,sale_id,bigint,YES,,False,True
+inventory_movements,5,movement_type,character varying,NO,,False,False
+inventory_movements,6,quantity_change,integer,NO,,False,False
+inventory_movements,7,movement_date,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+inventory_movements,8,notes,text,YES,,False,False
+inventory_movements,9,created_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+nppes_provider_taxonomies,1,taxonomy_id,bigint,NO,,True,False
+nppes_provider_taxonomies,2,npi,character varying,NO,,False,True
+nppes_provider_taxonomies,3,taxonomy_code,character varying,NO,,False,False
+nppes_provider_taxonomies,4,is_primary_taxonomy,boolean,NO,false,False,False
+nppes_provider_taxonomies,5,created_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+nppes_providers,1,provider_id,bigint,NO,,True,False
+nppes_providers,2,npi,character varying,NO,,False,False
+nppes_providers,3,entity_type,text,YES,,False,False
+nppes_providers,4,organization_name,text,YES,,False,False
+nppes_providers,5,last_name,text,YES,,False,False
+nppes_providers,6,first_name,text,YES,,False,False
+nppes_providers,7,middle_name,text,YES,,False,False
+nppes_providers,8,credential,text,YES,,False,False
+nppes_providers,9,address_line_1,text,YES,,False,False
+nppes_providers,10,address_line_2,text,YES,,False,False
+nppes_providers,11,city,text,YES,,False,False
+nppes_providers,12,state,text,YES,,False,False
+nppes_providers,13,postal_code,character varying,YES,,False,False
+nppes_providers,14,country_code,text,YES,,False,False
+nppes_providers,15,telephone,character varying,YES,,False,False
+nppes_providers,16,taxonomy_code,character varying,YES,,False,False
+nppes_providers,17,is_primary_taxonomy,boolean,YES,,False,False
+nppes_providers,18,deactivation_date,date,YES,,False,False
+nppes_providers,19,reactivation_date,date,YES,,False,False
+nppes_providers,20,last_update_date,date,YES,,False,False
+nppes_providers,21,created_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+nppes_providers,22,updated_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+product_packages,1,package_id,bigint,NO,,True,False
+product_packages,2,product_id,bigint,NO,,False,True
+product_packages,3,package_ndc,character varying,YES,,False,False
+product_packages,4,description,text,YES,,False,False
+product_packages,5,marketing_start_date,date,YES,,False,False
+product_packages,6,sample,boolean,YES,,False,False
+products,1,product_id,bigint,NO,,True,False
+products,2,ndc,character varying,YES,,False,False
+products,3,product_name,text,NO,,False,False
+products,4,brand_name,text,YES,,False,False
+products,5,generic_name,text,YES,,False,False
+products,6,dosage_form,text,YES,,False,False
+products,7,strength,text,YES,,False,False
+products,8,manufacturer,text,YES,,False,False
+products,9,product_type,text,YES,,False,False
+products,10,route,text,YES,,False,False
+products,11,marketing_category,text,YES,,False,False
+products,12,application_number,text,YES,,False,False
+products,13,spl_id,character varying,YES,,False,False
+products,14,marketing_start_date,date,YES,,False,False
+products,15,marketing_end_date,date,YES,,False,False
+products,16,listing_expiration_date,date,YES,,False,False
+products,17,finished,boolean,YES,,False,False
+products,18,is_active,boolean,NO,true,False,False
+products,19,created_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+rxclass_classes,1,class_type,text,NO,,True,False
+rxclass_classes,2,class_id,text,NO,,True,False
+rxclass_classes,3,class_name,text,YES,,False,False
+rxclass_classes,4,class_url,text,YES,,False,False
+rxclass_classes,5,source_endpoint,text,NO,,False,False
+rxclass_classes,6,retrieved_at,timestamp with time zone,NO,,False,False
+rxclass_memberships,1,membership_id,bigint,NO,,True,False
+rxclass_memberships,2,query_rxcui,text,NO,,False,False
+rxclass_memberships,3,member_rxcui,text,NO,,False,False
+rxclass_memberships,4,member_name,text,YES,,False,False
+rxclass_memberships,5,member_tty,text,YES,,False,False
+rxclass_memberships,6,class_type,text,NO,,False,False
+rxclass_memberships,7,class_id,text,NO,,False,False
+rxclass_memberships,8,class_name,text,YES,,False,False
+rxclass_memberships,9,class_url,text,YES,,False,False
+rxclass_memberships,10,rela,text,NO,,False,False
+rxclass_memberships,11,rela_source,text,NO,,False,False
+rxclass_memberships,12,source_version,text,YES,,False,False
+rxclass_memberships,13,version_status,text,NO,,False,False
+rxclass_memberships,14,sample_scope,text,NO,,False,False
+rxclass_memberships,15,retrieved_at,timestamp with time zone,NO,,False,False
+rxclass_source_versions,1,rela_source,text,NO,,True,False
+rxclass_source_versions,2,source_version,text,YES,,False,False
+rxclass_source_versions,3,version_status,text,NO,,False,False
+rxclass_source_versions,4,retrieved_at,timestamp with time zone,NO,,False,False
+rxnorm_atoms,1,rxaui,character varying,NO,,True,False
+rxnorm_atoms,2,rxcui,character varying,NO,,False,True
+rxnorm_atoms,3,lat,text,YES,,False,False
+rxnorm_atoms,4,ts,text,YES,,False,False
+rxnorm_atoms,5,lui,text,YES,,False,False
+rxnorm_atoms,6,stt,text,YES,,False,False
+rxnorm_atoms,7,sui,text,YES,,False,False
+rxnorm_atoms,8,ispref,text,YES,,False,False
+rxnorm_atoms,9,saui,text,YES,,False,False
+rxnorm_atoms,10,scui,text,YES,,False,False
+rxnorm_atoms,11,sdui,text,YES,,False,False
+rxnorm_atoms,12,sab,text,YES,,False,False
+rxnorm_atoms,13,tty,text,YES,,False,False
+rxnorm_atoms,14,code,text,YES,,False,False
+rxnorm_atoms,15,str,text,YES,,False,False
+rxnorm_atoms,16,srl,text,YES,,False,False
+rxnorm_atoms,17,suppress,text,YES,,False,False
+rxnorm_atoms,18,cvf,text,YES,,False,False
+rxnorm_atoms,19,source_release_date,date,NO,,False,False
+rxnorm_atoms,20,loaded_at,timestamp with time zone,NO,now(),False,False
+rxnorm_attributes,1,attribute_id,bigint,NO,,True,False
+rxnorm_attributes,2,source_row_hash,text,NO,,False,False
+rxnorm_attributes,3,rxcui,character varying,YES,,False,False
+rxnorm_attributes,4,lui,text,YES,,False,False
+rxnorm_attributes,5,sui,text,YES,,False,False
+rxnorm_attributes,6,rxaui,text,YES,,False,False
+rxnorm_attributes,7,stype,text,YES,,False,False
+rxnorm_attributes,8,code,text,YES,,False,False
+rxnorm_attributes,9,atui,text,YES,,False,False
+rxnorm_attributes,10,satui,text,YES,,False,False
+rxnorm_attributes,11,atn,text,YES,,False,False
+rxnorm_attributes,12,sab,text,YES,,False,False
+rxnorm_attributes,13,atv,text,YES,,False,False
+rxnorm_attributes,14,suppress,text,YES,,False,False
+rxnorm_attributes,15,cvf,text,YES,,False,False
+rxnorm_attributes,16,source_release_date,date,NO,,False,False
+rxnorm_attributes,17,loaded_at,timestamp with time zone,NO,now(),False,False
+rxnorm_concepts,1,rxcui,character varying,NO,,True,False
+rxnorm_concepts,2,source_release_date,date,NO,,False,False
+rxnorm_concepts,3,release_label,text,NO,,False,False
+rxnorm_concepts,4,atom_count,integer,NO,0,False,False
+rxnorm_concepts,5,loaded_at,timestamp with time zone,NO,now(),False,False
+rxnorm_fda_package_crosswalk,1,crosswalk_id,bigint,NO,,True,False
+rxnorm_fda_package_crosswalk,2,package_id,bigint,NO,,False,True
+rxnorm_fda_package_crosswalk,3,product_id,bigint,NO,,False,True
+rxnorm_fda_package_crosswalk,4,ndc_assertion_id,bigint,NO,,False,True
+rxnorm_fda_package_crosswalk,5,fda_package_ndc_raw,text,NO,,False,False
+rxnorm_fda_package_crosswalk,6,fda_ndc_normalized,character varying,NO,,False,False
+rxnorm_fda_package_crosswalk,7,rxnorm_ndc_raw,text,NO,,False,False
+rxnorm_fda_package_crosswalk,8,rxnorm_ndc_normalized,character varying,NO,,False,False
+rxnorm_fda_package_crosswalk,9,rxnorm_rxcui,character varying,NO,,False,True
+rxnorm_fda_package_crosswalk,10,evidence_source,text,NO,,False,False
+rxnorm_fda_package_crosswalk,11,match_method,text,NO,,False,False
+rxnorm_fda_package_crosswalk,12,match_status,text,NO,,False,False
+rxnorm_fda_package_crosswalk,13,source_release_date,date,NO,,False,False
+rxnorm_fda_package_crosswalk,14,loaded_at,timestamp with time zone,NO,now(),False,False
+rxnorm_ndc_crosswalk,1,ndc_assertion_id,bigint,NO,,True,False
+rxnorm_ndc_crosswalk,2,attribute_hash,text,NO,,False,True
+rxnorm_ndc_crosswalk,3,rxcui,character varying,NO,,False,True
+rxnorm_ndc_crosswalk,4,rxaui,text,YES,,False,False
+rxnorm_ndc_crosswalk,5,stype,text,YES,,False,False
+rxnorm_ndc_crosswalk,6,code,text,YES,,False,False
+rxnorm_ndc_crosswalk,7,atui,text,YES,,False,False
+rxnorm_ndc_crosswalk,8,source_sab,text,NO,,False,False
+rxnorm_ndc_crosswalk,9,ndc_raw,text,NO,,False,False
+rxnorm_ndc_crosswalk,10,ndc_normalized,character varying,YES,,False,False
+rxnorm_ndc_crosswalk,11,suppress,text,YES,,False,False
+rxnorm_ndc_crosswalk,12,source_release_date,date,NO,,False,False
+rxnorm_ndc_crosswalk,13,loaded_at,timestamp with time zone,NO,now(),False,False
+rxnorm_relationships,1,relationship_id,bigint,NO,,True,False
+rxnorm_relationships,2,source_row_hash,text,NO,,False,False
+rxnorm_relationships,3,rxcui1,character varying,YES,,False,False
+rxnorm_relationships,4,rxaui1,text,YES,,False,False
+rxnorm_relationships,5,stype1,text,YES,,False,False
+rxnorm_relationships,6,rel,text,YES,,False,False
+rxnorm_relationships,7,rxcui2,character varying,YES,,False,False
+rxnorm_relationships,8,rxaui2,text,YES,,False,False
+rxnorm_relationships,9,stype2,text,YES,,False,False
+rxnorm_relationships,10,rela,text,YES,,False,False
+rxnorm_relationships,11,rui,text,YES,,False,False
+rxnorm_relationships,12,srui,text,YES,,False,False
+rxnorm_relationships,13,sab,text,YES,,False,False
+rxnorm_relationships,14,sl,text,YES,,False,False
+rxnorm_relationships,15,dir,text,YES,,False,False
+rxnorm_relationships,16,rg,text,YES,,False,False
+rxnorm_relationships,17,suppress,text,YES,,False,False
+rxnorm_relationships,18,cvf,text,YES,,False,False
+rxnorm_relationships,19,source_release_date,date,NO,,False,False
+rxnorm_relationships,20,loaded_at,timestamp with time zone,NO,now(),False,False
+sale_items,1,sale_item_id,bigint,NO,,True,False
+sale_items,2,sale_id,bigint,NO,,False,True
+sale_items,3,product_id,bigint,NO,,False,True
+sale_items,4,lot_id,bigint,YES,,False,True
+sale_items,5,quantity,integer,NO,,False,False
+sale_items,6,unit_price,numeric,NO,,False,False
+sale_items,7,line_total,numeric,YES,,False,False
+sales,1,sale_id,bigint,NO,,True,False
+sales,2,sale_number,character varying,NO,,False,False
+sales,3,sold_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+sales,4,sale_status,character varying,NO,'COMPLETED'::character varying,False,False
+sales,5,payment_method,character varying,YES,,False,False
+sales,6,total_amount,numeric,NO,0,False,False
+sales,7,created_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+stock_lots,1,lot_id,bigint,NO,,True,False
+stock_lots,2,product_id,bigint,NO,,False,True
+stock_lots,3,supplier_id,bigint,YES,,False,True
+stock_lots,4,lot_number,character varying,NO,,False,False
+stock_lots,5,quantity_received,integer,NO,,False,False
+stock_lots,6,quantity_on_hand,integer,NO,,False,False
+stock_lots,7,unit_cost,numeric,NO,,False,False
+stock_lots,8,received_date,date,NO,CURRENT_DATE,False,False
+stock_lots,9,expiration_date,date,YES,,False,False
+stock_lots,10,created_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
+suppliers,1,supplier_id,bigint,NO,,True,False
+suppliers,2,supplier_name,character varying,NO,,False,False
+suppliers,3,contact_name,character varying,YES,,False,False
+suppliers,4,email,character varying,YES,,False,False
+suppliers,5,phone,character varying,YES,,False,False
+suppliers,6,address,text,YES,,False,False
+suppliers,7,is_active,boolean,NO,true,False,False
+suppliers,8,created_at,timestamp with time zone,NO,CURRENT_TIMESTAMP,False,False
