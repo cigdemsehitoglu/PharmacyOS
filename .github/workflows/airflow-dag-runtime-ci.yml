@@ -20,7 +20,6 @@ jobs:
 
     env:
       AIRFLOW_VERSION: "3.4.1"
-      AIRFLOW_HOME: ${{ runner.temp }}/pharmacyos-airflow-home
 
       AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/implementation/orchestration/airflow/dags
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -53,6 +52,12 @@ jobs:
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
     steps:
+      - name: Configure isolated Airflow home
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "AIRFLOW_HOME=${RUNNER_TEMP}/pharmacyos-airflow-home" >> "$GITHUB_ENV"
+
       - name: Checkout PharmacyOS
         uses: actions/checkout@v7
 
