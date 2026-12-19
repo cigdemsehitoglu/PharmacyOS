@@ -1,5 +1,8 @@
 # PharmacyOS
+
 ## Pharmaceutical Data Engineering & Intelligence Platform
+
+[![Airflow DAG Runtime CI](https://github.com/cigdemsehitoglu/PharmacyOS/actions/workflows/airflow-dag-runtime-ci.yml/badge.svg)](https://github.com/cigdemsehitoglu/PharmacyOS/actions/workflows/airflow-dag-runtime-ci.yml)
 
 **Portfolio project** demonstrating pharmaceutical data integration, PostgreSQL, Python ETL, data quality engineering, analytics engineering foundations, and business intelligence.
 
