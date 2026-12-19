@@ -1,0 +1,5 @@
+release_timestamp_utc,archive_filename,archive_size_bytes,archive_sha256,included_file_count,manifest_entries_verified,archive_integrity,quality_status,gallery_status,documentation_cleanup
+2026-12-18T13:28:31.229816+00:00,pharmacyos_erd_release_20261218_132829_935900.zip,1939651,f53ac8657bda17a6799536fedc57bb7fbc7e22a4be7855e8335e7f3c672ebcd6,36,35,PASS,PASS,PASS,PASS
+2026-12-18T13:26:01.323789+00:00,pharmacyos_erd_release_20261218_132600_846037.zip,1938630,fa05f20dfb4c0d7419780f5c51f1bada233686b10ab39e51e2be2f64658384a5,35,34,PASS,PASS,PASS,
+2026-12-18T13:22:29.069053+00:00,pharmacyos_erd_release_20261218_132225_430430.zip,1933553,7a6052a4f7b174eed911a59fe632c7f8c5d7d53df7b8161d31d3fe215164d60d,31,30,PASS,PASS,,
+2026-12-18T13:19:35.259117+00:00,pharmacyos_erd_release_20261218_131934.zip,1930965,d068e2607525c7468eddf1ea33d9c77636c519f695f13247cf8593cf00ff52ab,29,28,PASS,PASS,,

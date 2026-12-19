@@ -1,0 +1,6 @@
+relationship,unmatched_records,unmatched_records_identifiable
+Ingredient without Product,0,True
+Package without Product,0,True
+Label Association without Label,0,True
+Label Association without Product,0,True
+Taxonomy without Provider,0,True

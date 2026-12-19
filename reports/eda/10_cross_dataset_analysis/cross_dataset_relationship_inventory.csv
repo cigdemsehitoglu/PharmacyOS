@@ -1,0 +1,7 @@
+parent_table,child_table,relationship,parent_key,child_key,relationship_status
+products,drug_ingredients,Product - Ingredient,product_id,product_id,Validated
+products,product_packages,Product - Package,product_id,product_id,Validated
+products,dailymed_label_products,Product - DailyMed Label,product_id,product_id,Validated through association table
+dailymed_labels,dailymed_label_products,DailyMed Label - Product,set_id,set_id,Validated through association table
+nppes_providers,nppes_provider_taxonomies,Provider - Taxonomy,npi,npi,Validated
+nppes_providers,products,NPPES Provider - FDA Product,,,Not established

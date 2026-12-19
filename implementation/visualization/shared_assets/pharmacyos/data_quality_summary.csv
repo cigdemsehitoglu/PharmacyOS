@@ -1,0 +1,5 @@
+framework,total_checks,passed_checks,review_checks,failed_checks,overall_status,checkpoint_count,passed_checkpoints,evidence_date,evidence_reference
+Advanced Data Quality,15,12,3,0,PASS_WITH_LIMITATIONS,,,2026-12-16,Final ADQ baseline and review evidence
+Soda,7,7,0,0,PASS,,,2026-12-17,SODA_CONTRACT_RUN_20261217_201943
+Great Expectations Source,11,10,1,0,PASS_WITH_REVIEW,5,5,2026-12-17,GX_SOURCE_QUALITY_AIRFLOW_20261217_205051.json
+Great Expectations PostgreSQL Batch,3,3,0,0,PASS,3,3,2026-12-17,GX_POSTGRES_BATCH_CHECKPOINTS_20261217_202805.json

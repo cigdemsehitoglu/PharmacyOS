@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "id": "bd557259-8f3a-49f1-b184-494ecad5f01d",
+  "name": "pharmacyos_rxclass_membership_batch_v1_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "127fe9b6-8fee-4862-a3cb-ed19e1372753",
+      "name": "pharmacyos_rxclass_membership_batch_v1_validation"
+    }
+  ]
+}

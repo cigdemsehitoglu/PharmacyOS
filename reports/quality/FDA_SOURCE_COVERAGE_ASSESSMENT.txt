@@ -1,0 +1,122 @@
+PHARMACYOS — FDA SOURCE COVERAGE ASSESSMENT
+===============================================================================================
+Archive: E:\Projects\pharmacy-management-system\data\raw\fda\drug-ndc-0001-of-0001.json.zip
+JSON member: drug-ndc-0001-of-0001.json
+Archive size bytes: 28161109
+Archive SHA-256: 8c29dc2fb576b08f17412981159757736c46dcd72f96463d6bf0614d0f0ee922
+FDA metadata last_updated: 2026-12-11
+ZIP integrity: PASSED
+
+1. SOURCE RECORD COUNTS
+-----------------------------------------------------------------------------------------------
+FDA product record occurrences: 138,921
+Unique product_ndc: 136,485
+Duplicate product_ndc groups: 1,902
+Excess product occurrences: 2,436
+Missing/blank product_ndc: 0
+Package occurrences: 257,252
+Unique package_ndc: 257,248
+Duplicate package_ndc groups: 4
+Excess package occurrences: 4
+Missing/blank package_ndc: 0
+Ingredient occurrences: 220,875
+
+2. SOURCE FIELD COMPLETENESS
+-----------------------------------------------------------------------------------------------
+product_ndc: 138,921/138,921 (100.0%) | key present: 138,921
+product_type: 138,921/138,921 (100.0%) | key present: 138,921
+brand_name: 117,240/138,921 (84.39%) | key present: 117,240
+brand_name_base: 117,240/138,921 (84.39%) | key present: 138,921
+generic_name: 138,918/138,921 (100.0%) | key present: 138,918
+labeler_name: 138,921/138,921 (100.0%) | key present: 138,921
+dosage_form: 138,921/138,921 (100.0%) | key present: 138,921
+route: 115,311/138,921 (83.0%) | key present: 115,311
+marketing_category: 138,921/138,921 (100.0%) | key present: 138,921
+application_number: 101,318/138,921 (72.93%) | key present: 101,318
+spl_id: 138,921/138,921 (100.0%) | key present: 138,921
+marketing_start_date: 138,921/138,921 (100.0%) | key present: 138,921
+marketing_end_date: 3,986/138,921 (2.87%) | key present: 3,986
+listing_expiration_date: 134,931/138,921 (97.13%) | key present: 134,931
+finished: 138,921/138,921 (100.0%) | key present: 138,921
+active_ingredients: 136,337/138,921 (98.14%) | key present: 136,337
+packaging: 138,507/138,921 (99.7%) | key present: 138,921
+openfda: 112,006/138,921 (80.63%) | key present: 138,921
+
+3. NESTED RECORD QUALITY
+-----------------------------------------------------------------------------------------------
+Ingredient name missing: 0
+Ingredient strength missing: 16
+Package description missing: 0
+Package marketing_start_date missing: 0
+Package sample missing: 37,199
+Package marketing_end_date populated: 6,221
+
+4. POSTGRESQL RECONCILIATION
+-----------------------------------------------------------------------------------------------
+PostgreSQL version: PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit
+Database products row count: 136,485
+Database product_packages row count: 257,248
+Database distinct non-null ndc: 136,485
+Database distinct non-null package_ndc: 257,248
+
+Product key coverage: 136,485/136,485 (100.0%)
+Source product keys absent in database: 0
+Database product keys absent in source: 0
+
+Package key coverage: 257,248/257,248 (100.0%)
+Source package keys absent in database: 0
+Database package keys absent in source: 0
+
+5. DUPLICATE PACKAGE AUDIT
+-----------------------------------------------------------------------------------------------
+Package NDC: 72043-2500-1
+Occurrences: 2
+Source dates: ['2018-01-10', '2025-05-01']
+Differing fields: ['marketing_start_date']
+
+Package NDC: 72603-133-25
+Occurrences: 2
+Source dates: ['2023-02-01', '2025-07-15']
+Differing fields: ['marketing_start_date']
+
+Package NDC: 72603-251-25
+Occurrences: 2
+Source dates: ['2023-02-01', '2025-07-15']
+Differing fields: ['marketing_start_date']
+
+Package NDC: 72603-474-25
+Occurrences: 2
+Source dates: ['2023-02-01', '2025-07-15']
+Differing fields: ['marketing_start_date']
+
+6. VERIFIED MAPPING FINDINGS
+-----------------------------------------------------------------------------------------------
+FDA product_ndc -> products.ndc
+  Product identifier reconciliation performed.
+FDA packaging[].package_ndc -> product_packages.package_ndc
+  Package identifier reconciliation performed.
+FDA active_ingredients[] -> drug_ingredients
+  Nested ingredient records are expanded into separate rows.
+FDA packaging[] -> product_packages
+  Nested package records are expanded into separate rows.
+FDA route[] -> products.route
+  Transformation joins route list values into a semicolon-separated string.
+FDA packaging[].marketing_end_date -> Not retained by current package transform/table mapping
+  Source field exists but is not included in the current package transformation.
+
+7. LIMITATIONS AND REVIEW ITEMS
+-----------------------------------------------------------------------------------------------
+Package duplicate policy: drop_duplicates(subset=['package_ndc']) retains the first occurrence by default.
+The four duplicate package groups contain differing marketing_start_date values.
+The current package transformation does not retain packaging[].marketing_end_date.
+No decision is made here to prefer the earlier or later marketing_start_date.
+Identifier reconciliation verifies key presence, not every attribute's semantic correctness.
+
+8. EXECUTION AND SAFETY
+-----------------------------------------------------------------------------------------------
+FDA archive read: YES
+PostgreSQL transaction: READ ONLY
+ETL executed: NO
+Database modified: NO
+Source archive modified: NO
+Source code modified: NO

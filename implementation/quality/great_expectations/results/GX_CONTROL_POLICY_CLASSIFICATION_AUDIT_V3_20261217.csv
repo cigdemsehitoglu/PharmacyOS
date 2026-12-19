@@ -1,0 +1,3 @@
+control_id,source,metric_name,policy_family,observed_numerator,denominator_reference,denominator_value,proposed_coverage_pct,classification_status,reason
+RXNORM_FDA_PACKAGES_REPRESENTED,RXNORM,RXNORM_FDA_PACKAGES_REPRESENTED,CROSS_SOURCE_COVERAGE,164965,FDA baseline metric FDA_PACKAGE_ROWS,257248,64.1268,REVIEW_REQUIRED,Package identifier grain and denominator uniqueness require confirmation.
+NPPES_TAXONOMY_CODES,NPPES,NPPES_TAXONOMY_CODES,DOMAIN_AND_METADATA_VALIDATION,12,,,,REVIEW_REQUIRED,Observed taxonomy code cardinality must be compared with the intended source scope and reference domain.

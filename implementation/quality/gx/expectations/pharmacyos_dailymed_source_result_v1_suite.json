@@ -1,0 +1,84 @@
+{
+  "expectations": [
+    {
+      "id": "1404fb13-408a-4adc-9005-e18c88b473b7",
+      "kwargs": {
+        "min_value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "4dbd7a0c-88c1-4e6e-b1a2-9f30f13c40d3",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "e4767a0d-51f4-4655-a61d-d44e35eedd53",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "77f62c79-0162-4b98-a0ab-f9c3fce3ffa2",
+      "kwargs": {
+        "column": "observed_value"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "552a417e-b5ac-42c0-8da8-df76dba0caeb",
+      "kwargs": {
+        "column": "check_status",
+        "value_set": [
+          "PASS",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "ce40890b-e62e-4f33-bde9-89ef19449a89",
+      "kwargs": {
+        "column": "failure_status",
+        "value_set": [
+          "FAIL",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "fc6b70e4-9e80-430a-981a-76d8a9a6c36c",
+      "kwargs": {
+        "column": "source",
+        "value_set": [
+          "DAILYMED"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "9bd8814f-af86-470d-ad10-6fe05ff41664",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "pharmacyos_dailymed_source_result_v1_suite",
+  "notes": null
+}

@@ -1,0 +1,9 @@
+finding_category,finding,coverage_percentage
+Product ingredient coverage,"2,566 products may lack ingredient associations.",
+Product package coverage,"136,090 products have package records.",
+DailyMed product coverage,424 products are linked to DailyMed labels.,
+Provider taxonomy coverage,"112,753 providers have taxonomy associations.",
+Relationship coverage,Provider–Taxonomy,100.0
+Relationship coverage,Product–Package,99.71059090742573
+Relationship coverage,Product–Ingredient,98.11993992013774
+Relationship coverage,Product–DailyMed Label,0.31065684873795657

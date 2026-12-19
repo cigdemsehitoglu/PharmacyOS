@@ -1,0 +1,2 @@
+model,source_row_count,model_row_count,model_minus_source_rows,source_distinct_key_count,model_distinct_key_count,source_null_key_count,model_null_key_count,source_duplicate_key_groups,model_duplicate_key_groups,package_not_found_rows,product_not_found_rows,raw_ndc_difference_rows
+RXNORM,336580,336580,0,336580,336580,0,0,0,0,0,0,0

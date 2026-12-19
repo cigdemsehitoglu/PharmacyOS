@@ -1,4 +1,4 @@
-﻿# Python environments
+# Python environments
 .venv/
 .venv-*/
 **/.venv/
@@ -40,6 +40,8 @@ temp/
 
 # Raw and locally processed datasets
 /data/raw/*
+!/data/raw/README.md
+!/data/raw/source_registry.csv
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
@@ -76,7 +78,20 @@ Thumbs.db
 *.stderr.bin
 **/.ipynb_checkpoints/
 /reports/eda/verification/backups/
-/data/synthetic/
+/data/synthetic/*
+!/data/synthetic/README.md
+!/data/synthetic/sales/
+/data/synthetic/sales/*
+!/data/synthetic/sales/README.md
+!/data/synthetic/inventory/
+/data/synthetic/inventory/*
+!/data/synthetic/inventory/README.md
+!/data/synthetic/suppliers/
+/data/synthetic/suppliers/*
+!/data/synthetic/suppliers/README.md
+!/data/synthetic/metadata/
+/data/synthetic/metadata/*
+!/data/synthetic/metadata/README.md
 /research/pharmaceutical_data_modeling/DATA_DICTIONARY.csv
 /research/pharmaceutical_data_modeling/ENTITY_GRAIN_MATRIX.csv
 /research/pharmaceutical_data_modeling/SOURCE_TO_TARGET_MAPPING.csv

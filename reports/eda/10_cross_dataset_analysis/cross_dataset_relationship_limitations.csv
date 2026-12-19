@@ -1,0 +1,18 @@
+limitation_area,limitation,analytical_impact,limitation_category,description,source,interpretation,relationship,status,validated_join_key,analytical_conclusion,permitted_use
+Relationship Coverage,Not all parent records have associated child records.,Missing associations must not automatically be interpreted as missing real-world information.,Cross-dataset relationship,,,,,,,,
+Product Identifiers,Product relationships depend on available product_id values.,Records without validated identifiers cannot be reliably linked.,Cross-dataset relationship,,,,,,,,
+DailyMed Coverage,Only products represented in available label-product associations are connected.,Label coverage cannot be generalized to the complete FDA product dataset.,Cross-dataset relationship,,,,,,,,
+Package Granularity,Multiple package records may belong to one product.,Package-level counts must not be reported as unique product counts.,Cross-dataset relationship,,,,,,,,
+Provider Taxonomy,A provider may have multiple taxonomy associations or no primary taxonomy.,Association counts and provider counts must remain separate.,Cross-dataset relationship,,,,,,,,
+Provider-to-Product Linkage,No validated NPPES provider-to-FDA-product relationship exists in the available data.,"No provider ownership, manufacturing, distribution, or product attribution can be inferred.",Cross-dataset relationship,,,,,,,,
+Regulatory Interpretation,NDC listing does not independently establish FDA approval.,Product listing status must not be presented as FDA approval.,Cross-dataset relationship,,,,,,,,
+,NDC interpretation,,Identifier and referential interpretation,An NDC listing does not independently establish FDA approval.,,,,,,,
+,DailyMed label linkage,,Identifier and referential interpretation,A label-to-product association does not guarantee complete ingredient extraction.,,,,,,,
+,NPI interpretation,,Identifier and referential interpretation,An NPI does not establish current licensure or active business operation.,,,,,,,
+,Provider-product relationship,,Identifier and referential interpretation,No validated relationship between NPPES providers and FDA product records is established.,,,,,,,
+,Taxonomy comparison,,Identifier and referential interpretation,"Provider-level taxonomy fields should be compared with primary association records, not every taxonomy association.",,,,,,,
+,Label linkage,,Source interpretation,,DailyMed,A recorded label-product link does not establish complete coverage of all products or all label versions.,,,,,
+,Ingredient extraction,,Source interpretation,,DailyMed,A linked label does not guarantee that every ingredient in the label is represented in the extracted ingredient table.,,,,,
+,Provider identity,,Source interpretation,,NPPES,An NPI identifies a provider record but does not independently prove current licensure or active operation.,,,,,
+,Taxonomy,,Source interpretation,,NPPES,Taxonomy codes describe reported provider classifications and should not be treated as independent licensure verification.,,,,,
+,,,Unestablished relationship,,,,NPPES Provider - FDA Product,Not established,,The current database does not establish a validated relationship between NPPES providers and FDA product records.,"Do not attribute products, manufacturers, distributors, or ownership to providers using the current datasets."

@@ -1,0 +1,8 @@
+quality_control_metric,value
+Total validation checks,235
+Passed validation checks,235
+Failed validation checks,0
+Remaining deliverable issues,0
+Expected figures,10
+Figures found,10
+Readable CSV files,219

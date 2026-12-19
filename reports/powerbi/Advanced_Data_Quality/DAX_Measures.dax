@@ -1,0 +1,29 @@
+-- PharmacyOS Advanced Data Quality — DAX measures
+
+Completeness Score =
+CALCULATE(MAX('Quality_Scores'[score]), 'Quality_Scores'[dimension] = "Completeness")
+
+Uniqueness Score =
+CALCULATE(MAX('Quality_Scores'[score]), 'Quality_Scores'[dimension] = "Uniqueness")
+
+Validity Score =
+CALCULATE(MAX('Quality_Scores'[score]), 'Quality_Scores'[dimension] = "Validity")
+
+Consistency Score =
+CALCULATE(MAX('Quality_Scores'[score]), 'Quality_Scores'[dimension] = "Consistency")
+
+Total Tested = SUM('Quality_Scores'[tested])
+
+Total Exceptions = SUM('Quality_Scores'[exceptions])
+
+PASS Findings =
+CALCULATE(COUNTROWS('Findings'), 'Findings'[status] = "PASS")
+
+REVIEW Findings =
+CALCULATE(COUNTROWS('Findings'), 'Findings'[status] = "REVIEW")
+
+FAIL Findings =
+CALCULATE(COUNTROWS('Findings'), 'Findings'[status] = "FAIL")
+
+Soda Contracts Passed =
+CALCULATE(COUNTROWS('Soda_Contracts'), 'Soda_Contracts'[verification] = "PASS")

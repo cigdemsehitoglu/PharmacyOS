@@ -1,0 +1,11 @@
+notebook,exists,valid_json,cells,code_cells,executed,unexecuted_nonempty,empty_code,saved_errors,missing_ids,duplicate_ids,syntax_candidates
+01_product_portfolio.ipynb,True,True,29,27,26,0,1,0,0,0,0
+02_active_ingredients.ipynb,True,True,25,23,22,0,1,0,0,0,0
+03_dosage_forms.ipynb,True,True,24,22,21,0,1,0,0,0,0
+04_routes.ipynb,True,True,105,102,100,1,1,0,0,0,0
+05_manufacturers.ipynb,True,True,110,108,107,0,1,0,0,0,0
+06_dailymed_labels.ipynb,True,True,211,209,208,0,1,0,0,0,0
+07_product_packages.ipynb,True,True,172,170,169,0,1,0,0,0,0
+08_strength_analysis.ipynb,True,True,114,112,111,0,1,0,0,0,0
+09_nppes_providers.ipynb,True,True,247,245,243,0,2,0,0,0,0
+10_cross_dataset_analysis.ipynb,True,True,213,211,207,4,0,0,0,0,0

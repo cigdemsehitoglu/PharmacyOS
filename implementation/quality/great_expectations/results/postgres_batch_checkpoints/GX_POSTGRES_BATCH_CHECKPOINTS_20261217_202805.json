@@ -1,0 +1,130 @@
+{
+  "timestamp_utc": "2026-12-17T20:28:11.618212+00:00",
+  "gx_version": "1.25.0",
+  "overall_status": "PASS",
+  "data_source": "pharmacyos_postgres",
+  "read_only_verified": true,
+  "checkpoint_count": 3,
+  "passed_count": 3,
+  "non_pass_count": 0,
+  "assets": [
+    {
+      "model": "RXNORM",
+      "asset_name": "gx_batch_rxnorm_package_summary_v1",
+      "asset_status": "CREATED",
+      "batch_definition": "rxnorm_package_whole_table_v1",
+      "batch_status": "CREATED"
+    },
+    {
+      "model": "DAILYMED",
+      "asset_name": "gx_batch_dailymed_label_product_summary_v1",
+      "asset_status": "CREATED",
+      "batch_definition": "dailymed_label_product_whole_table_v1",
+      "batch_status": "CREATED"
+    },
+    {
+      "model": "RXCLASS",
+      "asset_name": "gx_batch_rxclass_membership_summary_v1",
+      "asset_status": "CREATED",
+      "batch_definition": "rxclass_membership_whole_table_v1",
+      "batch_status": "CREATED"
+    }
+  ],
+  "suites": [
+    {
+      "model": "RXNORM",
+      "suite": "pharmacyos_rxnorm_package_batch_v1_suite",
+      "expectation_count": 4,
+      "status": "CREATED"
+    },
+    {
+      "model": "DAILYMED",
+      "suite": "pharmacyos_dailymed_label_product_batch_v1_suite",
+      "expectation_count": 4,
+      "status": "CREATED"
+    },
+    {
+      "model": "RXCLASS",
+      "suite": "pharmacyos_rxclass_membership_batch_v1_suite",
+      "expectation_count": 6,
+      "status": "CREATED"
+    }
+  ],
+  "validation_definitions": [
+    {
+      "model": "RXNORM",
+      "validation_definition": "pharmacyos_rxnorm_package_batch_v1_validation",
+      "status": "CREATED"
+    },
+    {
+      "model": "DAILYMED",
+      "validation_definition": "pharmacyos_dailymed_label_product_batch_v1_validation",
+      "status": "CREATED"
+    },
+    {
+      "model": "RXCLASS",
+      "validation_definition": "pharmacyos_rxclass_membership_batch_v1_validation",
+      "status": "CREATED"
+    }
+  ],
+  "checkpoints": [
+    {
+      "model": "RXNORM",
+      "checkpoint": "pharmacyos_rxnorm_package_batch_v1_checkpoint",
+      "status": "CREATED"
+    },
+    {
+      "model": "DAILYMED",
+      "checkpoint": "pharmacyos_dailymed_label_product_batch_v1_checkpoint",
+      "status": "CREATED"
+    },
+    {
+      "model": "RXCLASS",
+      "checkpoint": "pharmacyos_rxclass_membership_batch_v1_checkpoint",
+      "status": "CREATED"
+    }
+  ],
+  "runs": [
+    {
+      "model": "RXNORM",
+      "checkpoint": "pharmacyos_rxnorm_package_batch_v1_checkpoint",
+      "started_at_utc": "2026-12-17T20:28:07.134349+00:00",
+      "finished_at_utc": "2026-12-17T20:28:10.682596+00:00",
+      "success": true,
+      "status": "PASS",
+      "result_description": "{\n    \"success\": true,\n    \"statistics\": {\n        \"evaluated_validations\": 1,\n        \"success_percent\": 100.0,\n        \"successful_validations\": 1,\n        \"unsuccessful_validations\": 0\n    },\n    \"validation_results\": [\n        {\n            \"success\": true,\n            \"statistics\": {\n                \"evaluated_expectations\": 4,\n                \"successful_expectations\": 4,\n                \"unsuccessful_expectations\": 0,\n                \"success_percent\": 100.0\n            },\n            \"expectations\": [\n                {\n                    \"expectation_type\": \"expect_table_row_count_to_equal\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxnorm_package_summary_v1\",\n                        \"value\": 1\n                    },\n                    \"result\": {\n                        \"observed_value\": 1\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxnorm_package_summary_v1\",\n                        \"column\": \"row_count_delta\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxnorm_package_summary_v1\",\n                        \"column\": \"model_null_key_count\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxnorm_package_summary_v1\",\n                        \"column\": \"model_duplicate_key_groups\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                }\n            ],\n            \"result_url\": null\n        }\n    ]\n}"
+    },
+    {
+      "model": "DAILYMED",
+      "checkpoint": "pharmacyos_dailymed_label_product_batch_v1_checkpoint",
+      "started_at_utc": "2026-12-17T20:28:10.686951+00:00",
+      "finished_at_utc": "2026-12-17T20:28:11.079001+00:00",
+      "success": true,
+      "status": "PASS",
+      "result_description": "{\n    \"success\": true,\n    \"statistics\": {\n        \"evaluated_validations\": 1,\n        \"success_percent\": 100.0,\n        \"successful_validations\": 1,\n        \"unsuccessful_validations\": 0\n    },\n    \"validation_results\": [\n        {\n            \"success\": true,\n            \"statistics\": {\n                \"evaluated_expectations\": 4,\n                \"successful_expectations\": 4,\n                \"unsuccessful_expectations\": 0,\n                \"success_percent\": 100.0\n            },\n            \"expectations\": [\n                {\n                    \"expectation_type\": \"expect_table_row_count_to_equal\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_dailymed_label_product_summary_v1\",\n                        \"value\": 1\n                    },\n                    \"result\": {\n                        \"observed_value\": 1\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_dailymed_label_product_summary_v1\",\n                        \"column\": \"row_count_delta\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_dailymed_label_product_summary_v1\",\n                        \"column\": \"model_null_key_count\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_dailymed_label_product_summary_v1\",\n                        \"column\": \"model_duplicate_key_groups\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                }\n            ],\n            \"result_url\": null\n        }\n    ]\n}"
+    },
+    {
+      "model": "RXCLASS",
+      "checkpoint": "pharmacyos_rxclass_membership_batch_v1_checkpoint",
+      "started_at_utc": "2026-12-17T20:28:11.079001+00:00",
+      "finished_at_utc": "2026-12-17T20:28:11.618212+00:00",
+      "success": true,
+      "status": "PASS",
+      "result_description": "{\n    \"success\": true,\n    \"statistics\": {\n        \"evaluated_validations\": 1,\n        \"success_percent\": 100.0,\n        \"successful_validations\": 1,\n        \"unsuccessful_validations\": 0\n    },\n    \"validation_results\": [\n        {\n            \"success\": true,\n            \"statistics\": {\n                \"evaluated_expectations\": 6,\n                \"successful_expectations\": 6,\n                \"unsuccessful_expectations\": 0,\n                \"success_percent\": 100.0\n            },\n            \"expectations\": [\n                {\n                    \"expectation_type\": \"expect_table_row_count_to_equal\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxclass_membership_summary_v1\",\n                        \"value\": 1\n                    },\n                    \"result\": {\n                        \"observed_value\": 1\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxclass_membership_summary_v1\",\n                        \"column\": \"row_count_delta\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxclass_membership_summary_v1\",\n                        \"column\": \"model_null_key_count\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxclass_membership_summary_v1\",\n                        \"column\": \"model_duplicate_key_groups\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxclass_membership_summary_v1\",\n                        \"column\": \"model_missing_sample_scope_rows\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                },\n                {\n                    \"expectation_type\": \"expect_column_values_to_be_between\",\n                    \"success\": true,\n                    \"kwargs\": {\n                        \"batch_id\": \"pharmacyos_postgres-gx_batch_rxclass_membership_summary_v1\",\n                        \"column\": \"model_missing_version_status_rows\",\n                        \"min_value\": 0.0,\n                        \"max_value\": 0.0\n                    },\n                    \"result\": {\n                        \"element_count\": 1,\n                        \"unexpected_count\": 0,\n                        \"unexpected_percent\": 0.0,\n                        \"partial_unexpected_list\": [],\n                        \"missing_count\": 0,\n                        \"missing_percent\": 0.0,\n                        \"unexpected_percent_total\": 0.0,\n                        \"unexpected_percent_nonmissing\": 0.0,\n                        \"partial_unexpected_counts\": []\n                    }\n                }\n            ],\n            \"result_url\": null\n        }\n    ]\n}"
+    }
+  ],
+  "policy_boundary": {
+    "row_count_preservation": "LOGICAL_INVARIANT",
+    "model_key_nulls": "LOGICAL_INVARIANT",
+    "model_key_duplicates": "LOGICAL_INVARIANT",
+    "rxclass_provenance_metadata": "REQUIRED_METADATA_INVARIANT",
+    "baseline_distribution_thresholds_activated": false,
+    "source_volume_thresholds_activated": false
+  },
+  "execution_boundary": {
+    "database_transaction_read_only": true,
+    "database_schema_modified": false,
+    "existing_pandas_checkpoints_modified": false,
+    "existing_gx_suites_overwritten": false
+  }
+}

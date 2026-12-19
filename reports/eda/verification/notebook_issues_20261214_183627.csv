@@ -1,0 +1,110 @@
+notebook,cell_index,category,severity,detail
+01_product_portfolio-checkpoint.ipynb,0,SAVED_EXECUTION_ERROR,ERROR,"SyntaxError: invalid decimal literal (3406284512.py, line 2)"
+01_product_portfolio-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+01_product_portfolio-checkpoint.ipynb,1,SAVED_EXECUTION_ERROR,ERROR,"SyntaxError: invalid syntax (1079371239.py, line 2)"
+01_product_portfolio-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid syntax
+02_active_ingredients-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 3: invalid decimal literal
+02_active_ingredients-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 26: invalid character '→' (U+2192)
+02_active_ingredients.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 3: invalid decimal literal
+02_active_ingredients.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 26: invalid character '→' (U+2192)
+03_dosage_forms-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+03_dosage_forms-checkpoint.ipynb,1,SAVED_EXECUTION_ERROR,ERROR,"SyntaxError: invalid decimal literal (350469287.py, line 9)"
+03_dosage_forms-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 9: invalid decimal literal
+03_dosage_forms.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+04_routes-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+04_routes-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 7: invalid decimal literal
+04_routes-checkpoint.ipynb,36,PYTHON_SYNTAX_ERROR,ERROR,Line 1: invalid syntax
+04_routes.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+04_routes.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 7: invalid decimal literal
+04_routes.ipynb,36,PYTHON_SYNTAX_ERROR,ERROR,Line 1: invalid syntax
+05_manufacturers-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+05_manufacturers-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 1: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers
+05_manufacturers.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+05_manufacturers.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 1: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers
+06_dailymed_labels-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+06_dailymed_labels-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 1: invalid character '—' (U+2014)
+06_dailymed_labels.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+06_dailymed_labels.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 1: invalid character '—' (U+2014)
+07_product_packages-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+07_product_packages-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 19: invalid character '—' (U+2014)
+07_product_packages.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+07_product_packages.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 19: invalid character '—' (U+2014)
+08_strength_analysis-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+08_strength_analysis-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 1: invalid syntax
+08_strength_analysis.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+08_strength_analysis.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 1: invalid syntax
+09_nppes_providers-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+09_nppes_providers-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 1: invalid syntax
+09_nppes_providers.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+09_nppes_providers.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 1: invalid syntax
+10_cross_dataset_analysis-checkpoint.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+10_cross_dataset_analysis-checkpoint.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 12: unterminated string literal (detected at line 12)
+10_cross_dataset_analysis.ipynb,0,PYTHON_SYNTAX_ERROR,ERROR,Line 2: invalid decimal literal
+10_cross_dataset_analysis.ipynb,1,PYTHON_SYNTAX_ERROR,ERROR,Line 12: unterminated string literal (detected at line 12)
+00_eda_overview-checkpoint.ipynb,11,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+00_eda_overview.ipynb,11,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+01_product_portfolio-checkpoint.ipynb,28,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+01_product_portfolio.ipynb,28,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+02_active_ingredients-checkpoint.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+02_active_ingredients-checkpoint.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+02_active_ingredients-checkpoint.ipynb,24,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+02_active_ingredients.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+02_active_ingredients.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+02_active_ingredients.ipynb,24,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+03_dosage_forms-checkpoint.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+03_dosage_forms-checkpoint.ipynb,23,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+03_dosage_forms.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+03_dosage_forms.ipynb,23,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes-checkpoint.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes-checkpoint.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes-checkpoint.ipynb,36,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes-checkpoint.ipynb,57,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes-checkpoint.ipynb,104,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes.ipynb,36,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes.ipynb,57,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+04_routes.ipynb,104,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+05_manufacturers-checkpoint.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+05_manufacturers-checkpoint.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+05_manufacturers-checkpoint.ipynb,109,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+05_manufacturers.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+05_manufacturers.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+05_manufacturers.ipynb,109,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+06_dailymed_labels-checkpoint.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+06_dailymed_labels-checkpoint.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+06_dailymed_labels-checkpoint.ipynb,210,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+06_dailymed_labels.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+06_dailymed_labels.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+06_dailymed_labels.ipynb,210,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+07_product_packages-checkpoint.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+07_product_packages-checkpoint.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+07_product_packages-checkpoint.ipynb,171,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+07_product_packages.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+07_product_packages.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+07_product_packages.ipynb,171,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+08_strength_analysis-checkpoint.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+08_strength_analysis-checkpoint.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+08_strength_analysis-checkpoint.ipynb,113,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+08_strength_analysis.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+08_strength_analysis.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+08_strength_analysis.ipynb,113,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+09_nppes_providers-checkpoint.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+09_nppes_providers-checkpoint.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+09_nppes_providers-checkpoint.ipynb,238,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+09_nppes_providers-checkpoint.ipynb,246,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+09_nppes_providers.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+09_nppes_providers.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+09_nppes_providers.ipynb,238,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+09_nppes_providers.ipynb,246,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis-checkpoint.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis-checkpoint.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis-checkpoint.ipynb,31,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis-checkpoint.ipynb,37,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis-checkpoint.ipynb,38,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis.ipynb,0,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis.ipynb,1,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis.ipynb,2,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis.ipynb,31,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis.ipynb,37,UNEXECUTED_CELL,INFO,Code cell has no execution count.
+10_cross_dataset_analysis.ipynb,63,UNEXECUTED_CELL,INFO,Code cell has no execution count.

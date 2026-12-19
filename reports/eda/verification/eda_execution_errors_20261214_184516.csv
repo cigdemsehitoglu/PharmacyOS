@@ -1,0 +1,11 @@
+notebook,cell,error_type,message
+01_product_portfolio.ipynb,,AttributeError,'dict' object has no attribute 'metadata'
+02_active_ingredients.ipynb,,AttributeError,'dict' object has no attribute 'metadata'
+03_dosage_forms.ipynb,,AttributeError,'dict' object has no attribute 'metadata'
+04_routes.ipynb,,AttributeError,'dict' object has no attribute 'metadata'
+05_manufacturers.ipynb,,AttributeError,'dict' object has no attribute 'metadata'
+06_dailymed_labels.ipynb,,AttributeError,'dict' object has no attribute 'metadata'
+07_product_packages.ipynb,,AttributeError,'dict' object has no attribute 'metadata'
+08_strength_analysis.ipynb,,AttributeError,'dict' object has no attribute 'metadata'
+09_nppes_providers.ipynb,,AttributeError,'dict' object has no attribute 'metadata'
+10_cross_dataset_analysis.ipynb,,AttributeError,'dict' object has no attribute 'metadata'

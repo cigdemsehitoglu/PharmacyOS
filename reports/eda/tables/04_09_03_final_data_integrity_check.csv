@@ -1,0 +1,10 @@
+check,result
+total_product_records,136485
+unique_product_ids,136485
+missing_product_ids,0
+products_with_route,113817
+products_missing_route,22668
+distinct_recorded_routes,194
+duplicate_product_ids,0
+route_count_reconciliation,True
+product_id_uniqueness,True

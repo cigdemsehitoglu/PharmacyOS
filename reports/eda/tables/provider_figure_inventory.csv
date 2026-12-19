@@ -1,0 +1,11 @@
+figure,filename,file_exists,file_size_bytes,image_readable,image_format,image_width,image_height
+Figure 1,01_provider_entity_type_distribution.png,True,73864,True,PNG,2963,1770
+Figure 2,02_top_provider_states_and_regions.png,True,149008,True,PNG,3563,2370
+Figure 3,03_provider_country_distribution.png,True,85359,True,PNG,2951,2070
+Figure 4,04_taxonomy_association_distribution.png,True,165569,True,PNG,3544,2370
+Figure 5,05_primary_secondary_taxonomy_distribution.png,True,86006,True,PNG,2663,1770
+Figure 6,06_taxonomy_associations_per_provider.png,True,96871,True,PNG,3264,1770
+Figure 7,07_primary_taxonomy_coverage.png,True,83504,True,PNG,2663,1770
+Figure 8,08_geographic_data_completeness.png,True,107516,True,PNG,3256,2070
+Figure 9,09_provider_taxonomy_relationship_categories.png,True,119580,True,PNG,3260,2070
+Figure 10,10_provider_attribute_completeness.png,True,207044,True,PNG,3565,2670

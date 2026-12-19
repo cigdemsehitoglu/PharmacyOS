@@ -1,0 +1,5 @@
+table,rows,primary_key,pk_null_rows,duplicate_pk_groups,foreign_keys,fk_orphan_rows,status
+dailymed_labels,303,set_id,0,0,0,0,PASS
+dailymed_label_products,426,label_product_id,0,0,2,0,PASS
+nppes_providers,112753,provider_id,0,0,0,0,PASS
+nppes_provider_taxonomies,187237,taxonomy_id,0,0,1,0,PASS

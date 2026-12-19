@@ -1,0 +1,14 @@
+constraint,child_table,child_columns,parent_table,parent_columns,total_child_rows,null_fk_rows,orphan_rows,status
+dailymed_label_products_product_id_fkey,dailymed_label_products,product_id,products,product_id,426,0,0,PASS
+dailymed_label_products_set_id_fkey,dailymed_label_products,set_id,dailymed_labels,set_id,426,0,0,PASS
+drug_ingredients_product_id_fkey,drug_ingredients,product_id,products,product_id,218460,0,0,PASS
+inventory_movements_lot_id_fkey,inventory_movements,lot_id,stock_lots,lot_id,0,0,0,PASS
+inventory_movements_product_id_fkey,inventory_movements,product_id,products,product_id,0,0,0,PASS
+inventory_movements_sale_id_fkey,inventory_movements,sale_id,sales,sale_id,0,0,0,PASS
+nppes_provider_taxonomies_npi_fkey,nppes_provider_taxonomies,npi,nppes_providers,npi,187237,0,0,PASS
+product_packages_product_id_fkey,product_packages,product_id,products,product_id,257248,0,0,PASS
+sale_items_lot_id_fkey,sale_items,lot_id,stock_lots,lot_id,0,0,0,PASS
+sale_items_product_id_fkey,sale_items,product_id,products,product_id,0,0,0,PASS
+sale_items_sale_id_fkey,sale_items,sale_id,sales,sale_id,0,0,0,PASS
+stock_lots_product_id_fkey,stock_lots,product_id,products,product_id,0,0,0,PASS
+stock_lots_supplier_id_fkey,stock_lots,supplier_id,suppliers,supplier_id,0,0,0,PASS

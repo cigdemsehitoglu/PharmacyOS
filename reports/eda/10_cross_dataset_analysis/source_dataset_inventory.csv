@@ -1,0 +1,8 @@
+table_name,record_count,record_grain
+products,136485,Product
+drug_ingredients,218460,Product-ingredient association
+product_packages,257248,Product-package association
+dailymed_labels,303,Label
+dailymed_label_products,426,Label-product association
+nppes_providers,112753,Provider
+nppes_provider_taxonomies,187237,Provider-taxonomy association

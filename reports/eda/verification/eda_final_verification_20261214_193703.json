@@ -1,0 +1,17 @@
+{
+    "audit_type": "Static EDA Final Verification",
+    "timestamp": "2026-12-14T19:37:03",
+    "project_root": "e:\\Projects\\pharmacy-management-system",
+    "analytical_notebooks": 10,
+    "executed_cells": 1214,
+    "unexecuted_nonempty_cells": 5,
+    "saved_execution_errors": 0,
+    "missing_cell_ids": 0,
+    "duplicate_cell_ids": 0,
+    "total_checks": 32,
+    "passed_checks": 32,
+    "failed_checks": 0,
+    "status": "PASS",
+    "coverage_matrix": "PASS",
+    "limitation": "Static notebook and source-code verification. Does not establish runtime data correctness or execute all analytical notebooks."
+}

@@ -1,0 +1,36 @@
+
+ROUTE OF ADMINISTRATION ANALYSIS — CONCLUSION
+
+The analysis covered 136,485 product records.
+
+Route information was available for 113,817 products
+(83.39%).
+
+Route information was missing for 22,668 products
+(16.61%).
+
+The dataset contained 194 distinct recorded route categories.
+
+The five most frequent route categories accounted for
+89.44% of products with recorded route information.
+
+Missing route records were not evenly distributed across product types,
+dosage forms, and manufacturers.
+
+Product type and dosage form comparisons revealed substantial differences
+in route data coverage. These differences should be interpreted in the
+context of product characteristics and source-data structure.
+
+Manufacturer-level analysis identified groups with relatively high
+missing-route counts and percentages. These groups can be prioritized
+for further data-quality review.
+
+The is_active field contained only one observed status category,
+so a comparative active-versus-inactive analysis was not possible.
+
+Overall, the analysis provides a descriptive assessment of route data
+coverage, distribution, concentration, and consistency within the
+FDA NDC-based product dataset.
+
+The findings do not independently establish clinical appropriateness,
+regulatory approval, or the correctness of individual route assignments.

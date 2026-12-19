@@ -1,0 +1,7 @@
+metric,value
+Total unique products,136485
+Distinct recorded dosage forms,142
+Products with missing or blank dosage form,0
+Dosage form completeness (%),100.0
+Top three dosage forms,"TABLET: 18783 products; POWDER: 15131 products; TABLET, FILM COATED: 11986 products"
+Most diverse product type,HUMAN PRESCRIPTION DRUG

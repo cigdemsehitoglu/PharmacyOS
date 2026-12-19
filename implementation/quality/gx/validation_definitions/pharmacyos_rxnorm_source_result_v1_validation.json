@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "834a94c6-24d0-4405-99d9-eb25600edf65",
+      "name": "gx_source_quality_results_rxnorm"
+    },
+    "batch_definition": {
+      "id": "c639653b-50ad-4d6f-afc9-eda42e5fcc00",
+      "name": "rxnorm_whole_dataframe"
+    },
+    "datasource": {
+      "id": "20435ed9-8160-4eb3-b67a-cba1f7cf370e",
+      "name": "pharmacyos_gx_source_results_pandas"
+    }
+  },
+  "id": "60aab0fb-ffa3-4c37-b7df-2cb5c6d11c8f",
+  "name": "pharmacyos_rxnorm_source_result_v1_validation",
+  "suite": {
+    "id": "2d73ea31-8134-4e05-86db-92edc294f33b",
+    "name": "pharmacyos_rxnorm_source_result_v1_suite"
+  }
+}

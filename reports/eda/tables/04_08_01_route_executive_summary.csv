@@ -1,0 +1,11 @@
+metric,value
+Total products,136485.0
+Products with recorded route,113817.0
+Products missing route,22668.0
+Route coverage percentage,83.39
+Missing route percentage,16.61
+Distinct recorded routes,194.0
+Products in top 5 routes,101799.0
+Top 5 route share of recorded-route products,89.44
+Products in top 10 routes,107661.0
+Top 10 route share of recorded-route products,94.59

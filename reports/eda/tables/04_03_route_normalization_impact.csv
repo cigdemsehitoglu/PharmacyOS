@@ -1,0 +1,6 @@
+metric,value
+Total records,136485
+Missing raw route values,22668
+Distinct raw route values,194
+Distinct normalized route values,194
+Reduction in distinct values,0

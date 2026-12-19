@@ -1,0 +1,17 @@
+source_table,extraction_timestamp_utc,row_count,column_count,distinct_product_ids,duplicate_product_ids,query
+public.products,2026-12-13T19:46:46.615190+00:00,136485,13,136485,0,"
+SELECT
+    product_id,
+    ndc,
+    product_name,
+    brand_name,
+    generic_name,
+    dosage_form,
+    product_type,
+    route,
+    manufacturer,
+    marketing_category,
+    is_active
+FROM public.products
+ORDER BY product_id
+"

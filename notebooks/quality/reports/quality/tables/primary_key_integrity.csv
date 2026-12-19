@@ -1,0 +1,13 @@
+table,primary_key,row_count,null_pk_rows,duplicate_pk_groups,status
+dailymed_label_products,label_product_id,426,0,0,PASS
+dailymed_labels,set_id,303,0,0,PASS
+drug_ingredients,ingredient_id,218460,0,0,PASS
+inventory_movements,movement_id,0,0,0,PASS
+nppes_provider_taxonomies,taxonomy_id,187237,0,0,PASS
+nppes_providers,provider_id,112753,0,0,PASS
+product_packages,package_id,257248,0,0,PASS
+products,product_id,136485,0,0,PASS
+sale_items,sale_item_id,0,0,0,PASS
+sales,sale_id,0,0,0,PASS
+stock_lots,lot_id,0,0,0,PASS
+suppliers,supplier_id,0,0,0,PASS

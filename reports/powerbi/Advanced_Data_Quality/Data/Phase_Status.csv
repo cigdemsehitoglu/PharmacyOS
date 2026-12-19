@@ -1,0 +1,15 @@
+phase,status,result
+
+FDA Data Quality,REVIEW,4 PASS / 1 REVIEW. FDA-003 retains 158 database-only ingredient provenance keys; FDA-004 and FDA-005 are reconciled.
+
+DailyMed Reconciliation,REVIEW,5 PASS / 2 REVIEW / 0 FAIL. DM-003 source coverage and DM-006 source title limitations remain.
+
+NPPES Data Quality,PASS,13/13 NPPES controls PASS; primary taxonomy source resolution completed.
+
+Cross-Dataset Reconciliation,REVIEW,9 PASS / 3 REVIEW / 0 FAIL. The NPPES primary taxonomy consistency review is resolved. Three DailyMed-related review items remain. Aggregate counts overlap with source-specific findings.
+
+Soda Quality Contracts,PASS,7/7 contracts passed the latest final verification run. Prior check-level execution evidence records 50/50 PASS.
+
+Quality Scoring,PASS_WITH_LIMITATIONS,Four structural dimensions recalculated from evidence: Completeness 99.9984%; Uniqueness 100.0000%; Validity 100.0000%; Consistency 100.0000%. Three source/provenance REVIEW limitations remain.
+
+Quality Reports & Dashboard,IN_PROGRESS,HTML dashboard and Power BI import package synchronized. Native PBIX creation and validation remain outstanding.

@@ -1,0 +1,5 @@
+metric,value
+Total product records,136485
+Products with populated strength,0
+Products with missing or blank strength,136485
+Distinct populated strength expressions,0

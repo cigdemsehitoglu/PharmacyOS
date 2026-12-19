@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "d743a6fe-e2fb-4043-8b0a-58c4b03a53e0",
+      "name": "gx_batch_dailymed_label_product_summary_v1"
+    },
+    "batch_definition": {
+      "id": "a7f58a34-bb42-4d28-ae11-7800adb8a31f",
+      "name": "dailymed_label_product_whole_table_v1"
+    },
+    "datasource": {
+      "id": "59c98df6-5089-4971-a715-9b8464c91ef4",
+      "name": "pharmacyos_postgres"
+    }
+  },
+  "id": "407f28d6-9ac6-43ef-af08-04d1790c2b5f",
+  "name": "pharmacyos_dailymed_label_product_batch_v1_validation",
+  "suite": {
+    "id": "66f31691-026a-4c41-b0ac-d2efa8262c44",
+    "name": "pharmacyos_dailymed_label_product_batch_v1_suite"
+  }
+}

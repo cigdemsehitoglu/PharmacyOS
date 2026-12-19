@@ -1,0 +1,500 @@
+
+======================================================================
+CONTRACT: dailymed_label_products.yml
+EXIT CODE: 0
+======================================================================
+  __|  _ \|  \   \\
+\__ \ (   |   | _ \\
+____/\___/___/_/  _\\ CLI v4.34.0
+Found 4 columns in contract.
+Built 4 expected columns from contract.
+Verifying contract ğŸ“œ E:\Projects\pharmacy-management-system\config\soda\generated\20261214_211820\contracts\dailymed_label_products.yml ğŸ¤�
+Evaluating schema check
+Getting actual columns from measurement values.
+Found 4 actual columns.
+Starting to check for missing columns.
+Found 0 missing columns.
+Starting to check for extra columns.
+Found 0 extra columns.
+Starting to check for data type mismatches.
+Found 0 data type mismatches.
+Schema check outcome: CheckOutcome.PASSED
+
+### Contract results for pharmacyos/pharmacyos/public/dailymed_label_products
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+| Column           | Check                              | Threshold                     | Outcome   | Diagnostics              |
++==================+====================================+===============================+===========+==========================+
+| [dataset-level]  | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0       |
+|                  |                                    | must be: 0                    |           | duplicate_percent: 0.0   |
+|                  |                                    |                               |           | check_rows_tested: 426   |
+|                  |                                    |                               |           | dataset_rows_tested: 426 |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+|                  | Row count meets expected threshold | level: fail                   | âœ… PASSED | check_rows_tested: 426   |
+|                  |                                    | must be greater than: 0       |           | dataset_rows_tested: 426 |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+|                  | Schema matches expected structure  | level: fail                   | âœ… PASSED |                          |
+|                  |                                    | must be less than or equal: 0 |           |                          |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+| label_product_id | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0       |
+|                  |                                    | must be: 0                    |           | duplicate_percent: 0.0   |
+|                  |                                    |                               |           | check_rows_tested: 426   |
+|                  |                                    |                               |           | missing_count: 0         |
+|                  |                                    |                               |           | dataset_rows_tested: 426 |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+|                  | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0         |
+|                  |                                    | must be: 0                    |           | missing_percent: 0.0     |
+|                  |                                    |                               |           | check_rows_tested: 426   |
+|                  |                                    |                               |           | dataset_rows_tested: 426 |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+| ndc              | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0         |
+|                  |                                    | must be: 0                    |           | missing_percent: 0.0     |
+|                  |                                    |                               |           | check_rows_tested: 426   |
+|                  |                                    |                               |           | dataset_rows_tested: 426 |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+| product_id       | No invalid values                  | level: fail                   | âœ… PASSED | invalid_count: 0         |
+|                  |                                    | must be: 0                    |           | invalid_percent: 0.0     |
+|                  |                                    |                               |           | check_rows_tested: 426   |
+|                  |                                    |                               |           | missing_count: 0         |
+|                  |                                    |                               |           | dataset_rows_tested: 426 |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+|                  | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0         |
+|                  |                                    | must be: 0                    |           | missing_percent: 0.0     |
+|                  |                                    |                               |           | check_rows_tested: 426   |
+|                  |                                    |                               |           | dataset_rows_tested: 426 |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+| set_id           | No invalid values                  | level: fail                   | âœ… PASSED | invalid_count: 0         |
+|                  |                                    | must be: 0                    |           | invalid_percent: 0.0     |
+|                  |                                    |                               |           | check_rows_tested: 426   |
+|                  |                                    |                               |           | missing_count: 0         |
+|                  |                                    |                               |           | dataset_rows_tested: 426 |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+|                  | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0         |
+|                  |                                    | must be: 0                    |           | missing_percent: 0.0     |
+|                  |                                    |                               |           | check_rows_tested: 426   |
+|                  |                                    |                               |           | dataset_rows_tested: 426 |
++------------------+------------------------------------+-------------------------------+-----------+--------------------------+
+# Summary:
+|----------------|----|----|
+| Checks         | 10 |    |
+| Passed         | 10 | âœ… |
+| Failed         |  0 | âœ… |
+| Warned         |  0 | âœ… |
+| Not Evaluated  |  0 | âœ… |
+| Excluded       |  0 | âœ… |
+| Runtime Errors |  0 | âœ… |
+
+
+
+
+======================================================================
+CONTRACT: dailymed_labels.yml
+EXIT CODE: 0
+======================================================================
+  __|  _ \|  \   \\
+\__ \ (   |   | _ \\
+____/\___/___/_/  _\\ CLI v4.34.0
+Found 8 columns in contract.
+Built 8 expected columns from contract.
+Verifying contract ğŸ“œ E:\Projects\pharmacy-management-system\config\soda\generated\20261214_211820\contracts\dailymed_labels.yml ğŸ¤�
+Evaluating schema check
+Getting actual columns from measurement values.
+Found 8 actual columns.
+Starting to check for missing columns.
+Found 0 missing columns.
+Starting to check for extra columns.
+Found 0 extra columns.
+Starting to check for data type mismatches.
+Found 0 data type mismatches.
+Schema check outcome: CheckOutcome.PASSED
+
+### Contract results for pharmacyos/pharmacyos/public/dailymed_labels
++-----------------+------------------------------------+-------------------------------+-----------+--------------------------+
+| Column          | Check                              | Threshold                     | Outcome   | Diagnostics              |
++=================+====================================+===============================+===========+==========================+
+| [dataset-level] | Row count meets expected threshold | level: fail                   | âœ… PASSED | check_rows_tested: 303   |
+|                 |                                    | must be greater than: 0       |           | dataset_rows_tested: 303 |
++-----------------+------------------------------------+-------------------------------+-----------+--------------------------+
+|                 | Schema matches expected structure  | level: fail                   | âœ… PASSED |                          |
+|                 |                                    | must be less than or equal: 0 |           |                          |
++-----------------+------------------------------------+-------------------------------+-----------+--------------------------+
+| document_id     | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0         |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0     |
+|                 |                                    |                               |           | check_rows_tested: 303   |
+|                 |                                    |                               |           | dataset_rows_tested: 303 |
++-----------------+------------------------------------+-------------------------------+-----------+--------------------------+
+| set_id          | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0       |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0   |
+|                 |                                    |                               |           | check_rows_tested: 303   |
+|                 |                                    |                               |           | missing_count: 0         |
+|                 |                                    |                               |           | dataset_rows_tested: 303 |
++-----------------+------------------------------------+-------------------------------+-----------+--------------------------+
+|                 | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0         |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0     |
+|                 |                                    |                               |           | check_rows_tested: 303   |
+|                 |                                    |                               |           | dataset_rows_tested: 303 |
++-----------------+------------------------------------+-------------------------------+-----------+--------------------------+
+| title           | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 19        |
+|                 |                                    | must be less than: 20         |           | missing_percent: 6.27    |
+|                 |                                    |                               |           | check_rows_tested: 303   |
+|                 |                                    |                               |           | dataset_rows_tested: 303 |
++-----------------+------------------------------------+-------------------------------+-----------+--------------------------+
+# Summary:
+|----------------|---|----|
+| Checks         | 6 |    |
+| Passed         | 6 | âœ… |
+| Failed         | 0 | âœ… |
+| Warned         | 0 | âœ… |
+| Not Evaluated  | 0 | âœ… |
+| Excluded       | 0 | âœ… |
+| Runtime Errors | 0 | âœ… |
+
+
+
+
+======================================================================
+CONTRACT: drug_ingredients.yml
+EXIT CODE: 0
+======================================================================
+  __|  _ \|  \   \\
+\__ \ (   |   | _ \\
+____/\___/___/_/  _\\ CLI v4.34.0
+Found 4 columns in contract.
+Built 4 expected columns from contract.
+Verifying contract ğŸ“œ E:\Projects\pharmacy-management-system\config\soda\generated\20261214_211820\contracts\drug_ingredients.yml ğŸ¤�
+Evaluating schema check
+Getting actual columns from measurement values.
+Found 4 actual columns.
+Starting to check for missing columns.
+Found 0 missing columns.
+Starting to check for extra columns.
+Found 0 extra columns.
+Starting to check for data type mismatches.
+Found 0 data type mismatches.
+Schema check outcome: CheckOutcome.PASSED
+
+### Contract results for pharmacyos/pharmacyos/public/drug_ingredients
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| Column          | Check                              | Threshold                     | Outcome   | Diagnostics                 |
++=================+====================================+===============================+===========+=============================+
+| [dataset-level] | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0          |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0      |
+|                 |                                    |                               |           | check_rows_tested: 218460   |
+|                 |                                    |                               |           | dataset_rows_tested: 218460 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | Row count meets expected threshold | level: fail                   | âœ… PASSED | check_rows_tested: 218460   |
+|                 |                                    | must be greater than: 0       |           | dataset_rows_tested: 218460 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | Schema matches expected structure  | level: fail                   | âœ… PASSED |                             |
+|                 |                                    | must be less than or equal: 0 |           |                             |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| ingredient_id   | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0          |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0      |
+|                 |                                    |                               |           | check_rows_tested: 218460   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 218460 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| ingredient_name | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 218460   |
+|                 |                                    |                               |           | dataset_rows_tested: 218460 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| product_id      | No invalid values                  | level: fail                   | âœ… PASSED | invalid_count: 0            |
+|                 |                                    | must be: 0                    |           | invalid_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 218460   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 218460 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 218460   |
+|                 |                                    |                               |           | dataset_rows_tested: 218460 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| strength        | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 218460   |
+|                 |                                    |                               |           | dataset_rows_tested: 218460 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+# Summary:
+|----------------|---|----|
+| Checks         | 8 |    |
+| Passed         | 8 | âœ… |
+| Failed         | 0 | âœ… |
+| Warned         | 0 | âœ… |
+| Not Evaluated  | 0 | âœ… |
+| Excluded       | 0 | âœ… |
+| Runtime Errors | 0 | âœ… |
+
+
+
+
+======================================================================
+CONTRACT: nppes_provider_taxonomies.yml
+EXIT CODE: 0
+======================================================================
+  __|  _ \|  \   \\
+\__ \ (   |   | _ \\
+____/\___/___/_/  _\\ CLI v4.34.0
+Found 5 columns in contract.
+Built 5 expected columns from contract.
+Verifying contract ğŸ“œ E:\Projects\pharmacy-management-system\config\soda\generated\20261214_211820\contracts\nppes_provider_taxonomies.yml ğŸ¤�
+Evaluating schema check
+Getting actual columns from measurement values.
+Found 5 actual columns.
+Starting to check for missing columns.
+Found 0 missing columns.
+Starting to check for extra columns.
+Found 0 extra columns.
+Starting to check for data type mismatches.
+Found 0 data type mismatches.
+Schema check outcome: CheckOutcome.PASSED
+
+### Contract results for pharmacyos/pharmacyos/public/nppes_provider_taxonomies
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| Column          | Check                              | Threshold                     | Outcome   | Diagnostics                 |
++=================+====================================+===============================+===========+=============================+
+| [dataset-level] | Row count meets expected threshold | level: fail                   | âœ… PASSED | check_rows_tested: 187237   |
+|                 |                                    | must be greater than: 0       |           | dataset_rows_tested: 187237 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | Schema matches expected structure  | level: fail                   | âœ… PASSED |                             |
+|                 |                                    | must be less than or equal: 0 |           |                             |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| npi             | No invalid values                  | level: fail                   | âœ… PASSED | invalid_count: 0            |
+|                 |                                    | must be: 0                    |           | invalid_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 187237   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 187237 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 187237   |
+|                 |                                    |                               |           | dataset_rows_tested: 187237 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| taxonomy_id     | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0          |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0      |
+|                 |                                    |                               |           | check_rows_tested: 187237   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 187237 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 187237   |
+|                 |                                    |                               |           | dataset_rows_tested: 187237 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+# Summary:
+|----------------|---|----|
+| Checks         | 6 |    |
+| Passed         | 6 | âœ… |
+| Failed         | 0 | âœ… |
+| Warned         | 0 | âœ… |
+| Not Evaluated  | 0 | âœ… |
+| Excluded       | 0 | âœ… |
+| Runtime Errors | 0 | âœ… |
+
+
+
+
+======================================================================
+CONTRACT: nppes_providers.yml
+EXIT CODE: 0
+======================================================================
+  __|  _ \|  \   \\
+\__ \ (   |   | _ \\
+____/\___/___/_/  _\\ CLI v4.34.0
+Found 22 columns in contract.
+Built 22 expected columns from contract.
+Verifying contract ğŸ“œ E:\Projects\pharmacy-management-system\config\soda\generated\20261214_211820\contracts\nppes_providers.yml ğŸ¤�
+Evaluating schema check
+Getting actual columns from measurement values.
+Found 22 actual columns.
+Starting to check for missing columns.
+Found 0 missing columns.
+Starting to check for extra columns.
+Found 0 extra columns.
+Starting to check for data type mismatches.
+Found 0 data type mismatches.
+Schema check outcome: CheckOutcome.PASSED
+
+### Contract results for pharmacyos/pharmacyos/public/nppes_providers
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| Column          | Check                              | Threshold                     | Outcome   | Diagnostics                 |
++=================+====================================+===============================+===========+=============================+
+| [dataset-level] | Row count meets expected threshold | level: fail                   | âœ… PASSED | check_rows_tested: 112753   |
+|                 |                                    | must be greater than: 0       |           | dataset_rows_tested: 112753 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | Schema matches expected structure  | level: fail                   | âœ… PASSED |                             |
+|                 |                                    | must be less than or equal: 0 |           |                             |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| entity_type     | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 112753   |
+|                 |                                    |                               |           | dataset_rows_tested: 112753 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| npi             | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0          |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0      |
+|                 |                                    |                               |           | check_rows_tested: 112753   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 112753 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 112753   |
+|                 |                                    |                               |           | dataset_rows_tested: 112753 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| provider_id     | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0          |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0      |
+|                 |                                    |                               |           | check_rows_tested: 112753   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 112753 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 112753   |
+|                 |                                    |                               |           | dataset_rows_tested: 112753 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+# Summary:
+|----------------|---|----|
+| Checks         | 7 |    |
+| Passed         | 7 | âœ… |
+| Failed         | 0 | âœ… |
+| Warned         | 0 | âœ… |
+| Not Evaluated  | 0 | âœ… |
+| Excluded       | 0 | âœ… |
+| Runtime Errors | 0 | âœ… |
+
+
+
+
+======================================================================
+CONTRACT: product_packages.yml
+EXIT CODE: 0
+======================================================================
+  __|  _ \|  \   \\
+\__ \ (   |   | _ \\
+____/\___/___/_/  _\\ CLI v4.34.0
+Found 6 columns in contract.
+Built 6 expected columns from contract.
+Verifying contract ğŸ“œ E:\Projects\pharmacy-management-system\config\soda\generated\20261214_211820\contracts\product_packages.yml ğŸ¤�
+Evaluating schema check
+Getting actual columns from measurement values.
+Found 6 actual columns.
+Starting to check for missing columns.
+Found 0 missing columns.
+Starting to check for extra columns.
+Found 0 extra columns.
+Starting to check for data type mismatches.
+Found 0 data type mismatches.
+Schema check outcome: CheckOutcome.PASSED
+
+### Contract results for pharmacyos/pharmacyos/public/product_packages
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| Column          | Check                              | Threshold                     | Outcome   | Diagnostics                 |
++=================+====================================+===============================+===========+=============================+
+| [dataset-level] | Row count meets expected threshold | level: fail                   | âœ… PASSED | check_rows_tested: 257248   |
+|                 |                                    | must be greater than: 0       |           | dataset_rows_tested: 257248 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | Schema matches expected structure  | level: fail                   | âœ… PASSED |                             |
+|                 |                                    | must be less than or equal: 0 |           |                             |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| package_id      | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0          |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0      |
+|                 |                                    |                               |           | check_rows_tested: 257248   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 257248 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| package_ndc     | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0          |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0      |
+|                 |                                    |                               |           | check_rows_tested: 257248   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 257248 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 257248   |
+|                 |                                    |                               |           | dataset_rows_tested: 257248 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| product_id      | No invalid values                  | level: fail                   | âœ… PASSED | invalid_count: 0            |
+|                 |                                    | must be: 0                    |           | invalid_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 257248   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 257248 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 257248   |
+|                 |                                    |                               |           | dataset_rows_tested: 257248 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+# Summary:
+|----------------|---|----|
+| Checks         | 7 |    |
+| Passed         | 7 | âœ… |
+| Failed         | 0 | âœ… |
+| Warned         | 0 | âœ… |
+| Not Evaluated  | 0 | âœ… |
+| Excluded       | 0 | âœ… |
+| Runtime Errors | 0 | âœ… |
+
+
+
+
+======================================================================
+CONTRACT: products.yml
+EXIT CODE: 0
+======================================================================
+  __|  _ \|  \   \\
+\__ \ (   |   | _ \\
+____/\___/___/_/  _\\ CLI v4.34.0
+Found 19 columns in contract.
+Built 19 expected columns from contract.
+Verifying contract ğŸ“œ E:\Projects\pharmacy-management-system\config\soda\generated\20261214_211820\contracts\products.yml ğŸ¤�
+Evaluating schema check
+Getting actual columns from measurement values.
+Found 19 actual columns.
+Starting to check for missing columns.
+Found 0 missing columns.
+Starting to check for extra columns.
+Found 0 extra columns.
+Starting to check for data type mismatches.
+Found 0 data type mismatches.
+Schema check outcome: CheckOutcome.PASSED
+
+### Contract results for pharmacyos/pharmacyos/public/products
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| Column          | Check                              | Threshold                     | Outcome   | Diagnostics                 |
++=================+====================================+===============================+===========+=============================+
+| [dataset-level] | Row count meets expected threshold | level: fail                   | âœ… PASSED | check_rows_tested: 136485   |
+|                 |                                    | must be greater than: 0       |           | dataset_rows_tested: 136485 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | Schema matches expected structure  | level: fail                   | âœ… PASSED |                             |
+|                 |                                    | must be less than or equal: 0 |           |                             |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| ndc             | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0          |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0      |
+|                 |                                    |                               |           | check_rows_tested: 136485   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 136485 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+|                 | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 136485   |
+|                 |                                    |                               |           | dataset_rows_tested: 136485 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| product_id      | No duplicate values                | level: fail                   | âœ… PASSED | duplicate_count: 0          |
+|                 |                                    | must be: 0                    |           | duplicate_percent: 0.0      |
+|                 |                                    |                               |           | check_rows_tested: 136485   |
+|                 |                                    |                               |           | missing_count: 0            |
+|                 |                                    |                               |           | dataset_rows_tested: 136485 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+| product_name    | No missing values                  | level: fail                   | âœ… PASSED | missing_count: 0            |
+|                 |                                    | must be: 0                    |           | missing_percent: 0.0        |
+|                 |                                    |                               |           | check_rows_tested: 136485   |
+|                 |                                    |                               |           | dataset_rows_tested: 136485 |
++-----------------+------------------------------------+-------------------------------+-----------+-----------------------------+
+# Summary:
+|----------------|---|----|
+| Checks         | 6 |    |
+| Passed         | 6 | âœ… |
+| Failed         | 0 | âœ… |
+| Warned         | 0 | âœ… |
+| Not Evaluated  | 0 | âœ… |
+| Excluded       | 0 | âœ… |
+| Runtime Errors | 0 | âœ… |

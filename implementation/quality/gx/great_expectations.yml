@@ -1,0 +1,292 @@
+# Welcome to Great Expectations! Always know what to expect from your data.
+#
+# Here you can define datasources, batch kwargs generators, integrations and
+# more. This file is intended to be committed to your repo. For help with
+# configuration please:
+#   - Read our docs: https://docs.greatexpectations.io/docs/guides/connecting_to_your_data/connect_to_data_overview/#2-configure-your-datasource
+#   - Join our slack channel: http://greatexpectations.io/slack
+
+# config_version refers to the syntactic version of this config file, and is used in maintaining backwards compatibility
+# It is auto-generated and usually does not need to be changed.
+config_version: 4.0
+
+# This config file supports variable substitution which enables: 1) keeping
+# secrets out of source control & 2) environment-based configuration changes
+# such as staging vs prod.
+#
+# When GX encounters substitution syntax (like `my_key: ${my_value}` or
+# `my_key: $my_value`) in the great_expectations.yml file, it will attempt
+# to replace the value of `my_key` with the value from an environment
+# variable `my_value` or a corresponding key read from this config file,
+# which is defined through the `config_variables_file_path`.
+# Environment variables take precedence over variables defined here.
+#
+# Substitution values defined here can be a simple (non-nested) value,
+# nested value such as a dictionary, or an environment variable (i.e. ${ENV_VAR})
+#
+#
+# https://docs.greatexpectations.io/docs/guides/setup/configuring_data_contexts/how_to_configure_credentials
+
+
+config_variables_file_path: uncommitted/config_variables.yml
+
+# The plugins_directory will be added to your python path for custom modules
+# used to override and extend Great Expectations.
+plugins_directory: plugins/
+
+stores:
+# Stores are configurable places to store things like Expectations, Validations
+# Data Docs, and more. These are for advanced users only - most users can simply
+# leave this section alone.
+  expectations_store:
+    class_name: ExpectationsStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: expectations/
+
+  validation_results_store:
+    class_name: ValidationResultsStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: uncommitted/validations/
+
+  checkpoint_store:
+    class_name: CheckpointStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      suppress_store_backend_id: true
+      base_directory: checkpoints/
+
+  validation_definition_store:
+    class_name: ValidationDefinitionStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: validation_definitions/
+
+expectations_store_name: expectations_store
+validation_results_store_name: validation_results_store
+checkpoint_store_name: checkpoint_store
+
+data_docs_sites:
+  # Data Docs make it simple to visualize data quality in your project. These
+  # include Expectations, Validations & Profiles. The are built for all
+  # Datasources from JSON artifacts in the local repo including validations &
+  # profiles from the uncommitted directory. Read more at https://docs.greatexpectations.io/docs/terms/data_docs
+  local_site:
+    class_name: SiteBuilder
+    show_how_to_buttons: true
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: uncommitted/data_docs/local_site/
+    site_index_builder:
+      class_name: DefaultSiteIndexBuilder
+fluent_datasources:
+  pharmacyos_postgres:
+    type: postgres
+    id: 59c98df6-5089-4971-a715-9b8464c91ef4
+    assets:
+      pharmacyos_readonly_connection_probe:
+        type: query
+        id: 5851980b-ff93-449b-9556-8c11f8ef93e3
+        batch_metadata: {}
+        batch_definitions:
+          readonly_connection_batch:
+            id: 91aec368-8131-4783-94b3-3fc0290dd27d
+            partitioner:
+        query: SELECT current_database() AS database_name,
+          current_setting('transaction_read_only') AS transaction_read_only
+      pharmacyos_source_quality_v1:
+        type: query
+        id: 48647e93-3fe5-4059-b68c-9015be34751b
+        batch_metadata: {}
+        batch_definitions:
+          source_quality_batch_v1:
+            id: 54758e64-56a1-44f4-a4eb-eaee8a66256c
+            partitioner:
+        query: "\nSELECT\n    check_name,\n    failure_status,\n    observed_value,\n\
+          \    check_status\nFROM (\n    WITH checks AS (\n    SELECT\n        'PRODUCT_ID_NULL'
+          AS check_name,\n        'FAIL' AS failure_status,\n        COUNT(*)::bigint
+          AS observed_value,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n\
+          \            ELSE 'FAIL'\n        END AS check_status\n    FROM public.products\n\
+          \    WHERE product_id IS NULL\n\n    UNION ALL\n\n    SELECT\n        'PRODUCT_ID_DUPLICATES',\n\
+          \        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN
+          COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM
+          (\n        SELECT product_id\n        FROM public.products\n        GROUP
+          BY product_id\n        HAVING COUNT(*) > 1\n    ) duplicates\n\n    UNION
+          ALL\n\n    SELECT\n        'PACKAGE_PRODUCT_ORPHANS',\n        'FAIL',\n\
+          \        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0
+          THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM public.product_packages
+          pp\n    LEFT JOIN public.products p\n        ON p.product_id = pp.product_id\n\
+          \    WHERE p.product_id IS NULL\n\n    UNION ALL\n\n    SELECT\n       \
+          \ 'DAILYMED_MISSING_TITLES',\n        'REVIEW',\n        COUNT(*)::bigint,\n\
+          \        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE
+          'REVIEW'\n        END\n    FROM public.dailymed_labels\n    WHERE title
+          IS NULL OR BTRIM(title) = ''\n\n    UNION ALL\n\n    SELECT\n        'DAILYMED_LABEL_PRODUCT_NULL_KEYS',\n\
+          \        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN
+          COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM
+          public.dailymed_label_products\n    WHERE label_product_id IS NULL\n   \
+          \    OR set_id IS NULL\n       OR product_id IS NULL\n\n    UNION ALL\n\n\
+          \    SELECT\n        'NPPES_NPI_NULL_KEYS',\n        'FAIL',\n        COUNT(*)::bigint,\n\
+          \        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE
+          'FAIL'\n        END\n    FROM public.nppes_providers\n    WHERE npi IS NULL
+          OR BTRIM(npi) = ''\n\n    UNION ALL\n\n    SELECT\n        'NPPES_NPI_DUPLICATES',\n\
+          \        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN
+          COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM
+          (\n        SELECT npi\n        FROM public.nppes_providers\n        GROUP
+          BY npi\n        HAVING COUNT(*) > 1\n    ) duplicates\n\n    UNION ALL\n\
+          \n    SELECT\n        'RXNORM_CONCEPT_NULL_KEYS',\n        'FAIL',\n   \
+          \     COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN
+          'PASS'\n            ELSE 'FAIL'\n        END\n    FROM public.rxnorm_concepts\n\
+          \    WHERE rxcui IS NULL OR BTRIM(rxcui) = ''\n\n    UNION ALL\n\n    SELECT\n\
+          \        'RXNORM_CROSSWALK_MISSING_NORMALIZED_NDC',\n        'REVIEW',\n\
+          \        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0
+          THEN 'PASS'\n            ELSE 'REVIEW'\n        END\n    FROM public.rxnorm_ndc_crosswalk\n\
+          \    WHERE ndc_normalized IS NULL\n\n    UNION ALL\n\n    SELECT\n     \
+          \   'RXCLASS_MISSING_SAMPLE_SCOPE',\n        'FAIL',\n        COUNT(*)::bigint,\n\
+          \        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE
+          'FAIL'\n        END\n    FROM public.rxclass_memberships\n    WHERE sample_scope
+          IS NULL\n       OR BTRIM(sample_scope) = ''\n\n    UNION ALL\n\n    SELECT\n\
+          \        'RXCLASS_MISSING_VERSION_STATUS',\n        'FAIL',\n        COUNT(*)::bigint,\n\
+          \        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE
+          'FAIL'\n        END\n    FROM public.rxclass_memberships\n    WHERE version_status
+          IS NULL\n       OR BTRIM(version_status) = ''\n)\n\n    SELECT\n       \
+          \ check_name,\n        failure_status,\n        observed_value,\n      \
+          \  check_status\n    FROM checks\n) AS source_quality_checks\nORDER BY check_name\n"
+      gx_batch_rxnorm_package_summary_v1:
+        type: query
+        id: e124de1f-e1be-4709-9c38-ea17c36e0c7b
+        batch_metadata: {}
+        batch_definitions:
+          rxnorm_package_whole_table_v1:
+            id: c070e0e9-4c5d-4ac0-99a3-9645f3283707
+            partitioner:
+        query: "\n            SELECT\n                (\n                    SELECT
+          COUNT(*)::BIGINT\n                    FROM public.rxnorm_fda_package_crosswalk\n\
+          \                ) AS source_row_count,\n\n                (\n         \
+          \           SELECT COUNT(*)::BIGINT\n                    FROM intermediate.int_rxnorm_package_match\n\
+          \                ) AS model_row_count,\n\n                (\n          \
+          \          (\n                        SELECT COUNT(*)\n                \
+          \        FROM intermediate.int_rxnorm_package_match\n                  \
+          \  )\n                    -\n                    (\n                   \
+          \     SELECT COUNT(*)\n                        FROM public.rxnorm_fda_package_crosswalk\n\
+          \                    )\n                )::BIGINT AS row_count_delta,\n\n\
+          \                (\n                    SELECT COUNT(*)::BIGINT\n      \
+          \              FROM intermediate.int_rxnorm_package_match\n            \
+          \        WHERE crosswalk_id IS NULL\n                ) AS model_null_key_count,\n\
+          \n                (\n                    SELECT COUNT(*)::BIGINT\n     \
+          \               FROM (\n                        SELECT crosswalk_id\n  \
+          \                      FROM intermediate.int_rxnorm_package_match\n    \
+          \                    WHERE crosswalk_id IS NOT NULL\n                  \
+          \      GROUP BY crosswalk_id\n                        HAVING COUNT(*) >
+          1\n                    ) duplicate_keys\n                ) AS model_duplicate_key_groups\n\
+          \        "
+      gx_batch_dailymed_label_product_summary_v1:
+        type: query
+        id: d743a6fe-e2fb-4043-8b0a-58c4b03a53e0
+        batch_metadata: {}
+        batch_definitions:
+          dailymed_label_product_whole_table_v1:
+            id: a7f58a34-bb42-4d28-ae11-7800adb8a31f
+            partitioner:
+        query: "\n            SELECT\n                (\n                    SELECT
+          COUNT(*)::BIGINT\n                    FROM public.dailymed_label_products\n\
+          \                ) AS source_row_count,\n\n                (\n         \
+          \           SELECT COUNT(*)::BIGINT\n                    FROM intermediate.int_dailymed_label_product\n\
+          \                ) AS model_row_count,\n\n                (\n          \
+          \          (\n                        SELECT COUNT(*)\n                \
+          \        FROM intermediate.int_dailymed_label_product\n                \
+          \    )\n                    -\n                    (\n                 \
+          \       SELECT COUNT(*)\n                        FROM public.dailymed_label_products\n\
+          \                    )\n                )::BIGINT AS row_count_delta,\n\n\
+          \                (\n                    SELECT COUNT(*)::BIGINT\n      \
+          \              FROM intermediate.int_dailymed_label_product\n          \
+          \          WHERE label_product_id IS NULL\n                ) AS model_null_key_count,\n\
+          \n                (\n                    SELECT COUNT(*)::BIGINT\n     \
+          \               FROM (\n                        SELECT label_product_id\n\
+          \                        FROM intermediate.int_dailymed_label_product\n\
+          \                        WHERE label_product_id IS NOT NULL\n          \
+          \              GROUP BY label_product_id\n                        HAVING
+          COUNT(*) > 1\n                    ) duplicate_keys\n                ) AS
+          model_duplicate_key_groups\n        "
+      gx_batch_rxclass_membership_summary_v1:
+        type: query
+        id: cb9fc3bc-0c01-40cc-9969-514cae8a6d79
+        batch_metadata: {}
+        batch_definitions:
+          rxclass_membership_whole_table_v1:
+            id: 09f80ad7-eb98-41b3-b50f-d0e906e6271c
+            partitioner:
+        query: "\n            SELECT\n                (\n                    SELECT
+          COUNT(*)::BIGINT\n                    FROM public.rxclass_memberships\n\
+          \                ) AS source_row_count,\n\n                (\n         \
+          \           SELECT COUNT(*)::BIGINT\n                    FROM intermediate.int_rxclass_membership\n\
+          \                ) AS model_row_count,\n\n                (\n          \
+          \          (\n                        SELECT COUNT(*)\n                \
+          \        FROM intermediate.int_rxclass_membership\n                    )\n\
+          \                    -\n                    (\n                        SELECT
+          COUNT(*)\n                        FROM public.rxclass_memberships\n    \
+          \                )\n                )::BIGINT AS row_count_delta,\n\n  \
+          \              (\n                    SELECT COUNT(*)::BIGINT\n        \
+          \            FROM intermediate.int_rxclass_membership\n                \
+          \    WHERE membership_id IS NULL\n                ) AS model_null_key_count,\n\
+          \n                (\n                    SELECT COUNT(*)::BIGINT\n     \
+          \               FROM (\n                        SELECT membership_id\n \
+          \                       FROM intermediate.int_rxclass_membership\n     \
+          \                   WHERE membership_id IS NOT NULL\n                  \
+          \      GROUP BY membership_id\n                        HAVING COUNT(*) >
+          1\n                    ) duplicate_keys\n                ) AS model_duplicate_key_groups,\n\
+          \n                (\n                    SELECT COUNT(*)::BIGINT\n     \
+          \               FROM intermediate.int_rxclass_membership\n             \
+          \       WHERE NULLIF(BTRIM(sample_scope), '') IS NULL\n                )
+          AS model_missing_sample_scope_rows,\n\n                (\n             \
+          \       SELECT COUNT(*)::BIGINT\n                    FROM intermediate.int_rxclass_membership\n\
+          \                    WHERE NULLIF(\n                        BTRIM(membership_version_status),\n\
+          \                        ''\n                    ) IS NULL\n           \
+          \     ) AS model_missing_version_status_rows\n        "
+    connection_string: ${PHARMACYOS_GX_POSTGRES_CONNECTION_STRING}
+  pharmacyos_gx_source_results_pandas:
+    type: pandas
+    id: 20435ed9-8160-4eb3-b67a-cba1f7cf370e
+    assets:
+      gx_source_quality_results_fda:
+        type: dataframe
+        id: ab8ec34e-eb55-4303-8bcc-99a9f356e5a2
+        batch_metadata: {}
+        batch_definitions:
+          fda_whole_dataframe:
+            id: 8b9d3f77-51fa-4ef5-91c2-a6b924aa240f
+            partitioner:
+      gx_source_quality_results_dailymed:
+        type: dataframe
+        id: 302045c5-6f7e-4d5f-8ef6-9db263acae6a
+        batch_metadata: {}
+        batch_definitions:
+          dailymed_whole_dataframe:
+            id: cced2f79-d2fe-45d4-a0da-24a9512c806e
+            partitioner:
+      gx_source_quality_results_nppes:
+        type: dataframe
+        id: 455c4a12-d147-4886-80e3-0864904948e4
+        batch_metadata: {}
+        batch_definitions:
+          nppes_whole_dataframe:
+            id: 2d1e0274-17f6-4e45-a34f-d7154272d59a
+            partitioner:
+      gx_source_quality_results_rxclass:
+        type: dataframe
+        id: 38494e5d-0aab-4ea2-8a2c-fda2a7851121
+        batch_metadata: {}
+        batch_definitions:
+          rxclass_whole_dataframe:
+            id: 79796bb1-8750-47ef-9606-b1b6211402e5
+            partitioner:
+      gx_source_quality_results_rxnorm:
+        type: dataframe
+        id: 834a94c6-24d0-4405-99d9-eb25600edf65
+        batch_metadata: {}
+        batch_definitions:
+          rxnorm_whole_dataframe:
+            id: c639653b-50ad-4d6f-afc9-eda42e5fcc00
+            partitioner:
+analytics_enabled:
+data_context_id: a2d53042-6cc4-4728-bd5f-2448c3c76d78

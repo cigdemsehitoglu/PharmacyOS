@@ -1,0 +1,8 @@
+phase,status,result
+FDA Data Quality,REVIEW,"2 PASS / 3 REVIEW. Final batch-first reconciliation matched 136,485/136,485 products; 158 database-only ingredient keys and source-variant questions remain open."
+DailyMed Reconciliation,REVIEW,Detailed reconciliation: 5 PASS / 3 REVIEW / 0 FAIL. 303 labels and 426 links; 19 labels have missing titles. Title completeness is reported separately from relationship checks.
+NPPES Data Quality,PASS,"13/13 NPPES controls PASS. The 402 primary flag mismatches were resolved. The remaining 2,303 zero-primary pharmacy subset cases were source-verified: each has exactly one primary Y outside the pharmacy taxonomy list. No orphan taxonomy rows or duplicate keys."
+Cross-Dataset Reconciliation,REVIEW,9 PASS / 3 REVIEW / 0 FAIL. The NPPES primary taxonomy consistency review is resolved. Three DailyMed-related review items remain. Aggregate counts overlap with source-specific findings.
+Soda Quality Contracts,PASS,7/7 contracts passed verification; 50/50 contract checks passed; zero failed checks.
+Quality Scoring,PASS_WITH_LIMITATIONS,"Four structural dimensions recalculated. Eight empty foreign-key relationships are classified N/A, not PASS. Scores apply only to the stated test scopes."
+Quality Reports & Dashboard,COMPLETE,"Updated master findings, NPPES source resolution evidence, CSV reports, Markdown assessments and HTML dashboard generated and read-back verified."

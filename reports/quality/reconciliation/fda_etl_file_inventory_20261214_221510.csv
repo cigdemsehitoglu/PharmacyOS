@@ -1,0 +1,4 @@
+file,lines
+src\etl\fda\extract.py,125
+src\etl\fda\load.py,395
+src\etl\fda\transform.py,224

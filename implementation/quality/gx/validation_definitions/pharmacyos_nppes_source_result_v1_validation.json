@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "455c4a12-d147-4886-80e3-0864904948e4",
+      "name": "gx_source_quality_results_nppes"
+    },
+    "batch_definition": {
+      "id": "2d1e0274-17f6-4e45-a34f-d7154272d59a",
+      "name": "nppes_whole_dataframe"
+    },
+    "datasource": {
+      "id": "20435ed9-8160-4eb3-b67a-cba1f7cf370e",
+      "name": "pharmacyos_gx_source_results_pandas"
+    }
+  },
+  "id": "2c54b432-1f25-4b48-819f-07bd5feec3d6",
+  "name": "pharmacyos_nppes_source_result_v1_validation",
+  "suite": {
+    "id": "46f1510e-586b-47b3-b5a7-983017eedd8a",
+    "name": "pharmacyos_nppes_source_result_v1_suite"
+  }
+}

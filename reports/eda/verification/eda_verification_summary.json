@@ -1,0 +1,14 @@
+{
+    "audit_type": "Static EDA verification",
+    "timestamp": "2026-12-14T19:34:59",
+    "notebooks_checked": 10,
+    "valid_json_notebooks": 10,
+    "executed_cells": 1214,
+    "unexecuted_nonempty_cells": 5,
+    "saved_errors": 0,
+    "missing_cell_ids": 0,
+    "duplicate_cell_ids": 0,
+    "failed_checks": 1,
+    "status": "FAIL",
+    "limitation": "Static source and output inventory audit only. Does not execute analytical notebooks or validate live database results."
+}

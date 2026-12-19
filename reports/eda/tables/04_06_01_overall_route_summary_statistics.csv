@@ -1,0 +1,10 @@
+metric,value
+Total product records,136485
+Products with recorded route,113817
+Products with missing route,22668
+Route completeness percentage,83.39
+Route missing percentage,16.61
+Distinct recorded route categories,194
+Most frequent route,ORAL
+Least frequent route,RETROBULBAR; TOPICAL
+Potential multiple-route records,4898

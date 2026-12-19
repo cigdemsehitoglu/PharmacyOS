@@ -1,0 +1,6 @@
+quality_check,issue_count
+NULL strength values,0
+Blank strength values,16
+Leading or trailing whitespace,0
+Repeated strength expression groups,4977
+Unusual or incomplete expressions,14

@@ -1,0 +1,4 @@
+class_not_found_rows,label_not_found_rows,model,model_distinct_key_count,model_distinct_query_rxcui_count,model_duplicate_key_groups,model_minus_source_rows,model_missing_sample_scope_rows,model_missing_version_status_rows,model_null_key_count,model_row_count,ndc_difference_rows,ndc_exact_match_rows,ndc_not_comparable_rows,package_not_found_rows,product_not_found_rows,raw_ndc_difference_rows,source_distinct_key_count,source_distinct_query_rxcui_count,source_duplicate_key_groups,source_missing_sample_scope_rows,source_missing_version_status_rows,source_null_key_count,source_row_count,source_version_not_found_rows
+,,RXNORM,336580,,0,0,,,0,336580,,,,0,0,0,336580,,0,,,0,336580,
+,0,DAILYMED,426,,0,0,,,0,426,0,426,0,,0,,426,,0,,,0,426,
+0,,RXCLASS,327,5,0,0,0,0,0,327,,,,,,,327,5,0,0,0,0,327,0

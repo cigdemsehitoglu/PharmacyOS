@@ -1,0 +1,6 @@
+check,issue_count
+Null package NDC values,0
+Blank package NDC values,0
+Duplicate package NDC groups,0
+Package records with both NDCs present,257248
+Exact package/product NDC matches,0

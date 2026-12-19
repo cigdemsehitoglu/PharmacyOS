@@ -1,0 +1,6 @@
+metric,value
+Source product records,136485
+Source ingredient records,218460
+Joined records,221026
+Products matched to ingredient records,133919
+Products without ingredient matches,2566

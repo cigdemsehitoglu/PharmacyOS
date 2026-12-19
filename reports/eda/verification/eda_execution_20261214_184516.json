@@ -1,0 +1,132 @@
+[
+    {
+        "notebook": "01_product_portfolio.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    },
+    {
+        "notebook": "02_active_ingredients.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    },
+    {
+        "notebook": "03_dosage_forms.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    },
+    {
+        "notebook": "04_routes.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    },
+    {
+        "notebook": "05_manufacturers.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[91]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    },
+    {
+        "notebook": "06_dailymed_labels.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    },
+    {
+        "notebook": "07_product_packages.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    },
+    {
+        "notebook": "08_strength_analysis.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    },
+    {
+        "notebook": "09_nppes_providers.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    },
+    {
+        "notebook": "10_cross_dataset_analysis.ipynb",
+        "status": "EXECUTION_ABORTED",
+        "error_count": 1,
+        "skipped_install_cells": "[]",
+        "errors": [
+            {
+                "cell": "",
+                "ename": "AttributeError",
+                "message": "'dict' object has no attribute 'metadata'"
+            }
+        ]
+    }
+]

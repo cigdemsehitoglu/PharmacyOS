@@ -1,0 +1,2 @@
+notebook,analysis_status,scope,source_tables_reviewed,deliverable_directory,figure_directory,signoff_timestamp,signoff_status
+10_cross_dataset_analysis.ipynb,Completed subject to final validation,Cross-dataset relationship and data quality analysis,7,E:\Projects\pharmacy-management-system\reports\eda\10_cross_dataset_analysis,E:\Projects\pharmacy-management-system\reports\eda\figures,2026-12-14T17:32:18,Pending final quality-control review

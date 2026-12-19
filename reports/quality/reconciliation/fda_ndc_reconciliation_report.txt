@@ -1,0 +1,77 @@
+# PharmacyOS — Final Data Quality Assessment
+
+**Generated:** 2026-12-14 21:13:17
+**Project:** E:\Projects\pharmacy-management-system
+
+## Executive assessment
+
+Core relational integrity checks pass. FDA identity and package reconciliation
+are complete for the compared source snapshot. FDA product field differences
+and 158 database-only ingredient records remain under review.
+
+DailyMed labels were all found in the source archive. Missing titles,
+unlinked labels, and package/product NDC comparisons remain under review.
+
+NPPES internal identifier and taxonomy checks pass. Soda contracts, validated
+aggregate quality scoring, and an interactive dashboard remain incomplete.
+
+## Phase status
+
+| phase | name | status | assessment |
+| --- | --- | --- | --- |
+| 01 | FDA data quality | REVIEW | NDC identity 136,485/136,485; packages 257,248/257,248; ingredient source match 218,302/218,302, but 158 database-only; product field mismatches remain. |
+| 02 | DailyMed reconciliation | REVIEW | 303/303 labels found in archive; 284 title matches; 17 database titles missing while source has title; 2 source titles also missing; 6 labels without product links; 68 NDC comparisons require review. |
+| 03 | NPPES data quality | PASS_INTERNAL | 112,753 unique and checksum-valid NPIs; no duplicates; all 112,753 providers have taxonomy records; all records entity_type=2. Independent source reconciliation not completed. |
+| 04 | Cross-dataset reconciliation | PARTIAL | DailyMed product links have zero FK orphans and zero internal NDC mismatches. No direct NPPES-FDA product relationship established. |
+| 05 | Soda data contracts | SETUP_ONLY | Soda connection and dataset discovery succeeded. Contracts have not yet been implemented and verified. |
+| 06 | Quality scoring | PENDING | No agreed scoring weights or validated aggregate quality score. |
+| 07 | Reports and dashboard | PARTIAL | Individual CSV reports exist. This file consolidates current findings; interactive dashboard is not completed. |
+
+## FDA findings
+
+- NDC identity: 136,485 source unique NDCs; 136,485 matched; zero source-only and zero database-only.
+- Package reconciliation: 257,248 matched; zero source-only or database-only; zero mismatches in checked package fields.
+- Ingredient reconciliation: 218,302 source unique keys matched; 158 database-only keys; source match rate 100%.
+- Product field reconciliation reported mismatches in product_name (184), brand_name (761), generic_name (143), dosage_form (4), manufacturer (121), product_type (734), route (765), marketing_category (757), application_number (754), spl_id (1,818), marketing_start_date (603), marketing_end_date (43), listing_expiration_date (134), finished (732).
+- Primary keys: 12/12 passed. Foreign keys: 13/13 passed.
+- Database schema: 12 tables and 109 columns.
+
+## DailyMed findings
+
+- 303/303 database labels were found in the DailyMed archive.
+- 284 titles match; 17 database titles are missing while source titles exist; 2 source titles are also missing.
+- Six labels have no database product link.
+- 229 NDC comparisons matched; 68 require review; the package-NDC/product-NDC comparison is not a definitive mismatch test.
+- Internal DailyMed product relationship: 426 rows checked; zero FK orphans and zero normalized NDC/product mismatches.
+
+## NPPES findings
+
+- 112,753 provider rows and 112,753 unique NPIs.
+- Zero duplicate NPIs and zero invalid checksum NPIs.
+- 112,753 providers have taxonomy records; 187,237 taxonomy rows.
+- All provider rows are entity_type=2 (organizations).
+- This does not establish licensure, current activity, or an FDA product link.
+
+## Open findings
+
+| area | finding | status | next_action |
+| --- | --- | --- | --- |
+| FDA | 158 ingredient records exist only in database | REVIEW | Investigate historical/stale records; do not delete automatically. |
+| FDA | Product field mismatches across 14 fields | REVIEW | Resolve source-version and ETL mapping differences. |
+| DailyMed | 17 database titles missing while source title exists | REVIEW | Potentially recoverable from source; no automatic update. |
+| DailyMed | 2 source titles also missing | REVIEW | Retain as source-level missing data. |
+| DailyMed | 6 labels have no product link | REVIEW | Investigate source and product mapping. |
+| DailyMed | 68 package/product NDC comparisons unresolved | REVIEW | Do not classify as confirmed mismatches; verify NDC levels. |
+| NPPES | All providers are entity type 2 | INFO | Organization-only dataset; person-name NULLs are expected. |
+| Cross-dataset | No established NPPES-FDA direct relationship | INFO | Do not infer a provider-to-drug relationship. |
+| Soda | Contracts not yet verified | PENDING | Implement contracts and run Soda verification. |
+| Scoring | No validated aggregate score | PENDING | Define scoring rules before publishing a numeric score. |
+
+## Limitations
+
+- A 100% identifier match does not establish field-level correctness.
+- NDC identity matching does not establish FDA approval status.
+- DailyMed package-level and product-level NDCs are not interchangeable.
+- NPPES taxonomy presence does not establish licensure or current activity.
+- No direct NPPES-to-FDA product relationship has been established.
+- No database records were modified during this assessment.

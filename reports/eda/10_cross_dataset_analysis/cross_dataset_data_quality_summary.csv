@@ -1,0 +1,23 @@
+table_name,primary_key,total_rows,null_key_rows,duplicate_key_excess,primary_key_valid,quality_area,identifier_column,null_identifier_rows,unique_identifiers,duplicate_excess_rows,relationship,expected_rows,actual_rows,row_count_difference,join_integrity_valid,assessment,records_assessed,issues_detected
+products,product_id,136485.0,0.0,0.0,True,Primary key integrity,,,,,,,,,,,,
+drug_ingredients,ingredient_id,218460.0,0.0,0.0,True,Primary key integrity,,,,,,,,,,,,
+product_packages,package_id,257248.0,0.0,0.0,True,Primary key integrity,,,,,,,,,,,,
+dailymed_labels,set_id,303.0,0.0,0.0,True,Primary key integrity,,,,,,,,,,,,
+dailymed_label_products,label_product_id,426.0,0.0,0.0,True,Primary key integrity,,,,,,,,,,,,
+nppes_providers,provider_id,112753.0,0.0,0.0,True,Primary key integrity,,,,,,,,,,,,
+nppes_provider_taxonomies,taxonomy_id,187237.0,0.0,0.0,True,Primary key integrity,,,,,,,,,,,,
+products,,136485.0,,,,Identifier quality,product_id,0.0,136485.0,0.0,,,,,,,,
+drug_ingredients,,218460.0,,,,Identifier quality,product_id,0.0,133919.0,84541.0,,,,,,,,
+product_packages,,257248.0,,,,Identifier quality,product_id,0.0,136090.0,121158.0,,,,,,,,
+dailymed_labels,,303.0,,,,Identifier quality,set_id,0.0,303.0,0.0,,,,,,,,
+dailymed_label_products,,426.0,,,,Identifier quality,set_id,0.0,297.0,129.0,,,,,,,,
+dailymed_label_products,,426.0,,,,Identifier quality,product_id,0.0,424.0,2.0,,,,,,,,
+nppes_providers,,112753.0,,,,Identifier quality,npi,0.0,112753.0,0.0,,,,,,,,
+nppes_provider_taxonomies,,187237.0,,,,Identifier quality,npi,0.0,112753.0,74484.0,,,,,,,,
+,,,,,,Join integrity,,,,,Product - Ingredient,218460.0,218460.0,0.0,True,,,
+,,,,,,Join integrity,,,,,Product - Package,257248.0,257248.0,0.0,True,,,
+,,,,,,Join integrity,,,,,Product - DailyMed,426.0,426.0,0.0,True,,,
+,,,,,,Join integrity,,,,,Provider - Taxonomy,187237.0,187237.0,0.0,True,,,
+,,,,,,Attribute consistency,,,,,,,,,,Product NDC consistency,426.0,0.0
+,,,,,,Attribute consistency,,,,,,,,,,Provider taxonomy code consistency,187237.0,74484.0
+,,,,,,Attribute consistency,,,,,,,,,,Provider taxonomy primary flag,74886.0,74886.0

@@ -1,0 +1,6 @@
+metric,value
+Total ingredient records,218460
+Ingredient records with populated strength,218444
+Ingredient records with missing or blank strength,16
+Distinct populated strength expressions,9175
+Distinct ingredients with populated strength,7672

@@ -1,0 +1,10 @@
+metric,value
+Total products,136485.0
+Total ingredient records,218460.0
+Distinct ingredient names,7675.0
+Products with ingredient records,133919.0
+Ingredient coverage percentage,98.12
+Products without ingredient records,2566.0
+Ingredient records without strength,16.0
+Orphan ingredient records,0.0
+Duplicate product-ingredient groups,191.0

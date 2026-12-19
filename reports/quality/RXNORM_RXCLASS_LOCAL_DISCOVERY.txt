@@ -1,0 +1,109 @@
+====================================================================================================
+PHARMACYOS — RXNORM & RXCLASS LOCAL DISCOVERY
+====================================================================================================
+
+===============================================================================================
+1. SOURCE DIRECTORY CHECK
+===============================================================================================
+data\raw\rxnorm | NOT FOUND
+data\raw\rxclass | NOT FOUND
+data\processed\rxnorm | NOT FOUND
+data\processed\rxclass | NOT FOUND
+data\interim\rxnorm | NOT FOUND
+data\interim\rxclass | NOT FOUND
+data\external\rxnorm | NOT FOUND
+data\external\rxclass | NOT FOUND
+src\etl\rxnorm | NOT FOUND
+src\etl\rxclass | NOT FOUND
+
+===============================================================================================
+2. LOCAL FILE DISCOVERY
+===============================================================================================
+Files examined: 154
+
+RXNORM matches: 0
+  No matching local file or path found.
+
+RXCLASS matches: 0
+  No matching local file or path found.
+
+===============================================================================================
+3. ETL MODULE INVENTORY
+===============================================================================================
+
+RXNORM ETL folder:
+  NOT FOUND
+
+RXCLASS ETL folder:
+  NOT FOUND
+
+SOURCE REFERENCES IN EXISTING ETL
+
+===============================================================================================
+4. ETL SOURCE CONFIGURATION
+===============================================================================================
+get_source_paths() implementation:
+def get_source_paths(source: str) -> dict:
+    """Return raw, staging and processed paths for a data source."""
+
+    allowed_sources = {
+        "fda",
+        "dailymed",
+        "nppes",
+    }
+
+    source = source.lower().strip()
+
+    if source not in allowed_sources:
+        raise ValueError(f"Unsupported data source: {source}")
+
+    return {
+        "raw": RAW_DIR / source,
+        "staging": STAGING_DIR / source,
+        "processed": PROCESSED_DIR / source,
+    }
+
+===============================================================================================
+5. SOURCE REGISTRY REVIEW
+===============================================================================================
+
+Registry: data\raw\source_registry.csv
+  Rows: 8
+  Columns: 23
+  Fields: ['source_id', 'provider', 'dataset', 'source_url', 'download_url', 'project_role', 'raw_directory', 'file_name', 'file_extension', 'reported_size_kb', 'verified_size_bytes', 'verified_size_mb', 'verified_size_gb', 'filesystem_created_at', 'filesystem_modified_at', 'confirmed_download_datetime', 'provider_release_date_or_id', 'sha256', 'zip_integrity_check', 'record_count', 'acquisition_status', 'validation_status', 'notes']
+  RxNorm/RxClass rows: 0
+
+Registry: research\source_integration\SOURCE_REGISTER.csv
+  Rows: 0
+  Columns: 0
+  Fields: []
+  RxNorm/RxClass rows: 0
+
+===============================================================================================
+6. PROJECT DOCUMENT REFERENCES
+===============================================================================================
+research\source_integration\README.md | references: RXNORM, RXCLASS
+research\source_integration\SOURCE_INVENTORY.md | references: RXNORM, RXCLASS
+
+Document reference counts: {'rxnorm': 2, 'rxclass': 2}
+
+===============================================================================================
+7. LOCAL INTEGRATION READINESS
+===============================================================================================
+RXNORM: NOT LOCALLY INTEGRATED — DISCOVERY REQUIRED
+  Matching files: 0
+  Dedicated ETL folder: False
+  Registry reference: False
+RXCLASS: NOT LOCALLY INTEGRATED — DISCOVERY REQUIRED
+  Matching files: 0
+  Dedicated ETL folder: False
+  Registry reference: False
+
+===============================================================================================
+DISCOVERY SAFETY
+===============================================================================================
+External download: NO
+Archive extraction: NO
+Database connection: NO
+ETL executed: NO
+Existing source files modified: NO

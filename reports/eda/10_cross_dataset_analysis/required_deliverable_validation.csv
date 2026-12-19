@@ -1,0 +1,10 @@
+file_name,file_path,exists,non_empty
+source_dataset_inventory.csv,E:\Projects\pharmacy-management-system\reports\eda\10_cross_dataset_analysis\source_dataset_inventory.csv,True,True
+cross_dataset_relationship_inventory.csv,E:\Projects\pharmacy-management-system\reports\eda\10_cross_dataset_analysis\cross_dataset_relationship_inventory.csv,True,True
+relationship_coverage_matrix.csv,E:\Projects\pharmacy-management-system\reports\eda\10_cross_dataset_analysis\relationship_coverage_matrix.csv,True,True
+integrated_product_relationship_profile.csv,E:\Projects\pharmacy-management-system\reports\eda\10_cross_dataset_analysis\integrated_product_relationship_profile.csv,True,True
+cross_dataset_analysis_deliverables.xlsx,E:\Projects\pharmacy-management-system\reports\eda\10_cross_dataset_analysis\cross_dataset_analysis_deliverables.xlsx,True,True
+EDA_Report.md,E:\Projects\pharmacy-management-system\reports\eda\EDA_Report.md,True,True
+final_quality_control_summary.csv,E:\Projects\pharmacy-management-system\reports\eda\10_cross_dataset_analysis\final_quality_control_summary.csv,True,True
+final_quality_control_signoff.csv,E:\Projects\pharmacy-management-system\reports\eda\10_cross_dataset_analysis\final_quality_control_signoff.csv,True,True
+notebook_signoff.csv,E:\Projects\pharmacy-management-system\reports\eda\10_cross_dataset_analysis\notebook_signoff.csv,True,True

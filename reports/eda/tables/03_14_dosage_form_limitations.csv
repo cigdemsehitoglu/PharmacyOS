@@ -1,0 +1,7 @@
+area,limitation,handling
+Source coverage,The analysis reflects available FDA NDC-based product records.,Do not interpret the results as a complete global pharmaceutical market.
+Dosage form terminology,Source labels may contain different terminology for related formulations.,Preserve original values; do not merge categories without validation.
+Missing values,Some products do not have a recorded dosage form.,Treat missing values as unknown rather than as a separate pharmaceutical formulation.
+Product counts,Product counts do not measure sales or prescription volume.,Do not interpret portfolio frequency as market share.
+Product status,The is_active field represents the database status.,Do not independently infer current commercial availability.
+Classification,Product type and dosage form are separate classification dimensions.,Do not assume one product type corresponds to one dosage form.

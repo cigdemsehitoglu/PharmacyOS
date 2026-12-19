@@ -1,0 +1,14 @@
+metric,value
+FDA source records,138921
+FDA records missing product_ndc,0
+FDA records with product_ndc,138921
+FDA unique NDCs,136485
+FDA duplicate NDC occurrences,2436
+Database product rows with NDC,136485
+Database unique NDCs,136485
+Database duplicate NDC occurrences,0
+Matched unique NDCs,136485
+Source-only unique NDCs,0
+Database-only unique NDCs,0
+Source match rate percent,100.0
+Database match rate percent,100.0

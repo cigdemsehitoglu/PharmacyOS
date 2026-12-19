@@ -1,0 +1,5 @@
+check,product_count,percentage_of_portfolio
+Null values,22668,16.61
+Empty strings,0,0.0
+Whitespace-only strings,0,0.0
+Populated route values,113817,83.39

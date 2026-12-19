@@ -1,0 +1,19 @@
+{
+    "analysis_name": "Cross-Dataset Analysis",
+    "notebook": "10_cross_dataset_analysis.ipynb",
+    "generated_at": "2026-12-14T17:31:40",
+    "source_tables": [
+        "products",
+        "drug_ingredients",
+        "product_packages",
+        "dailymed_labels",
+        "dailymed_label_products",
+        "nppes_providers",
+        "nppes_provider_taxonomies"
+    ],
+    "report_path": "E:\\Projects\\pharmacy-management-system\\reports\\eda\\EDA_Report.md",
+    "deliverables_directory": "E:\\Projects\\pharmacy-management-system\\reports\\eda\\10_cross_dataset_analysis",
+    "figures_directory": "E:\\Projects\\pharmacy-management-system\\reports\\eda\\figures",
+    "figure_count": 8,
+    "relationship_scope": "Validated relationships only"
+}

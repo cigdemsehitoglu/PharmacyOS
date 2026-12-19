@@ -1,0 +1,12 @@
+metric,value
+total_products,136485.0
+total_ingredient_records,218460.0
+distinct_ingredient_names,7675.0
+products_with_ingredients,133919.0
+ingredient_coverage_percentage,98.12
+products_without_ingredients,2566.0
+strength_completeness_percentage,99.99
+orphan_ingredient_records,0.0
+duplicate_product_ingredient_groups,191.0
+tables_exported,18.0
+figures_exported,4.0

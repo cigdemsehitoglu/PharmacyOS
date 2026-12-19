@@ -1,0 +1,2 @@
+database_labels,source_files_scanned,xml_documents_parsed,labels_found_in_archive,labels_not_found_in_archive,title_matches,database_titles_missing,title_differences,ndc_matches,ndc_differences,xml_parse_errors
+303,1754,350,303,0,284,17,0,0,303,0

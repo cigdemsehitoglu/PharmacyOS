@@ -1,0 +1,401 @@
+COMPLETE DAILYMED ETL LOADER SOURCE
+====================================================================================================
+Source file: E:\Projects\pharmacy-management-system\src\etl\dailymed\load.py
+Total lines: 386
+
+====================================================================================================
+TABLE DEFINITIONS | LINES 14-37
+====================================================================================================
+00014: CREATE_DAILYMED_TABLES = """
+00015: CREATE TABLE IF NOT EXISTS dailymed_labels (
+00016:     set_id VARCHAR(100) PRIMARY KEY,
+00017:     document_id VARCHAR(100),
+00018:     title TEXT,
+00019:     published_date DATE,
+00020:     manufacturer TEXT,
+00021:     category VARCHAR(50),
+00022:     source_filename TEXT,
+00023:     loaded_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+00024: );
+00025:
+00026: CREATE TABLE IF NOT EXISTS dailymed_label_products (
+00027:     label_product_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+00028:     set_id VARCHAR(100) NOT NULL
+00029:         REFERENCES dailymed_labels(set_id) ON DELETE CASCADE,
+00030:     product_id BIGINT NOT NULL
+00031:         REFERENCES products(product_id) ON DELETE CASCADE,
+00032:     ndc VARCHAR(20),
+00033:     UNIQUE (set_id, product_id)
+00034: );
+00035: """
+00036:
+00037:
+
+====================================================================================================
+NDC NORMALIZATION FUNCTION | LINES 38-78
+====================================================================================================
+00038: def normalize_ndc_candidates(ndc):
+00039:     """
+00040:     Return possible FDA product NDC formats.
+00041:
+00042:     DailyMed may provide product-level or package-level NDC.
+00043:     For package NDC, use the first two segments.
+00044:     """
+00045:
+00046:     if not ndc:
+00047:         return []
+00048:
+00049:     parts = str(ndc).strip().split("-")
+00050:
+00051:     if len(parts) >= 2:
+00052:         labeler = parts[0]
+00053:         product = parts[1]
+00054:
+00055:         candidates = [
+00056:             f"{labeler}-{product}"
+00057:         ]
+00058:
+00059:         # FDA may store a 3-digit product segment
+00060:         # as a 4-digit segment with a leading zero.
+00061:         if len(product) == 3:
+00062:             candidates.append(f"{labeler}-0{product}")
+00063:
+00064:         # Support 4-digit labeler segments as well.
+00065:         if len(labeler) == 4:
+00066:             padded_labeler = f"0{labeler}"
+00067:             candidates.append(f"{padded_labeler}-{product}")
+00068:
+00069:             if len(product) == 3:
+00070:                 candidates.append(
+00071:                     f"{padded_labeler}-0{product}"
+00072:                 )
+00073:
+00074:         return list(dict.fromkeys(candidates))
+00075:
+00076:     return [str(ndc).strip()]
+00077:
+00078:
+
+====================================================================================================
+PUBLISHED DATE PARSER | LINES 79-90
+====================================================================================================
+00079: def parse_published_date(value):
+00080:     """Convert DailyMed YYYYMMDD into a Python date."""
+00081:
+00082:     if not value:
+00083:         return None
+00084:
+00085:     try:
+00086:         return datetime.strptime(str(value), "%Y%m%d").date()
+00087:     except ValueError:
+00088:         return None
+00089:
+00090:
+
+====================================================================================================
+DAILYMED ETL LOADER PART 1 | LINES 91-190
+====================================================================================================
+00091: def load_dailymed_data(transformed_data):
+00092:     """
+00093:     Load DailyMed labels, product crosswalks and active ingredients.
+00094:
+00095:     Expected input:
+00096:         labels
+00097:         ingredients
+00098:         ndc_crosswalk
+00099:         rejected
+00100:     """
+00101:
+00102:     required_keys = {
+00103:         "labels",
+00104:         "ingredients",
+00105:         "ndc_crosswalk",
+00106:         "rejected",
+00107:     }
+00108:
+00109:     missing = required_keys - set(transformed_data)
+00110:
+00111:     if missing:
+00112:         raise ValueError(
+00113:             f"Missing transformed data keys: {sorted(missing)}"
+00114:         )
+00115:
+00116:     labels = transformed_data["labels"]
+00117:     ingredients = transformed_data["ingredients"]
+00118:     ndc_crosswalk = transformed_data["ndc_crosswalk"]
+00119:
+00120:     stats = {
+00121:         "labels_received": len(labels),
+00122:         "labels_loaded": 0,
+00123:         "products_matched": 0,
+00124:         "crosswalks_loaded": 0,
+00125:         "ingredients_loaded": 0,
+00126:         "unmatched_ndcs": 0,
+00127:         "unmatched_details": [],
+00128:         "rejected_received": len(transformed_data["rejected"]),
+00129:     }
+00130:
+00131:     if not labels:
+00132:         logger.warning("No DailyMed labels to load.")
+00133:         return stats
+00134:
+00135:     # Build NDC candidates and collect all possible FDA product NDCs.
+00136:     candidate_map = {}
+00137:     all_candidates = set()
+00138:
+00139:     for row in ndc_crosswalk:
+00140:         set_id = row.get("set_id")
+00141:         ndc = row.get("ndc")
+00142:
+00143:         if not set_id or not ndc:
+00144:             continue
+00145:
+00146:         candidates = normalize_ndc_candidates(ndc)
+00147:
+00148:         candidate_map[(set_id, ndc)] = candidates
+00149:         all_candidates.update(candidates)
+00150:
+00151:     with get_transaction() as connection:
+00152:
+00153:         # Create DailyMed-specific tables.
+00154:         for statement in CREATE_DAILYMED_TABLES.split(";"):
+00155:             if statement.strip():
+00156:                 connection.execute(text(statement))
+00157:
+00158:         # Retrieve matching FDA products.
+00159:         product_rows = []
+00160:
+00161:         if all_candidates:
+00162:             result = connection.execute(
+00163:                 text("""
+00164:                     SELECT product_id, ndc
+00165:                     FROM products
+00166:                     WHERE ndc = ANY(CAST(:ndcs AS varchar[]))
+00167:                 """),
+00168:                 {"ndcs": list(all_candidates)},
+00169:             )
+00170:
+00171:             product_rows = result.mappings().all()
+00172:
+00173:         products_by_ndc = {
+00174:             row["ndc"]: row["product_id"]
+00175:             for row in product_rows
+00176:         }
+00177:
+00178:         # Insert or update DailyMed label metadata.
+00179:         label_sql = text("""
+00180:             INSERT INTO dailymed_labels (
+00181:                 set_id,
+00182:                 document_id,
+00183:                 title,
+00184:                 published_date,
+00185:                 manufacturer,
+00186:                 category,
+00187:                 source_filename
+00188:             )
+00189:             VALUES (
+00190:                 :set_id,
+
+====================================================================================================
+DAILYMED ETL LOADER PART 2 | LINES 191-290
+====================================================================================================
+00191:                 :document_id,
+00192:                 :title,
+00193:                 :published_date,
+00194:                 :manufacturer,
+00195:                 :category,
+00196:                 :source_filename
+00197:             )
+00198:             ON CONFLICT (set_id)
+00199:             DO UPDATE SET
+00200:                 document_id = EXCLUDED.document_id,
+00201:                 title = EXCLUDED.title,
+00202:                 published_date = EXCLUDED.published_date,
+00203:                 manufacturer = EXCLUDED.manufacturer,
+00204:                 category = EXCLUDED.category,
+00205:                 source_filename = EXCLUDED.source_filename,
+00206:                 loaded_at = CURRENT_TIMESTAMP
+00207:         """)
+00208:
+00209:         label_records = []
+00210:
+00211:         for row in labels:
+00212:             if not row.get("set_id"):
+00213:                 continue
+00214:
+00215:             label_records.append({
+00216:                 "set_id": row["set_id"],
+00217:                 "document_id": row.get("document_id"),
+00218:                 "title": row.get("title"),
+00219:                 "published_date": parse_published_date(
+00220:                     row.get("published_date")
+00221:                 ),
+00222:                 "manufacturer": row.get("manufacturer"),
+00223:                 "category": row.get("category"),
+00224:                 "source_filename": row.get("source_filename"),
+00225:             })
+00226:
+00227:         if label_records:
+00228:             connection.execute(label_sql, label_records)
+00229:
+00230:         stats["labels_loaded"] = len(label_records)
+00231:
+00232:         # Match DailyMed NDCs to FDA products.
+00233:         mapped_pairs = set()
+00234:         unmatched = set()
+00235:
+00236:         for (set_id, ndc), candidates in candidate_map.items():
+00237:
+00238:             matched_product_id = None
+00239:             matched_ndc = None
+00240:
+00241:             for candidate in candidates:
+00242:                 if candidate in products_by_ndc:
+00243:                     matched_product_id = products_by_ndc[candidate]
+00244:                     matched_ndc = candidate
+00245:                     break
+00246:
+00247:             if matched_product_id is None:
+00248:                 unmatched.add(ndc)
+00249:                 continue
+00250:
+00251:             mapped_pairs.add((
+00252:                 set_id,
+00253:                 matched_product_id,
+00254:                 matched_ndc,
+00255:             ))
+00256:
+00257:         # Save label-to-product relationships.
+00258:         crosswalk_sql = text("""
+00259:             INSERT INTO dailymed_label_products (
+00260:                 set_id,
+00261:                 product_id,
+00262:                 ndc
+00263:             )
+00264:             VALUES (
+00265:                 :set_id,
+00266:                 :product_id,
+00267:                 :ndc
+00268:             )
+00269:             ON CONFLICT (set_id, product_id)
+00270:             DO UPDATE SET ndc = EXCLUDED.ndc
+00271:         """)
+00272:
+00273:         crosswalk_records = [
+00274:             {
+00275:                 "set_id": set_id,
+00276:                 "product_id": product_id,
+00277:                 "ndc": ndc,
+00278:             }
+00279:             for set_id, product_id, ndc in mapped_pairs
+00280:         ]
+00281:
+00282:         if crosswalk_records:
+00283:             connection.execute(
+00284:                 crosswalk_sql,
+00285:                 crosswalk_records,
+00286:             )
+00287:
+00288:         stats["crosswalks_loaded"] = len(crosswalk_records)
+00289:         stats["products_matched"] = len({
+00290:             product_id
+
+====================================================================================================
+DAILYMED ETL LOADER PART 3 | LINES 291-386
+====================================================================================================
+00291:             for _, product_id, _ in mapped_pairs
+00292:         })
+00293:
+00294:         # Update FDA product SPL references.
+00295:         product_spl_map = {}
+00296:
+00297:         for set_id, product_id, _ in mapped_pairs:
+00298:             product_spl_map[product_id] = set_id
+00299:
+00300:         update_spl_sql = text("""
+00301:             UPDATE products
+00302:             SET spl_id = :set_id
+00303:             WHERE product_id = :product_id
+00304:               AND (spl_id IS NULL OR spl_id = :set_id)
+00305:         """)
+00306:
+00307:         for product_id, set_id in product_spl_map.items():
+00308:             connection.execute(
+00309:                 update_spl_sql,
+00310:                 {
+00311:                     "product_id": product_id,
+00312:                     "set_id": set_id,
+00313:                 },
+00314:             )
+00315:
+00316:         # Map active ingredients to matched FDA products.
+00317:         products_by_set = {}
+00318:
+00319:         for set_id, product_id, _ in mapped_pairs:
+00320:             products_by_set.setdefault(set_id, set()).add(product_id)
+00321:
+00322:         ingredient_records = set()
+00323:
+00324:         for ingredient in ingredients:
+00325:             set_id = ingredient.get("set_id")
+00326:             name = ingredient.get("ingredient_name")
+00327:             strength = ingredient.get("strength") or ""
+00328:
+00329:             if not set_id or not name:
+00330:                 continue
+00331:
+00332:             for product_id in products_by_set.get(set_id, set()):
+00333:                 ingredient_records.add((
+00334:                     product_id,
+00335:                     name.strip(),
+00336:                     strength.strip(),
+00337:                 ))
+00338:
+00339:         ingredient_sql = text("""
+00340:             INSERT INTO drug_ingredients (
+00341:                 product_id,
+00342:                 ingredient_name,
+00343:                 strength
+00344:             )
+00345:             VALUES (
+00346:                 :product_id,
+00347:                 :ingredient_name,
+00348:                 :strength
+00349:             )
+00350:             ON CONFLICT (
+00351:                 product_id,
+00352:                 ingredient_name,
+00353:                 strength
+00354:             )
+00355:             DO NOTHING
+00356:         """)
+00357:
+00358:         ingredient_payload = [
+00359:             {
+00360:                 "product_id": product_id,
+00361:                 "ingredient_name": name,
+00362:                 "strength": strength,
+00363:             }
+00364:             for product_id, name, strength in ingredient_records
+00365:         ]
+00366:
+00367:         if ingredient_payload:
+00368:             result = connection.execute(
+00369:                 ingredient_sql,
+00370:                 ingredient_payload,
+00371:             )
+00372:             stats["ingredients_loaded"] = max(result.rowcount, 0)
+00373:
+00374:         stats["unmatched_ndcs"] = len(unmatched)
+00375:         stats["unmatched_details"] = sorted(unmatched)[:50]
+00376:
+00377:     logger.info("DailyMed load completed: %s", stats)
+00378:
+00379:     return stats
+00380:
+00381:
+00382: if __name__ == "__main__":
+00383:     print(
+00384:         "DailyMed loader module ready. "
+00385:         "Run it through the ETL pipeline."
+00386:     )

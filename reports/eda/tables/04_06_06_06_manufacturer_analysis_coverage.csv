@@ -1,0 +1,8 @@
+metric,value
+Total products,136485.0
+Products represented by manufacturers with at least 30 products,96852.0
+Products outside the minimum-size threshold,39633.0
+Total missing route products,22668.0
+Missing route products in qualified manufacturers,12325.0
+Missing route products outside the minimum-size threshold,10343.0
+Percentage of missing route records covered by qualified manufacturers,54.37

@@ -1,0 +1,84 @@
+{
+  "expectations": [
+    {
+      "id": "fcae026b-6116-4af9-9117-bbc0c516d694",
+      "kwargs": {
+        "min_value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "bc437976-b4a5-47e7-8af9-070e8720a3b7",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "2b53862e-abc9-4f72-86c8-7be25517dae9",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "633816dc-e81a-4525-8043-349c6e138651",
+      "kwargs": {
+        "column": "observed_value"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "6076ee8e-7574-4b0f-be56-8cede66812b0",
+      "kwargs": {
+        "column": "check_status",
+        "value_set": [
+          "PASS",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "e70eb2c0-bbaf-4c66-9e79-a6f22f75d626",
+      "kwargs": {
+        "column": "failure_status",
+        "value_set": [
+          "FAIL",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "c0f8e41b-888b-4e4a-9927-d90578f61d06",
+      "kwargs": {
+        "column": "source",
+        "value_set": [
+          "FDA"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "5051237e-85f1-42eb-bcf1-3143b16f0030",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "pharmacyos_fda_source_result_v1_suite",
+  "notes": null
+}

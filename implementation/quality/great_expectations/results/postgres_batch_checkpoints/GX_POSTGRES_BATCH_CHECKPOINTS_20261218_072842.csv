@@ -1,0 +1,4 @@
+model,checkpoint,started_at_utc,finished_at_utc,success,status,error_type,error_message
+RXNORM,pharmacyos_rxnorm_package_batch_v1_checkpoint,2026-12-18T07:28:43.746806+00:00,2026-12-18T07:28:48.971209+00:00,True,PASS,,
+DAILYMED,pharmacyos_dailymed_label_product_batch_v1_checkpoint,2026-12-18T07:28:48.971209+00:00,2026-12-18T07:28:49.176701+00:00,True,PASS,,
+RXCLASS,pharmacyos_rxclass_membership_batch_v1_checkpoint,2026-12-18T07:28:49.176701+00:00,2026-12-18T07:28:49.420247+00:00,True,PASS,,

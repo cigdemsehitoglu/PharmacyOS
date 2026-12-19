@@ -1,0 +1,5 @@
+check,issue_count
+Null product references,0
+Unmatched distinct product IDs,0
+Package records with unmatched references,0
+Products without package references,395

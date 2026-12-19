@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "e124de1f-e1be-4709-9c38-ea17c36e0c7b",
+      "name": "gx_batch_rxnorm_package_summary_v1"
+    },
+    "batch_definition": {
+      "id": "c070e0e9-4c5d-4ac0-99a3-9645f3283707",
+      "name": "rxnorm_package_whole_table_v1"
+    },
+    "datasource": {
+      "id": "59c98df6-5089-4971-a715-9b8464c91ef4",
+      "name": "pharmacyos_postgres"
+    }
+  },
+  "id": "9b190fd1-efb5-4509-802c-73e5b4b97e86",
+  "name": "pharmacyos_rxnorm_package_batch_v1_validation",
+  "suite": {
+    "id": "68539e0b-c8b9-4eac-a8bc-a710fc2fff6d",
+    "name": "pharmacyos_rxnorm_package_batch_v1_suite"
+  }
+}

@@ -1,0 +1,162 @@
+schema_name,relation_name,column_name,ordinal_position,data_type,is_nullable
+staging,stg_public__products,product_id,1,bigint,YES
+staging,stg_public__products,ndc,2,character varying,YES
+staging,stg_public__products,product_name,3,text,YES
+staging,stg_public__products,brand_name,4,text,YES
+staging,stg_public__products,generic_name,5,text,YES
+staging,stg_public__products,dosage_form,6,text,YES
+staging,stg_public__products,strength,7,text,YES
+staging,stg_public__products,manufacturer,8,text,YES
+staging,stg_public__products,product_type,9,text,YES
+staging,stg_public__products,route,10,text,YES
+staging,stg_public__products,marketing_category,11,text,YES
+staging,stg_public__products,application_number,12,text,YES
+staging,stg_public__products,spl_id,13,character varying,YES
+staging,stg_public__products,marketing_start_date,14,date,YES
+staging,stg_public__products,marketing_end_date,15,date,YES
+staging,stg_public__products,listing_expiration_date,16,date,YES
+staging,stg_public__products,finished,17,boolean,YES
+staging,stg_public__products,is_active,18,boolean,YES
+staging,stg_public__products,created_at,19,timestamp with time zone,YES
+staging,stg_public__product_packages,package_id,1,bigint,YES
+staging,stg_public__product_packages,product_id,2,bigint,YES
+staging,stg_public__product_packages,package_ndc,3,character varying,YES
+staging,stg_public__product_packages,description,4,text,YES
+staging,stg_public__product_packages,marketing_start_date,5,date,YES
+staging,stg_public__product_packages,sample,6,boolean,YES
+staging,stg_public__dailymed_labels,set_id,1,character varying,YES
+staging,stg_public__dailymed_labels,document_id,2,character varying,YES
+staging,stg_public__dailymed_labels,title,3,text,YES
+staging,stg_public__dailymed_labels,published_date,4,date,YES
+staging,stg_public__dailymed_labels,manufacturer,5,text,YES
+staging,stg_public__dailymed_labels,category,6,character varying,YES
+staging,stg_public__dailymed_labels,source_filename,7,text,YES
+staging,stg_public__dailymed_labels,loaded_at,8,timestamp with time zone,YES
+staging,stg_public__rxnorm_concepts,rxcui,1,character varying,YES
+staging,stg_public__rxnorm_concepts,source_release_date,2,date,YES
+staging,stg_public__rxnorm_concepts,release_label,3,text,YES
+staging,stg_public__rxnorm_concepts,atom_count,4,integer,YES
+staging,stg_public__rxnorm_concepts,loaded_at,5,timestamp with time zone,YES
+staging,stg_public__nppes_providers,provider_id,1,bigint,YES
+staging,stg_public__nppes_providers,npi,2,character varying,YES
+staging,stg_public__nppes_providers,entity_type,3,text,YES
+staging,stg_public__nppes_providers,organization_name,4,text,YES
+staging,stg_public__nppes_providers,last_name,5,text,YES
+staging,stg_public__nppes_providers,first_name,6,text,YES
+staging,stg_public__nppes_providers,middle_name,7,text,YES
+staging,stg_public__nppes_providers,credential,8,text,YES
+staging,stg_public__nppes_providers,address_line_1,9,text,YES
+staging,stg_public__nppes_providers,address_line_2,10,text,YES
+staging,stg_public__nppes_providers,city,11,text,YES
+staging,stg_public__nppes_providers,state,12,text,YES
+staging,stg_public__nppes_providers,postal_code,13,character varying,YES
+staging,stg_public__nppes_providers,country_code,14,text,YES
+staging,stg_public__nppes_providers,telephone,15,character varying,YES
+staging,stg_public__nppes_providers,taxonomy_code,16,character varying,YES
+staging,stg_public__nppes_providers,is_primary_taxonomy,17,boolean,YES
+staging,stg_public__nppes_providers,deactivation_date,18,date,YES
+staging,stg_public__nppes_providers,reactivation_date,19,date,YES
+staging,stg_public__nppes_providers,last_update_date,20,date,YES
+staging,stg_public__nppes_providers,created_at,21,timestamp with time zone,YES
+staging,stg_public__nppes_providers,updated_at,22,timestamp with time zone,YES
+staging,stg_public__nppes_provider_taxonomies,taxonomy_id,1,bigint,YES
+staging,stg_public__nppes_provider_taxonomies,npi,2,character varying,YES
+staging,stg_public__nppes_provider_taxonomies,taxonomy_code,3,character varying,YES
+staging,stg_public__nppes_provider_taxonomies,is_primary_taxonomy,4,boolean,YES
+staging,stg_public__nppes_provider_taxonomies,created_at,5,timestamp with time zone,YES
+intermediate,int_product_package,package_id,1,bigint,YES
+intermediate,int_product_package,product_id,2,bigint,YES
+intermediate,int_product_package,package_ndc,3,character varying,YES
+intermediate,int_product_package,package_description,4,text,YES
+intermediate,int_product_package,package_marketing_start_date,5,date,YES
+intermediate,int_product_package,sample,6,boolean,YES
+intermediate,int_product_package,product_ndc,7,character varying,YES
+intermediate,int_product_package,product_name,8,text,YES
+intermediate,int_product_package,brand_name,9,text,YES
+intermediate,int_product_package,generic_name,10,text,YES
+intermediate,int_product_package,dosage_form,11,text,YES
+intermediate,int_product_package,strength,12,text,YES
+intermediate,int_product_package,manufacturer,13,text,YES
+intermediate,int_product_package,product_type,14,text,YES
+intermediate,int_product_package,route,15,text,YES
+intermediate,int_product_package,marketing_category,16,text,YES
+intermediate,int_product_package,application_number,17,text,YES
+intermediate,int_product_package,spl_id,18,character varying,YES
+intermediate,int_product_package,product_match_status,19,text,YES
+intermediate,int_dailymed_label_product,label_product_id,1,bigint,YES
+intermediate,int_dailymed_label_product,set_id,2,character varying,YES
+intermediate,int_dailymed_label_product,product_id,3,bigint,YES
+intermediate,int_dailymed_label_product,relationship_ndc,4,character varying,YES
+intermediate,int_dailymed_label_product,document_id,5,character varying,YES
+intermediate,int_dailymed_label_product,label_title,6,text,YES
+intermediate,int_dailymed_label_product,published_date,7,date,YES
+intermediate,int_dailymed_label_product,label_manufacturer,8,text,YES
+intermediate,int_dailymed_label_product,label_category,9,character varying,YES
+intermediate,int_dailymed_label_product,source_filename,10,text,YES
+intermediate,int_dailymed_label_product,label_loaded_at,11,timestamp with time zone,YES
+intermediate,int_dailymed_label_product,product_ndc,12,character varying,YES
+intermediate,int_dailymed_label_product,product_name,13,text,YES
+intermediate,int_dailymed_label_product,brand_name,14,text,YES
+intermediate,int_dailymed_label_product,generic_name,15,text,YES
+intermediate,int_dailymed_label_product,product_manufacturer,16,text,YES
+intermediate,int_dailymed_label_product,product_spl_id,17,character varying,YES
+intermediate,int_dailymed_label_product,label_match_status,18,text,YES
+intermediate,int_dailymed_label_product,product_match_status,19,text,YES
+intermediate,int_dailymed_label_product,ndc_match_status,20,text,YES
+intermediate,int_dailymed_label_product,document_id_product_spl_id_status,21,text,YES
+intermediate,int_rxnorm_package_match,crosswalk_id,1,bigint,YES
+intermediate,int_rxnorm_package_match,package_id,2,bigint,YES
+intermediate,int_rxnorm_package_match,product_id,3,bigint,YES
+intermediate,int_rxnorm_package_match,ndc_assertion_id,4,bigint,YES
+intermediate,int_rxnorm_package_match,fda_package_ndc_raw,5,text,YES
+intermediate,int_rxnorm_package_match,fda_ndc_normalized,6,character varying,YES
+intermediate,int_rxnorm_package_match,rxnorm_ndc_raw,7,text,YES
+intermediate,int_rxnorm_package_match,rxnorm_ndc_normalized,8,character varying,YES
+intermediate,int_rxnorm_package_match,rxnorm_rxcui,9,character varying,YES
+intermediate,int_rxnorm_package_match,evidence_source,10,text,YES
+intermediate,int_rxnorm_package_match,match_method,11,text,YES
+intermediate,int_rxnorm_package_match,match_status,12,text,YES
+intermediate,int_rxnorm_package_match,source_release_date,13,date,YES
+intermediate,int_rxnorm_package_match,loaded_at,14,timestamp with time zone,YES
+intermediate,int_rxnorm_package_match,source_package_ndc,15,character varying,YES
+intermediate,int_rxnorm_package_match,source_product_ndc,16,character varying,YES
+intermediate,int_rxnorm_package_match,package_match_status,17,text,YES
+intermediate,int_rxnorm_package_match,product_match_status,18,text,YES
+intermediate,int_rxnorm_package_match,package_ndc_evidence_status,19,text,YES
+staging,stg_public__rxnorm_atoms,rxaui,1,character varying,YES
+staging,stg_public__rxnorm_atoms,rxcui,2,character varying,YES
+staging,stg_public__rxnorm_atoms,lat,3,text,YES
+staging,stg_public__rxnorm_atoms,ts,4,text,YES
+staging,stg_public__rxnorm_atoms,lui,5,text,YES
+staging,stg_public__rxnorm_atoms,stt,6,text,YES
+staging,stg_public__rxnorm_atoms,sui,7,text,YES
+staging,stg_public__rxnorm_atoms,ispref,8,text,YES
+staging,stg_public__rxnorm_atoms,saui,9,text,YES
+staging,stg_public__rxnorm_atoms,scui,10,text,YES
+staging,stg_public__rxnorm_atoms,sdui,11,text,YES
+staging,stg_public__rxnorm_atoms,sab,12,text,YES
+staging,stg_public__rxnorm_atoms,tty,13,text,YES
+staging,stg_public__rxnorm_atoms,code,14,text,YES
+staging,stg_public__rxnorm_atoms,str,15,text,YES
+staging,stg_public__rxnorm_atoms,srl,16,text,YES
+staging,stg_public__rxnorm_atoms,suppress,17,text,YES
+staging,stg_public__rxnorm_atoms,cvf,18,text,YES
+staging,stg_public__rxnorm_atoms,source_release_date,19,date,YES
+staging,stg_public__rxnorm_atoms,loaded_at,20,timestamp with time zone,YES
+staging,stg_public__rxnorm_attributes,attribute_id,1,bigint,YES
+staging,stg_public__rxnorm_attributes,source_row_hash,2,text,YES
+staging,stg_public__rxnorm_attributes,rxcui,3,character varying,YES
+staging,stg_public__rxnorm_attributes,lui,4,text,YES
+staging,stg_public__rxnorm_attributes,sui,5,text,YES
+staging,stg_public__rxnorm_attributes,rxaui,6,text,YES
+staging,stg_public__rxnorm_attributes,stype,7,text,YES
+staging,stg_public__rxnorm_attributes,code,8,text,YES
+staging,stg_public__rxnorm_attributes,atui,9,text,YES
+staging,stg_public__rxnorm_attributes,satui,10,text,YES
+staging,stg_public__rxnorm_attributes,atn,11,text,YES
+staging,stg_public__rxnorm_attributes,sab,12,text,YES
+staging,stg_public__rxnorm_attributes,atv,13,text,YES
+staging,stg_public__rxnorm_attributes,suppress,14,text,YES
+staging,stg_public__rxnorm_attributes,cvf,15,text,YES
+staging,stg_public__rxnorm_attributes,source_release_date,16,date,YES
+staging,stg_public__rxnorm_attributes,loaded_at,17,timestamp with time zone,YES

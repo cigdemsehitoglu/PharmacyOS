@@ -1,0 +1,9 @@
+figure_file,exists,non_empty,file_size_bytes,approval_basis
+10_cross_dataset_cardinality.png,True,True,123603,File existence and non-empty output verified; analytical review remains required.
+10_cross_dataset_dailymed_coverage.png,True,True,65106,File existence and non-empty output verified; analytical review remains required.
+10_cross_dataset_ingredient_coverage.png,True,True,63700,File existence and non-empty output verified; analytical review remains required.
+10_cross_dataset_integrated_availability.png,True,True,74802,File existence and non-empty output verified; analytical review remains required.
+10_cross_dataset_package_coverage.png,True,True,65460,File existence and non-empty output verified; analytical review remains required.
+10_cross_dataset_provider_taxonomy.png,True,True,160315,File existence and non-empty output verified; analytical review remains required.
+10_cross_dataset_relationship_coverage.png,True,True,86246,File existence and non-empty output verified; analytical review remains required.
+10_cross_dataset_taxonomy_count_distribution.png,True,True,70588,File existence and non-empty output verified; analytical review remains required.

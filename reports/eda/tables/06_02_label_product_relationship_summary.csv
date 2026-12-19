@@ -1,0 +1,6 @@
+metric,value
+Relationship rows,426
+Distinct label identifiers in relationships,297
+Distinct product identifiers in relationships,424
+Distinct non-null label-product pairs,426
+Duplicate label-product pairs,0

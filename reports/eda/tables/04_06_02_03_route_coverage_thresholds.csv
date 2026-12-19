@@ -1,0 +1,6 @@
+target_coverage_percentage,required_number_of_routes
+50,1
+75,2
+80,2
+90,6
+95,11

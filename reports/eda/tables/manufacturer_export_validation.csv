@@ -1,0 +1,9 @@
+file_name,exists,file_size_bytes
+manufacturer_key_findings.csv,True,502
+manufacturer_concentration_findings.csv,True,179
+manufacturer_diversity_findings.csv,True,22056
+manufacturer_data_quality_findings.csv,True,241
+top_manufacturer_portfolio_summary.csv,True,1451
+manufacturer_diversity_summary.csv,True,332280
+manufacturer_analysis_limitations.csv,True,2799
+manufacturer_portfolio_analysis.xlsx,True,24647

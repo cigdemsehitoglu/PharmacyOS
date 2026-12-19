@@ -1,0 +1,7 @@
+priority,recommendation,purpose
+High,Maintain validated primary and foreign key checks,Preserve referential integrity across source tables.
+High,Improve DailyMed label and product coverage assessment,"Identify missing, outdated, or incomplete label associations."
+High,Keep provider and taxonomy records at separate analytical grains,Prevent provider-level and association-level count errors.
+Medium,Evaluate authoritative sources for manufacturer and distributor relationships,Avoid unsupported provider-product attribution.
+Medium,Add source dates and extraction metadata to analytical outputs,Improve reproducibility and source currency assessment.
+Medium,Automate cross-dataset quality-control checks,"Detect future key, coverage, and consistency issues."

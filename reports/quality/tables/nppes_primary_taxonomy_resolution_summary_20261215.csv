@@ -1,0 +1,8 @@
+measure,count,result
+Previously mismatched provider records,402,RESOLVED
+Post-reload provider-taxonomy flag mismatches,0,PASS
+Remaining NPIs with primary outside pharmacy subset,2303,SOURCE VERIFIED
+Remaining NPIs with exactly one Y across 15 slots,2303,PASS
+Remaining NPIs with primary inside pharmacy subset,0,0 — EXPECTED
+Orphan taxonomy rows after reload,0,PASS
+Multiple primary pharmacy taxonomy NPIs,0,PASS

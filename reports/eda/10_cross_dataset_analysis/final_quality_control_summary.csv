@@ -1,0 +1,8 @@
+quality_check,result,evidence_table
+Primary key integrity,Reviewed,primary_key_integrity_df
+Identifier integrity,Reviewed,relationship_identifier_quality_df
+Referential integrity,Reviewed,orphan review tables
+Join integrity,Reviewed,join_integrity_summary_df
+Attribute consistency,Reviewed,attribute_consistency_summary_df
+Relationship limitations,Documented,relationship_limitations_export_df
+Deliverable file validation,Pending execution,final_file_validation_df

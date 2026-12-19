@@ -1,0 +1,8 @@
+interpretation_area,interpretation
+Scope of Findings,"All findings describe the records available in the current database extract, not the entire NPI universe."
+Provider Classification,The exclusive organization-provider representation limits comparisons across provider entity types.
+Identity and Credentials,Missing individual name and credential attributes prevent person-level profiling.
+Provider Status,Sparse status dates prevent comprehensive historical analysis of provider deactivation and reactivation.
+Taxonomy Relationships,Multiple taxonomy associations must be interpreted at the association level rather than as additional provider records.
+Operational Verification,NPI and taxonomy records alone cannot confirm current licensure or active pharmacy operations.
+Product Relationships,No direct provider-to-FDA-product relationship should be inferred without validated linkage evidence.

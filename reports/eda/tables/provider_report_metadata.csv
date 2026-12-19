@@ -1,0 +1,11 @@
+metadata_field,metadata_value
+report_title,NPPES Provider Portfolio Analysis
+project,PharmacyOS
+dataset_provider_records,112753
+unique_provider_npis,112753
+taxonomy_association_records,187237
+distinct_taxonomy_codes,12
+figure_count,10
+documented_limitations,11
+report_format,Markdown
+report_path,E:\Projects\pharmacy-management-system\reports\eda\NPPES_Provider_Analysis_Report.md

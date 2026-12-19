@@ -1,0 +1,6 @@
+check,issue_count
+Missing ingredient_id,0
+Duplicate ingredient_id,0
+Missing product_id,0
+Missing ingredient_name,0
+Blank ingredient_name,0

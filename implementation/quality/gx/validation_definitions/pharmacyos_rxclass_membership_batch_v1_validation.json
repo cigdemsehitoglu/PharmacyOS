@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "cb9fc3bc-0c01-40cc-9969-514cae8a6d79",
+      "name": "gx_batch_rxclass_membership_summary_v1"
+    },
+    "batch_definition": {
+      "id": "09f80ad7-eb98-41b3-b50f-d0e906e6271c",
+      "name": "rxclass_membership_whole_table_v1"
+    },
+    "datasource": {
+      "id": "59c98df6-5089-4971-a715-9b8464c91ef4",
+      "name": "pharmacyos_postgres"
+    }
+  },
+  "id": "127fe9b6-8fee-4862-a3cb-ed19e1372753",
+  "name": "pharmacyos_rxclass_membership_batch_v1_validation",
+  "suite": {
+    "id": "58ebd45a-d185-440b-b6e2-61cdf83cd303",
+    "name": "pharmacyos_rxclass_membership_batch_v1_suite"
+  }
+}

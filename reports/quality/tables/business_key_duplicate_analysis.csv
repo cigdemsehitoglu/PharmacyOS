@@ -1,0 +1,13 @@
+table,business_key,duplicate_groups,duplicate_excess_rows,status
+products,ndc,0,0,PASS
+nppes_providers,npi,0,0,PASS
+nppes_provider_taxonomies,"npi, taxonomy_code",0,0,PASS
+drug_ingredients,"product_id, ingredient_name, strength",0,0,PASS
+product_packages,package_ndc,0,0,PASS
+dailymed_label_products,"set_id, product_id",0,0,PASS
+sales,sale_number,0,0,NO_DATA
+stock_lots,"product_id, lot_number",0,0,NO_DATA
+suppliers,supplier_name,0,0,NO_DATA
+inventory_movements,"product_id, lot_id, sale_id, movement_type, movement_date, quantity_change",0,0,NO_DATA
+sale_items,"sale_id, product_id, lot_id",0,0,NO_DATA
+dailymed_labels,document_id,0,0,PASS

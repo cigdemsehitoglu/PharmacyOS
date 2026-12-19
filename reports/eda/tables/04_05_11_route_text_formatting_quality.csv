@@ -1,0 +1,8 @@
+quality_check,record_count,percentage_of_all_products
+Total product records,136485,100.0
+Missing route values,22668,16.61
+Empty string values,0,0.0
+Whitespace-only values,0,0.0
+Leading or trailing whitespace,0,0.0
+Lowercase or mixed-case values,0,0.0
+Populated route values,113817,83.39

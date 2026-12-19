@@ -1,0 +1,72 @@
+gx_check_id,gx_observed_value,gx_current_status,soda_candidates,soda_candidate_details,decision,review_requirement
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.TABLE:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.label_product_id:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.label_product_id:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.set_id:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.set_id:invalid,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.product_id:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.product_id:invalid,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_label_products.ndc:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_labels.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_labels.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_labels.set_id:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_labels.set_id:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_labels.document_id:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,dailymed_labels.title:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,products.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,products.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,products.product_id:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,products.ndc:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,products.ndc:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,0,PASS,22,products.product_name:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+DAILYMED_MISSING_TITLES,19,REVIEW,12,dailymed_labels.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_MISSING_TITLES,19,REVIEW,12,dailymed_labels.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+DAILYMED_MISSING_TITLES,19,REVIEW,12,dailymed_labels.set_id:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_MISSING_TITLES,19,REVIEW,12,dailymed_labels.set_id:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_MISSING_TITLES,19,REVIEW,12,dailymed_labels.document_id:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_MISSING_TITLES,19,REVIEW,12,dailymed_labels.title:missing,CONFIRMED_OVERLAP_CANDIDATE,Both checks monitor missing DailyMed label titles.
+DAILYMED_MISSING_TITLES,19,REVIEW,12,products.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_MISSING_TITLES,19,REVIEW,12,products.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+DAILYMED_MISSING_TITLES,19,REVIEW,12,products.product_id:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_MISSING_TITLES,19,REVIEW,12,products.ndc:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_MISSING_TITLES,19,REVIEW,12,products.ndc:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+DAILYMED_MISSING_TITLES,19,REVIEW,12,products.product_name:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+NPPES_NPI_DUPLICATES,0,PASS,7,nppes_providers.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+NPPES_NPI_DUPLICATES,0,PASS,7,nppes_providers.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+NPPES_NPI_DUPLICATES,0,PASS,7,nppes_providers.provider_id:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+NPPES_NPI_DUPLICATES,0,PASS,7,nppes_providers.provider_id:duplicate,CONFIRMED_OVERLAP_CANDIDATE,GX checks duplicate keys; Soda defines a duplicate constraint. Confirm the exact key columns and grain.
+NPPES_NPI_DUPLICATES,0,PASS,7,nppes_providers.npi:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+NPPES_NPI_DUPLICATES,0,PASS,7,nppes_providers.npi:duplicate,CONFIRMED_OVERLAP_CANDIDATE,GX checks duplicate keys; Soda defines a duplicate constraint. Confirm the exact key columns and grain.
+NPPES_NPI_DUPLICATES,0,PASS,7,nppes_providers.entity_type:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+NPPES_NPI_NULL_KEYS,0,PASS,7,nppes_providers.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+NPPES_NPI_NULL_KEYS,0,PASS,7,nppes_providers.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+NPPES_NPI_NULL_KEYS,0,PASS,7,nppes_providers.provider_id:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+NPPES_NPI_NULL_KEYS,0,PASS,7,nppes_providers.provider_id:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+NPPES_NPI_NULL_KEYS,0,PASS,7,nppes_providers.npi:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+NPPES_NPI_NULL_KEYS,0,PASS,7,nppes_providers.npi:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+NPPES_NPI_NULL_KEYS,0,PASS,7,nppes_providers.entity_type:missing,CONFIRMED_OVERLAP_CANDIDATE,GX checks source-key nullability; Soda checks missing values on the same relation. Confirm exact column coverage against the GX SQL.
+PACKAGE_PRODUCT_ORPHANS,0,PASS,7,product_packages.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PACKAGE_PRODUCT_ORPHANS,0,PASS,7,product_packages.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+PACKAGE_PRODUCT_ORPHANS,0,PASS,7,product_packages.package_id:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PACKAGE_PRODUCT_ORPHANS,0,PASS,7,product_packages.product_id:missing,REVIEW_REQUIRED,An orphan relationship is not automatically equivalent to a missing-value or reference check. Compare the exact foreign-key query and Soda assertion.
+PACKAGE_PRODUCT_ORPHANS,0,PASS,7,product_packages.product_id:invalid,REVIEW_REQUIRED,An orphan relationship is not automatically equivalent to a missing-value or reference check. Compare the exact foreign-key query and Soda assertion.
+PACKAGE_PRODUCT_ORPHANS,0,PASS,7,product_packages.package_ndc:missing,REVIEW_REQUIRED,An orphan relationship is not automatically equivalent to a missing-value or reference check. Compare the exact foreign-key query and Soda assertion.
+PACKAGE_PRODUCT_ORPHANS,0,PASS,7,product_packages.package_ndc:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PRODUCT_ID_DUPLICATES,0,PASS,6,products.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PRODUCT_ID_DUPLICATES,0,PASS,6,products.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+PRODUCT_ID_DUPLICATES,0,PASS,6,products.product_id:duplicate,CONFIRMED_OVERLAP_CANDIDATE,GX checks duplicate keys; Soda defines a duplicate constraint. Confirm the exact key columns and grain.
+PRODUCT_ID_DUPLICATES,0,PASS,6,products.ndc:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PRODUCT_ID_DUPLICATES,0,PASS,6,products.ndc:duplicate,CONFIRMED_OVERLAP_CANDIDATE,GX checks duplicate keys; Soda defines a duplicate constraint. Confirm the exact key columns and grain.
+PRODUCT_ID_DUPLICATES,0,PASS,6,products.product_name:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PRODUCT_ID_NULL,0,PASS,6,products.TABLE:schema,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PRODUCT_ID_NULL,0,PASS,6,products.TABLE:row_count,DISTINCT_OBJECTIVE,Soda checks source relation row count; GX checks a more specific data-quality condition.
+PRODUCT_ID_NULL,0,PASS,6,products.product_id:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PRODUCT_ID_NULL,0,PASS,6,products.ndc:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PRODUCT_ID_NULL,0,PASS,6,products.ndc:duplicate,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+PRODUCT_ID_NULL,0,PASS,6,products.product_name:missing,REVIEW_REQUIRED,"Same relation detected, but identical assertion has not been established."
+RXCLASS_MISSING_SAMPLE_SCOPE,0,PASS,0,,NO_MATCH_RECORDED,Inspect the GX SQL and Soda contract definitions.
+RXCLASS_MISSING_VERSION_STATUS,0,PASS,0,,NO_MATCH_RECORDED,Inspect the GX SQL and Soda contract definitions.
+RXNORM_CONCEPT_NULL_KEYS,0,PASS,0,,NO_MATCH_RECORDED,Inspect the GX SQL and Soda contract definitions.
+RXNORM_CROSSWALK_MISSING_NORMALIZED_NDC,0,PASS,0,,NO_MATCH_RECORDED,Inspect the GX SQL and Soda contract definitions.

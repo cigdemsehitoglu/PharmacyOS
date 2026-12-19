@@ -1,0 +1,84 @@
+{
+  "expectations": [
+    {
+      "id": "ae624c7d-ab57-4688-ae60-8c5ab314013d",
+      "kwargs": {
+        "min_value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "67fbe454-3dbb-4669-b43a-7166607fc5ad",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "b855b06d-6590-4d2f-bea0-5f92b547b935",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "41d5431b-71f2-4f7b-ba94-4031da68de00",
+      "kwargs": {
+        "column": "observed_value"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "7ecc75a2-e5ac-4acf-a37e-60075b454fd5",
+      "kwargs": {
+        "column": "check_status",
+        "value_set": [
+          "PASS",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "c62012ef-5ce0-41c7-a6d1-9ea12b77952a",
+      "kwargs": {
+        "column": "failure_status",
+        "value_set": [
+          "FAIL",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "e49d7ff3-55e0-42d6-9da0-9f5b9d614487",
+      "kwargs": {
+        "column": "source",
+        "value_set": [
+          "RXCLASS"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "a237e97e-9886-42f9-8498-283833663b88",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "pharmacyos_rxclass_source_result_v1_suite",
+  "notes": null
+}

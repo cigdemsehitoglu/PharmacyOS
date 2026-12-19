@@ -1,0 +1,723 @@
+====================================================================================================
+PHARMACYOS — DAILYMED & NPPES SOURCE ASSESSMENT
+====================================================================================================
+
+===============================================================================================
+DAILYMED — ARCHIVE VERIFICATION
+===============================================================================================
+File: dm_spl_daily_update_12112026.zip
+Archive size: 116,791,688 bytes
+Archive size: 111.38 MiB
+SHA-256: 94bb3b1fd9f2bc9bbbad17bdc5254de3c807b75ad5d4f9139e9c927bca50d519
+ZIP integrity: PASSED
+File members: 353
+Total compressed member size: 116,704,854 bytes
+Total uncompressed member size: 116,733,281 bytes
+File types:
+  .txt: 3
+  .zip: 350
+
+First 20 archive members:
+  animal/20261211_b4cf2112-329f-4427-a0da-0a5d3baa6425.zip | 184,532 bytes
+  animal/20261211_3c274f98-94db-4674-ac28-69d683db4842.zip | 320,195 bytes
+  animal/20261211_ac797b29-5673-4c87-81cf-1c3655ebdb51.zip | 1,405,295 bytes
+  animal/20261211_db294315-ae54-4b50-90cb-5df737d7b41f.zip | 1,531,111 bytes
+  files_added.txt | 20,666 bytes
+  files_deleted_from_item.txt | 0 bytes
+  files_deleted.txt | 23,122 bytes
+  homeopathic/20261211_28d842a5-58a8-0e52-e063-6294a90a1902.zip | 43,656 bytes
+  homeopathic/20261211_75db3fab-5523-4880-e053-2a91aa0a925e.zip | 730,013 bytes
+  homeopathic/20261211_639c70f5-d6d5-42bf-b2ea-c49154215192.zip | 38,972 bytes
+  homeopathic/20261211_7ab5dccb-c56f-3d10-e053-2991aa0a422c.zip | 56,965 bytes
+  homeopathic/20261211_7afddb8c-6a7e-4eb4-8e2b-e3a0f7b10bb3.zip | 52,604 bytes
+  homeopathic/20261211_b11c224c-14c8-420a-9368-c140354e8733.zip | 50,435 bytes
+  homeopathic/20261211_b14be6b3-35f3-439a-8bba-2cf9590964ad.zip | 39,564 bytes
+  homeopathic/20261211_ea27a253-9eda-40bf-90d1-2844187ef1f8.zip | 39,234 bytes
+  homeopathic/20261211_29b9663d-39f4-92e7-e063-6394a90ad06d.zip | 48,677 bytes
+  homeopathic/20261211_621e284b-1d95-4943-820c-fcb1770e53c4.zip | 52,284 bytes
+  homeopathic/20261211_79f26bb5-15ad-e40a-e053-2991aa0aaab3.zip | 316,382 bytes
+  homeopathic/20261211_132b4d76-e08e-b359-e063-6394a90a95d4.zip | 43,486 bytes
+  homeopathic/20261211_298df27b-d5e5-a559-e063-6394a90a6e34.zip | 31,926 bytes
+
+===============================================================================================
+NPPES — ARCHIVE VERIFICATION
+===============================================================================================
+File: NPPES_Data_Dissemination_November_2026_V2.zip
+Archive size: 1,130,479,129 bytes
+Archive size: 1,078.11 MiB
+SHA-256: c5a34fba9b2e04bcb87358a1e3f9f4bbfc79b49b71fb37b71f9de43570c18713
+ZIP integrity: PASSED
+File members: 10
+Total compressed member size: 1,130,477,371 bytes
+Total uncompressed member size: 12,080,006,171 bytes
+File types:
+  .csv: 8
+  .pdf: 2
+
+First 20 archive members:
+  endpoint_pfile_20050523-20261102.csv | 126,953,621 bytes
+  endpoint_pfile_20050523-20261102_fileheader.csv | 431 bytes
+  pl_pfile_20050523-20261102.csv | 122,937,948 bytes
+  pl_pfile_20050523-20261102_fileheader.csv | 578 bytes
+  npidata_pfile_20050523-20261102.csv | 11,776,341,517 bytes
+  npidata_pfile_20050523-20261102_fileheader.csv | 12,267 bytes
+  othername_pfile_20050523-20261102.csv | 50,408,886 bytes
+  othername_pfile_20050523-20261102_fileheader.csv | 101 bytes
+  NPPES_Data_Dissemination_CodeValues.pdf | 2,833,301 bytes
+  NPPES_Data_Dissemination_Readme_v.2.pdf | 517,521 bytes
+
+====================================================================================================
+DAILYMED — XML STRUCTURE INSPECTION
+====================================================================================================
+XML member count: 0
+
+DailyMed text/readme members:
+  files_added.txt
+    prescription/20261211_045c1a20-4fe5-49b1-ad43-d92464e42ec7.zip
+    prescription/20261211_0552d7ff-9fe8-9c9f-e063-6394a90a79fe.zip
+    prescription/20261211_08a44bdd-028d-41af-9d4e-70971b0bcc4e.zip
+    prescription/20261211_0d4bff5c-4e3d-459e-aba2-9c4c34b5ba7b.zip
+    prescription/20261211_10261f2f-e4c1-415c-b722-edeaab97a112.zip
+    prescription/20261211_11e893d2-0183-4581-b908-c8b7302c7edb.zip
+    prescription/20261211_1261e506-f078-4f8d-9738-b8c5aa01e7f8.zip
+    prescription/20261211_132a1ed2-39ab-418e-abb1-91497a3f3689.zip
+    prescription/20261211_152758c0-d225-4761-abeb-3f1cb0190806.zip
+    prescription/20261211_1583e691-5823-4a68-aafc-bf80b8854233.zip
+    prescription/20261211_1a7d2f44-b578-4d99-a4ff-f267626064d0.zip
+    prescription/20261211_1aae7084-58e2-4ef6-b8e9-34733995d9ac.zip
+  files_deleted_from_item.txt
+  files_deleted.txt
+    prescription/20190315_2e931c49-6c9f-41e2-a34b-5f01cd295b56.zip
+    prescription/20190315_7b7cc194-29e4-4484-a364-a1ac7d7d6cf5.zip
+    prescription/20191110_2c4c7353-b81c-4651-8aac-6d15e88145af.zip
+    prescription/20191110_53cf8868-cfd8-4c6e-ad9d-3171ff1e4d8c.zip
+    prescription/20191110_766baa46-1916-44e8-b599-33017a4194f1.zip
+    prescription/20201029_045c1a20-4fe5-49b1-ad43-d92464e42ec7.zip
+    prescription/20201226_7f555b6b-60db-45e2-a61e-537e57f43fdc.zip
+    prescription/20201227_f050d16c-ab76-489d-b92c-8c155b4e3f7c.zip
+    prescription/20220107_7c1d2c8c-26e2-432f-b983-505f259665a9.zip
+    prescription/20220909_b620e707-7c48-593e-e053-2a95a90a6950.zip
+    prescription/20221018_61f4851d-d919-400d-912a-05eb9dca11d4.zip
+    prescription/20230107_36b6bacd-ac11-493b-a8a4-8dad448ed9d5.zip
+
+====================================================================================================
+CMS NPPES — CSV STRUCTURE INSPECTION
+====================================================================================================
+CSV member count: 8
+
+CSV member: endpoint_pfile_20050523-20261102.csv
+Header column count: 19
+Header fields:
+    1. NPI
+    2. Endpoint Type
+    3. Endpoint Type Description
+    4. Endpoint
+    5. Affiliation
+    6. Endpoint Description
+    7. Affiliation Legal Business Name
+    8. Use Code
+    9. Use Description
+   10. Other Use Description
+   11. Content Type
+   12. Content Description
+   13. Other Content Description
+   14. Affiliation Address Line One
+   15. Affiliation Address Line Two
+   16. Affiliation Address City
+   17. Affiliation Address State
+   18. Affiliation Address Country
+   19. Affiliation Address Postal Code
+First data row available: YES
+First data row printed: NO (record-level privacy protection)
+
+CSV member: endpoint_pfile_20050523-20261102_fileheader.csv
+Header column count: 19
+Header fields:
+    1. NPI
+    2. Endpoint Type
+    3. Endpoint Type Description
+    4. Endpoint
+    5. Affiliation
+    6. Endpoint Description
+    7. Affiliation Legal Business Name
+    8. Use Code
+    9. Use Description
+   10. Other Use Description
+   11. Content Type
+   12. Content Description
+   13. Other Content Description
+   14. Affiliation Address Line One
+   15. Affiliation Address Line Two
+   16. Affiliation Address City
+   17. Affiliation Address State
+   18. Affiliation Address Country
+   19. Affiliation Address Postal Code
+First data row available: NO
+First data row printed: NO (record-level privacy protection)
+
+CSV member: pl_pfile_20050523-20261102.csv
+Header column count: 10
+Header fields:
+    1. NPI
+    2. Provider Secondary Practice Location Address- Address Line 1
+    3. Provider Secondary Practice Location Address-  Address Line 2
+    4. Provider Secondary Practice Location Address - City Name
+    5. Provider Secondary Practice Location Address - State Name
+    6. Provider Secondary Practice Location Address - Postal Code
+    7. Provider Secondary Practice Location Address - Country Code (If outside U.S.)
+    8. Provider Secondary Practice Location Address - Telephone Number
+    9. Provider Secondary Practice Location Address - Telephone Extension
+   10. Provider Practice Location Address - Fax Number
+First data row available: YES
+First data row printed: NO (record-level privacy protection)
+
+CSV member: pl_pfile_20050523-20261102_fileheader.csv
+Header column count: 10
+Header fields:
+    1. NPI
+    2. Provider Secondary Practice Location Address- Address Line 1
+    3. Provider Secondary Practice Location Address-  Address Line 2
+    4. Provider Secondary Practice Location Address - City Name
+    5. Provider Secondary Practice Location Address - State Name
+    6. Provider Secondary Practice Location Address - Postal Code
+    7. Provider Secondary Practice Location Address - Country Code (If outside U.S.)
+    8. Provider Secondary Practice Location Address - Telephone Number
+    9. Provider Secondary Practice Location Address - Telephone Extension
+   10. Provider Practice Location Address - Fax Number
+First data row available: NO
+First data row printed: NO (record-level privacy protection)
+
+CSV member: npidata_pfile_20050523-20261102.csv
+Header column count: 330
+Header fields:
+    1. NPI
+    2. Entity Type Code
+    3. Replacement NPI
+    4. Employer Identification Number (EIN)
+    5. Provider Organization Name (Legal Business Name)
+    6. Provider Last Name (Legal Name)
+    7. Provider First Name
+    8. Provider Middle Name
+    9. Provider Name Prefix Text
+   10. Provider Name Suffix Text
+   11. Provider Credential Text
+   12. Provider Other Organization Name
+   13. Provider Other Organization Name Type Code
+   14. Provider Other Last Name
+   15. Provider Other First Name
+   16. Provider Other Middle Name
+   17. Provider Other Name Prefix Text
+   18. Provider Other Name Suffix Text
+   19. Provider Other Credential Text
+   20. Provider Other Last Name Type Code
+   21. Provider First Line Business Mailing Address
+   22. Provider Second Line Business Mailing Address
+   23. Provider Business Mailing Address City Name
+   24. Provider Business Mailing Address State Name
+   25. Provider Business Mailing Address Postal Code
+   26. Provider Business Mailing Address Country Code (If outside U.S.)
+   27. Provider Business Mailing Address Telephone Number
+   28. Provider Business Mailing Address Fax Number
+   29. Provider First Line Business Practice Location Address
+   30. Provider Second Line Business Practice Location Address
+   31. Provider Business Practice Location Address City Name
+   32. Provider Business Practice Location Address State Name
+   33. Provider Business Practice Location Address Postal Code
+   34. Provider Business Practice Location Address Country Code (If outside U.S.)
+   35. Provider Business Practice Location Address Telephone Number
+   36. Provider Business Practice Location Address Fax Number
+   37. Provider Enumeration Date
+   38. Last Update Date
+   39. NPI Deactivation Reason Code
+   40. NPI Deactivation Date
+   41. NPI Reactivation Date
+   42. Provider Sex Code
+   43. Authorized Official Last Name
+   44. Authorized Official First Name
+   45. Authorized Official Middle Name
+   46. Authorized Official Title or Position
+   47. Authorized Official Telephone Number
+   48. Healthcare Provider Taxonomy Code_1
+   49. Provider License Number_1
+   50. Provider License Number State Code_1
+   51. Healthcare Provider Primary Taxonomy Switch_1
+   52. Healthcare Provider Taxonomy Code_2
+   53. Provider License Number_2
+   54. Provider License Number State Code_2
+   55. Healthcare Provider Primary Taxonomy Switch_2
+   56. Healthcare Provider Taxonomy Code_3
+   57. Provider License Number_3
+   58. Provider License Number State Code_3
+   59. Healthcare Provider Primary Taxonomy Switch_3
+   60. Healthcare Provider Taxonomy Code_4
+   61. Provider License Number_4
+   62. Provider License Number State Code_4
+   63. Healthcare Provider Primary Taxonomy Switch_4
+   64. Healthcare Provider Taxonomy Code_5
+   65. Provider License Number_5
+   66. Provider License Number State Code_5
+   67. Healthcare Provider Primary Taxonomy Switch_5
+   68. Healthcare Provider Taxonomy Code_6
+   69. Provider License Number_6
+   70. Provider License Number State Code_6
+   71. Healthcare Provider Primary Taxonomy Switch_6
+   72. Healthcare Provider Taxonomy Code_7
+   73. Provider License Number_7
+   74. Provider License Number State Code_7
+   75. Healthcare Provider Primary Taxonomy Switch_7
+   76. Healthcare Provider Taxonomy Code_8
+   77. Provider License Number_8
+   78. Provider License Number State Code_8
+   79. Healthcare Provider Primary Taxonomy Switch_8
+   80. Healthcare Provider Taxonomy Code_9
+   81. Provider License Number_9
+   82. Provider License Number State Code_9
+   83. Healthcare Provider Primary Taxonomy Switch_9
+   84. Healthcare Provider Taxonomy Code_10
+   85. Provider License Number_10
+   86. Provider License Number State Code_10
+   87. Healthcare Provider Primary Taxonomy Switch_10
+   88. Healthcare Provider Taxonomy Code_11
+   89. Provider License Number_11
+   90. Provider License Number State Code_11
+   91. Healthcare Provider Primary Taxonomy Switch_11
+   92. Healthcare Provider Taxonomy Code_12
+   93. Provider License Number_12
+   94. Provider License Number State Code_12
+   95. Healthcare Provider Primary Taxonomy Switch_12
+   96. Healthcare Provider Taxonomy Code_13
+   97. Provider License Number_13
+   98. Provider License Number State Code_13
+   99. Healthcare Provider Primary Taxonomy Switch_13
+  100. Healthcare Provider Taxonomy Code_14
+  101. Provider License Number_14
+  102. Provider License Number State Code_14
+  103. Healthcare Provider Primary Taxonomy Switch_14
+  104. Healthcare Provider Taxonomy Code_15
+  105. Provider License Number_15
+  106. Provider License Number State Code_15
+  107. Healthcare Provider Primary Taxonomy Switch_15
+  108. Other Provider Identifier_1
+  109. Other Provider Identifier Type Code_1
+  110. Other Provider Identifier State_1
+  111. Other Provider Identifier Issuer_1
+  112. Other Provider Identifier_2
+  113. Other Provider Identifier Type Code_2
+  114. Other Provider Identifier State_2
+  115. Other Provider Identifier Issuer_2
+  116. Other Provider Identifier_3
+  117. Other Provider Identifier Type Code_3
+  118. Other Provider Identifier State_3
+  119. Other Provider Identifier Issuer_3
+  120. Other Provider Identifier_4
+  121. Other Provider Identifier Type Code_4
+  122. Other Provider Identifier State_4
+  123. Other Provider Identifier Issuer_4
+  124. Other Provider Identifier_5
+  125. Other Provider Identifier Type Code_5
+  126. Other Provider Identifier State_5
+  127. Other Provider Identifier Issuer_5
+  128. Other Provider Identifier_6
+  129. Other Provider Identifier Type Code_6
+  130. Other Provider Identifier State_6
+  131. Other Provider Identifier Issuer_6
+  132. Other Provider Identifier_7
+  133. Other Provider Identifier Type Code_7
+  134. Other Provider Identifier State_7
+  135. Other Provider Identifier Issuer_7
+  136. Other Provider Identifier_8
+  137. Other Provider Identifier Type Code_8
+  138. Other Provider Identifier State_8
+  139. Other Provider Identifier Issuer_8
+  140. Other Provider Identifier_9
+  141. Other Provider Identifier Type Code_9
+  142. Other Provider Identifier State_9
+  143. Other Provider Identifier Issuer_9
+  144. Other Provider Identifier_10
+  145. Other Provider Identifier Type Code_10
+  146. Other Provider Identifier State_10
+  147. Other Provider Identifier Issuer_10
+  148. Other Provider Identifier_11
+  149. Other Provider Identifier Type Code_11
+  150. Other Provider Identifier State_11
+  151. Other Provider Identifier Issuer_11
+  152. Other Provider Identifier_12
+  153. Other Provider Identifier Type Code_12
+  154. Other Provider Identifier State_12
+  155. Other Provider Identifier Issuer_12
+  156. Other Provider Identifier_13
+  157. Other Provider Identifier Type Code_13
+  158. Other Provider Identifier State_13
+  159. Other Provider Identifier Issuer_13
+  160. Other Provider Identifier_14
+  161. Other Provider Identifier Type Code_14
+  162. Other Provider Identifier State_14
+  163. Other Provider Identifier Issuer_14
+  164. Other Provider Identifier_15
+  165. Other Provider Identifier Type Code_15
+  166. Other Provider Identifier State_15
+  167. Other Provider Identifier Issuer_15
+  168. Other Provider Identifier_16
+  169. Other Provider Identifier Type Code_16
+  170. Other Provider Identifier State_16
+  171. Other Provider Identifier Issuer_16
+  172. Other Provider Identifier_17
+  173. Other Provider Identifier Type Code_17
+  174. Other Provider Identifier State_17
+  175. Other Provider Identifier Issuer_17
+  176. Other Provider Identifier_18
+  177. Other Provider Identifier Type Code_18
+  178. Other Provider Identifier State_18
+  179. Other Provider Identifier Issuer_18
+  180. Other Provider Identifier_19
+  181. Other Provider Identifier Type Code_19
+  182. Other Provider Identifier State_19
+  183. Other Provider Identifier Issuer_19
+  184. Other Provider Identifier_20
+  185. Other Provider Identifier Type Code_20
+  186. Other Provider Identifier State_20
+  187. Other Provider Identifier Issuer_20
+  188. Other Provider Identifier_21
+  189. Other Provider Identifier Type Code_21
+  190. Other Provider Identifier State_21
+  191. Other Provider Identifier Issuer_21
+  192. Other Provider Identifier_22
+  193. Other Provider Identifier Type Code_22
+  194. Other Provider Identifier State_22
+  195. Other Provider Identifier Issuer_22
+  196. Other Provider Identifier_23
+  197. Other Provider Identifier Type Code_23
+  198. Other Provider Identifier State_23
+  199. Other Provider Identifier Issuer_23
+  200. Other Provider Identifier_24
+  201. Other Provider Identifier Type Code_24
+  202. Other Provider Identifier State_24
+  203. Other Provider Identifier Issuer_24
+  204. Other Provider Identifier_25
+  205. Other Provider Identifier Type Code_25
+  206. Other Provider Identifier State_25
+  207. Other Provider Identifier Issuer_25
+  208. Other Provider Identifier_26
+  209. Other Provider Identifier Type Code_26
+  210. Other Provider Identifier State_26
+  211. Other Provider Identifier Issuer_26
+  212. Other Provider Identifier_27
+  213. Other Provider Identifier Type Code_27
+  214. Other Provider Identifier State_27
+  215. Other Provider Identifier Issuer_27
+  216. Other Provider Identifier_28
+  217. Other Provider Identifier Type Code_28
+  218. Other Provider Identifier State_28
+  219. Other Provider Identifier Issuer_28
+  220. Other Provider Identifier_29
+  221. Other Provider Identifier Type Code_29
+  222. Other Provider Identifier State_29
+  223. Other Provider Identifier Issuer_29
+  224. Other Provider Identifier_30
+  225. Other Provider Identifier Type Code_30
+  226. Other Provider Identifier State_30
+  227. Other Provider Identifier Issuer_30
+  228. Other Provider Identifier_31
+  229. Other Provider Identifier Type Code_31
+  230. Other Provider Identifier State_31
+  231. Other Provider Identifier Issuer_31
+  232. Other Provider Identifier_32
+  233. Other Provider Identifier Type Code_32
+  234. Other Provider Identifier State_32
+  235. Other Provider Identifier Issuer_32
+  236. Other Provider Identifier_33
+  237. Other Provider Identifier Type Code_33
+  238. Other Provider Identifier State_33
+  239. Other Provider Identifier Issuer_33
+  240. Other Provider Identifier_34
+  241. Other Provider Identifier Type Code_34
+  242. Other Provider Identifier State_34
+  243. Other Provider Identifier Issuer_34
+  244. Other Provider Identifier_35
+  245. Other Provider Identifier Type Code_35
+  246. Other Provider Identifier State_35
+  247. Other Provider Identifier Issuer_35
+  248. Other Provider Identifier_36
+  249. Other Provider Identifier Type Code_36
+  250. Other Provider Identifier State_36
+  251. Other Provider Identifier Issuer_36
+  252. Other Provider Identifier_37
+  253. Other Provider Identifier Type Code_37
+  254. Other Provider Identifier State_37
+  255. Other Provider Identifier Issuer_37
+  256. Other Provider Identifier_38
+  257. Other Provider Identifier Type Code_38
+  258. Other Provider Identifier State_38
+  259. Other Provider Identifier Issuer_38
+  260. Other Provider Identifier_39
+  261. Other Provider Identifier Type Code_39
+  262. Other Provider Identifier State_39
+  263. Other Provider Identifier Issuer_39
+  264. Other Provider Identifier_40
+  265. Other Provider Identifier Type Code_40
+  266. Other Provider Identifier State_40
+  267. Other Provider Identifier Issuer_40
+  268. Other Provider Identifier_41
+  269. Other Provider Identifier Type Code_41
+  270. Other Provider Identifier State_41
+  271. Other Provider Identifier Issuer_41
+  272. Other Provider Identifier_42
+  273. Other Provider Identifier Type Code_42
+  274. Other Provider Identifier State_42
+  275. Other Provider Identifier Issuer_42
+  276. Other Provider Identifier_43
+  277. Other Provider Identifier Type Code_43
+  278. Other Provider Identifier State_43
+  279. Other Provider Identifier Issuer_43
+  280. Other Provider Identifier_44
+  281. Other Provider Identifier Type Code_44
+  282. Other Provider Identifier State_44
+  283. Other Provider Identifier Issuer_44
+  284. Other Provider Identifier_45
+  285. Other Provider Identifier Type Code_45
+  286. Other Provider Identifier State_45
+  287. Other Provider Identifier Issuer_45
+  288. Other Provider Identifier_46
+  289. Other Provider Identifier Type Code_46
+  290. Other Provider Identifier State_46
+  291. Other Provider Identifier Issuer_46
+  292. Other Provider Identifier_47
+  293. Other Provider Identifier Type Code_47
+  294. Other Provider Identifier State_47
+  295. Other Provider Identifier Issuer_47
+  296. Other Provider Identifier_48
+  297. Other Provider Identifier Type Code_48
+  298. Other Provider Identifier State_48
+  299. Other Provider Identifier Issuer_48
+  300. Other Provider Identifier_49
+  301. Other Provider Identifier Type Code_49
+  302. Other Provider Identifier State_49
+  303. Other Provider Identifier Issuer_49
+  304. Other Provider Identifier_50
+  305. Other Provider Identifier Type Code_50
+  306. Other Provider Identifier State_50
+  307. Other Provider Identifier Issuer_50
+  308. Is Sole Proprietor
+  309. Is Organization Subpart
+  310. Parent Organization LBN
+  311. Parent Organization TIN
+  312. Authorized Official Name Prefix Text
+  313. Authorized Official Name Suffix Text
+  314. Authorized Official Credential Text
+  315. Healthcare Provider Taxonomy Group_1
+  316. Healthcare Provider Taxonomy Group_2
+  317. Healthcare Provider Taxonomy Group_3
+  318. Healthcare Provider Taxonomy Group_4
+  319. Healthcare Provider Taxonomy Group_5
+  320. Healthcare Provider Taxonomy Group_6
+  321. Healthcare Provider Taxonomy Group_7
+  322. Healthcare Provider Taxonomy Group_8
+  323. Healthcare Provider Taxonomy Group_9
+  324. Healthcare Provider Taxonomy Group_10
+  325. Healthcare Provider Taxonomy Group_11
+  326. Healthcare Provider Taxonomy Group_12
+  327. Healthcare Provider Taxonomy Group_13
+  328. Healthcare Provider Taxonomy Group_14
+  329. Healthcare Provider Taxonomy Group_15
+  330. Certification Date
+First data row available: YES
+First data row printed: NO (record-level privacy protection)
+
+====================================================================================================
+NPPES — DOCUMENTATION MEMBERS
+====================================================================================================
+Documentation files:
+
+====================================================================================================
+POSTGRESQL — DAILYMED AND NPPES TABLE INVENTORY
+====================================================================================================
+Database version: PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit
+
+-------------------------------------------------------------------------------------
+TABLE: public.dailymed_labels
+Exact row count: 303
+Column count: 8
+   1. set_id | character varying | nullable=NO
+   2. document_id | character varying | nullable=YES
+   3. title | text | nullable=YES
+   4. published_date | date | nullable=YES
+   5. manufacturer | text | nullable=YES
+   6. category | character varying | nullable=YES
+   7. source_filename | text | nullable=YES
+   8. loaded_at | timestamp with time zone | nullable=NO
+
+-------------------------------------------------------------------------------------
+TABLE: public.dailymed_label_products
+Exact row count: 426
+Column count: 4
+   1. label_product_id | bigint | nullable=NO
+   2. set_id | character varying | nullable=NO
+   3. product_id | bigint | nullable=NO
+   4. ndc | character varying | nullable=YES
+
+-------------------------------------------------------------------------------------
+TABLE: public.drug_ingredients
+Exact row count: 218,460
+Column count: 4
+   1. ingredient_id | bigint | nullable=NO
+   2. product_id | bigint | nullable=NO
+   3. ingredient_name | text | nullable=NO
+   4. strength | text | nullable=YES
+
+-------------------------------------------------------------------------------------
+TABLE: public.nppes_providers
+Exact row count: 112,753
+Column count: 22
+   1. provider_id | bigint | nullable=NO
+   2. npi | character varying | nullable=NO
+   3. entity_type | text | nullable=YES
+   4. organization_name | text | nullable=YES
+   5. last_name | text | nullable=YES
+   6. first_name | text | nullable=YES
+   7. middle_name | text | nullable=YES
+   8. credential | text | nullable=YES
+   9. address_line_1 | text | nullable=YES
+  10. address_line_2 | text | nullable=YES
+  11. city | text | nullable=YES
+  12. state | text | nullable=YES
+  13. postal_code | character varying | nullable=YES
+  14. country_code | text | nullable=YES
+  15. telephone | character varying | nullable=YES
+  16. taxonomy_code | character varying | nullable=YES
+  17. is_primary_taxonomy | boolean | nullable=YES
+  18. deactivation_date | date | nullable=YES
+  19. reactivation_date | date | nullable=YES
+  20. last_update_date | date | nullable=YES
+  21. created_at | timestamp with time zone | nullable=NO
+  22. updated_at | timestamp with time zone | nullable=NO
+
+-------------------------------------------------------------------------------------
+TABLE: public.nppes_provider_taxonomies
+Exact row count: 187,237
+Column count: 5
+   1. taxonomy_id | bigint | nullable=NO
+   2. npi | character varying | nullable=NO
+   3. taxonomy_code | character varying | nullable=NO
+   4. is_primary_taxonomy | boolean | nullable=NO
+   5. created_at | timestamp with time zone | nullable=NO
+
+====================================================================================================
+EXISTING ETL — STATIC SOURCE INSPECTION
+====================================================================================================
+
+-------------------------------------------------------------------------------------
+src\etl\dailymed\extract.py
+Functions:
+  L21: extract_dailymed_files()
+SQL table targets:
+  L25: sql_update -> archive
+ON CONFLICT lines:
+
+-------------------------------------------------------------------------------------
+src\etl\dailymed\transform.py
+Functions:
+  L16: local_name()
+  L21: direct_child()
+  L29: element_text()
+  L38: descendant_text()
+  L48: extract_ndcs()
+  L65: extract_ingredients()
+  L140: transform_spl_xml()
+  L203: transform_dailymed_files()
+SQL table targets:
+  No direct SQL table target found by static pattern scan.
+ON CONFLICT lines:
+
+-------------------------------------------------------------------------------------
+src\etl\dailymed\load.py
+Functions:
+  L38: normalize_ndc_candidates()
+  L79: parse_published_date()
+  L91: load_dailymed_data()
+SQL table targets:
+  L178: sql_update -> DailyMed
+  L180: sql_insert -> dailymed_labels
+  L199: sql_update -> SET
+  L259: sql_insert -> dailymed_label_products
+  L270: sql_update -> SET
+  L294: sql_update -> FDA
+  L301: sql_update -> products
+  L340: sql_insert -> drug_ingredients
+ON CONFLICT lines:
+  L198
+  L269
+  L350
+
+-------------------------------------------------------------------------------------
+src\etl\nppes\extract.py
+Functions:
+  L28: validate_nppes_archive()
+  L56: download_nppes_file()
+  L117: extract_nppes_files()
+SQL table targets:
+  No direct SQL table target found by static pattern scan.
+ON CONFLICT lines:
+
+-------------------------------------------------------------------------------------
+src\etl\nppes\transform.py
+Functions:
+  L64: find_csv_in_zip()
+  L81: clean_text()
+  L89: parse_date()
+  L102: get_taxonomy_columns()
+  L134: transform_nppes_data()
+SQL table targets:
+  L54: sql_update -> Date
+ON CONFLICT lines:
+
+-------------------------------------------------------------------------------------
+src\etl\nppes\load.py
+Functions:
+  L115: batched()
+  L120: create_nppes_tables()
+  L125: load_nppes_batch()
+  L160: load_nppes_data()
+SQL table targets:
+  L62: sql_insert -> nppes_providers
+  L79: sql_update -> SET
+  L103: sql_insert -> nppes_provider_taxonomies
+  L110: sql_update -> SET
+ON CONFLICT lines:
+  L78
+  L109
+
+====================================================================================================
+SOURCE-TO-DATABASE INVENTORY SUMMARY
+====================================================================================================
+DAILYMED
+  Archive found: True
+  XML members: 0
+  Database labels: 303
+  Database label-product links: 426
+
+CMS NPPES
+  Archive found: True
+  CSV members: 8
+  Database providers: 112753
+  Database provider taxonomies: 187237
+
+====================================================================================================
+LIMITATIONS AND NEXT VALIDATION ITEMS
+====================================================================================================
+1. ZIP integrity and SHA-256 are archive-level checks; they do not prove semantic correctness.
+2. DailyMed XML inspection samples document structure; it does not fully profile every SPL document.
+3. NPPES CSV inspection reads headers and one row only; it does not scan the complete dissemination dataset.
+4. PostgreSQL row counts and column definitions are exact for the inspected tables.
+5. ETL inspection is static; no ETL jobs are executed.
+6. Source-to-database record-level reconciliation remains a separate validation task.
+
+====================================================================================================
+EXECUTION SAFETY
+====================================================================================================
+Archive extraction: NO
+NPPES full CSV loading: NO
+Database transaction: READ ONLY
+ETL executed: NO
+Database modified: NO
+Source archives modified: NO
+ETL source files modified: NO

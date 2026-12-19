@@ -1,0 +1,13 @@
+table,row_count,column_count,total_null_values,status
+dailymed_label_products,426,4,0,POPULATED
+dailymed_labels,303,8,19,POPULATED
+drug_ingredients,218460,4,0,POPULATED
+inventory_movements,0,9,0,EMPTY
+nppes_provider_taxonomies,187237,5,0,POPULATED
+nppes_providers,112753,22,778289,POPULATED
+product_packages,257248,6,37199,POPULATED
+products,136485,19,352875,POPULATED
+sale_items,0,7,0,EMPTY
+sales,0,7,0,EMPTY
+stock_lots,0,10,0,EMPTY
+suppliers,0,8,0,EMPTY

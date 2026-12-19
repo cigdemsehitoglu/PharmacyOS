@@ -1,0 +1,2 @@
+notebook,signoff_status,missing_required_files,empty_required_files,empty_figure_files,data_quality_checks_requiring_review,figure_count,signoff_timestamp,interpretation
+10_cross_dataset_analysis.ipynb,PASS,0,0,0,0,8,2026-12-14T17:34:14,Automated file and invariant checks only; manual analytical review is still required.

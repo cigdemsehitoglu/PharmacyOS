@@ -1,0 +1,5 @@
+relationship,suitable_analysis,validation_requirement
+Product - Ingredient,Ingredient composition and product ingredient counts,Check missing and duplicate associations
+Product - Package,Package availability and package-level product analysis,Check package identifier uniqueness and product references
+Product - DailyMed Label,Label availability and product-label coverage,Check label-product links and label version coverage
+Provider - Taxonomy,Provider classification and taxonomy distribution,Check primary taxonomy flags and NPI references

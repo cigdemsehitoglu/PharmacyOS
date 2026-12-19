@@ -1,0 +1,5 @@
+check,status
+cell_31_present,PASS
+unmatched_label_links,PASS
+unmatched_product_links,PASS
+missing_product_ids_separated,PASS

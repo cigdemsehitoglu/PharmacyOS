@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "id": "49152f23-715f-464f-b550-cb2ac22bfe91",
+  "name": "pharmacyos_fda_source_result_v1_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "87300603-8e04-4eb8-ad7b-3828219f15bc",
+      "name": "pharmacyos_fda_source_result_v1_validation"
+    }
+  ]
+}

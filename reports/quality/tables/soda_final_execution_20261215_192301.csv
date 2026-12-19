@@ -1,0 +1,8 @@
+contract,verification,exit_code,checks_passed,checks_failed
+dailymed_label_products.yml,PASS,0,,
+dailymed_labels.yml,PASS,0,,
+drug_ingredients.yml,PASS,0,,
+nppes_provider_taxonomies.yml,PASS,0,,
+nppes_providers.yml,PASS,0,,
+product_packages.yml,PASS,0,,
+products.yml,PASS,0,,

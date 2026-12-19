@@ -1,0 +1,14 @@
+child_table,parent_table,checked_rows,orphan_rows,status,relationship
+dailymed_label_products,products,426,0,PASS,dailymed_label_products -> products
+dailymed_label_products,dailymed_labels,426,0,PASS,dailymed_label_products -> dailymed_labels
+drug_ingredients,products,218460,0,PASS,drug_ingredients -> products
+inventory_movements,stock_lots,0,0,PASS,inventory_movements -> stock_lots
+inventory_movements,products,0,0,PASS,inventory_movements -> products
+inventory_movements,sales,0,0,PASS,inventory_movements -> sales
+nppes_provider_taxonomies,nppes_providers,187237,0,PASS,nppes_provider_taxonomies -> nppes_providers
+product_packages,products,257248,0,PASS,product_packages -> products
+sale_items,stock_lots,0,0,PASS,sale_items -> stock_lots
+sale_items,products,0,0,PASS,sale_items -> products
+sale_items,sales,0,0,PASS,sale_items -> sales
+stock_lots,products,0,0,PASS,stock_lots -> products
+stock_lots,suppliers,0,0,PASS,stock_lots -> suppliers

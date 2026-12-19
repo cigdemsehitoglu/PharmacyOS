@@ -1,0 +1,22 @@
+table_name,row_count,table_group,snapshot_date
+products,136485,Reference / source data,2026-12-16
+product_packages,257248,Reference / source data,2026-12-16
+drug_ingredients,218302,Reference / source data,2026-12-16
+dailymed_labels,303,Reference / source data,2026-12-16
+dailymed_label_products,426,Reference / source data,2026-12-16
+nppes_providers,112753,Reference / source data,2026-12-16
+nppes_provider_taxonomies,187237,Reference / source data,2026-12-16
+rxnorm_concepts,83087,Reference / source data,2026-12-16
+rxnorm_atoms,248232,Reference / source data,2026-12-16
+rxnorm_attributes,3391528,Reference / source data,2026-12-16
+rxnorm_relationships,2600961,Reference / source data,2026-12-16
+rxnorm_ndc_crosswalk,444348,Reference / source data,2026-12-16
+rxnorm_fda_package_crosswalk,336580,Reference / source data,2026-12-16
+rxclass_classes,22667,Reference / source data,2026-12-16
+rxclass_memberships,327,Reference / source data,2026-12-16
+rxclass_source_versions,10,Reference / source data,2026-12-16
+suppliers,0,Operational - empty in baseline,2026-12-16
+sales,0,Operational - empty in baseline,2026-12-16
+sale_items,0,Operational - empty in baseline,2026-12-16
+stock_lots,0,Operational - empty in baseline,2026-12-16
+inventory_movements,0,Operational - empty in baseline,2026-12-16

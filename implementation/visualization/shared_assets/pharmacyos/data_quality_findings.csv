@@ -1,0 +1,9 @@
+finding_id,source,finding_name,observed_value,unit,status,note
+FDA-003,FDA NDC,Database-only ingredient keys retained for review,158,ingredient keys,REVIEW,Retained for review; not silently discarded.
+FDA-005-A,FDA NDC,Duplicate NDC groups,1902,groups,REVIEW,Duplicate NDC groups identified during reconciliation.
+FDA-005-B,FDA NDC,Excess duplicate NDC rows,2436,rows,REVIEW,Excess rows associated with duplicate NDC groups.
+DM-003-A,DailyMed SPL,Labels without FDA snapshot match,6,labels,REVIEW,Six labels contain 14 unmatched NDC occurrences.
+DM-003-B,DailyMed SPL,NDC occurrences without FDA snapshot match,14,occurrences,REVIEW,Associated with the six unmatched DailyMed labels.
+DM-006,DailyMed SPL,Missing label titles,19,labels,REVIEW,Missing titles retained as a documented review finding.
+DAILYMED-NDC-EXACT,DailyMed SPL,Exact NDC links,426,links,PASS,426 of 426 label-product links have exact NDC matches.
+NPPES-PRIMARY-MISMATCH,CMS NPPES,Primary taxonomy mismatches,0,mismatches,PASS,Mismatch count is zero after the transformation correction.

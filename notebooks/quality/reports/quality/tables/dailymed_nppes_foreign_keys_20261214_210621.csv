@@ -1,0 +1,4 @@
+child_table,parent_table,child_columns,parent_columns,checked_rows,orphan_rows,status
+dailymed_label_products,products,product_id,product_id,426,0,PASS
+dailymed_label_products,dailymed_labels,set_id,set_id,426,0,PASS
+nppes_provider_taxonomies,nppes_providers,npi,npi,187237,0,PASS

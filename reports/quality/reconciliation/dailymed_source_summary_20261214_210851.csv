@@ -1,0 +1,2 @@
+database_labels,source_xml_documents_scanned,database_labels_found_in_archive,labels_not_found_in_archive,title_matches,database_titles_missing,title_differences,ndc_matches,ndc_differences,unlinked_labels,xml_parse_errors,archive
+303,0,0,303,0,0,0,0,0,6,0,data\raw\dailymed\dm_spl_daily_update_12112026.zip

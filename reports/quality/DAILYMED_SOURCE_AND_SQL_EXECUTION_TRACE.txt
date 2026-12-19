@@ -1,0 +1,3684 @@
+SOURCE FILE AND SQL EXECUTION TRACE
+====================================================================================================
+PART 1: SOURCE FILE
+PYTHON OR SQL SOURCE FILE: src\etl\dailymed\load.py
+TOTAL SOURCE LINES: 386
+EXPLICIT SQL DML STATEMENTS: 3
+DATAFRAME OR BULK WRITE CALLS: 0
+GENERIC EXECUTE CALLS: 6
+==============================================================================================================
+
+EXPLICIT SQL DML
+
+--- LINES 168-202 ---
+00168:                 {"ndcs": list(all_candidates)},
+00169:             )
+00170:
+00171:             product_rows = result.mappings().all()
+00172:
+00173:         products_by_ndc = {
+00174:             row["ndc"]: row["product_id"]
+00175:             for row in product_rows
+00176:         }
+00177:
+00178:         # Insert or update DailyMed label metadata.
+00179:         label_sql = text("""
+00180:             INSERT INTO dailymed_labels (
+00181:                 set_id,
+00182:                 document_id,
+00183:                 title,
+00184:                 published_date,
+00185:                 manufacturer,
+00186:                 category,
+00187:                 source_filename
+00188:             )
+00189:             VALUES (
+00190:                 :set_id,
+00191:                 :document_id,
+00192:                 :title,
+00193:                 :published_date,
+00194:                 :manufacturer,
+00195:                 :category,
+00196:                 :source_filename
+00197:             )
+00198:             ON CONFLICT (set_id)
+00199:             DO UPDATE SET
+00200:                 document_id = EXCLUDED.document_id,
+00201:                 title = EXCLUDED.title,
+00202:                 published_date = EXCLUDED.published_date,
+
+--- LINES 247-281 ---
+00247:             if matched_product_id is None:
+00248:                 unmatched.add(ndc)
+00249:                 continue
+00250:
+00251:             mapped_pairs.add((
+00252:                 set_id,
+00253:                 matched_product_id,
+00254:                 matched_ndc,
+00255:             ))
+00256:
+00257:         # Save label-to-product relationships.
+00258:         crosswalk_sql = text("""
+00259:             INSERT INTO dailymed_label_products (
+00260:                 set_id,
+00261:                 product_id,
+00262:                 ndc
+00263:             )
+00264:             VALUES (
+00265:                 :set_id,
+00266:                 :product_id,
+00267:                 :ndc
+00268:             )
+00269:             ON CONFLICT (set_id, product_id)
+00270:             DO UPDATE SET ndc = EXCLUDED.ndc
+00271:         """)
+00272:
+00273:         crosswalk_records = [
+00274:             {
+00275:                 "set_id": set_id,
+00276:                 "product_id": product_id,
+00277:                 "ndc": ndc,
+00278:             }
+00279:             for set_id, product_id, ndc in mapped_pairs
+00280:         ]
+00281:
+
+--- LINES 328-362 ---
+00328:
+00329:             if not set_id or not name:
+00330:                 continue
+00331:
+00332:             for product_id in products_by_set.get(set_id, set()):
+00333:                 ingredient_records.add((
+00334:                     product_id,
+00335:                     name.strip(),
+00336:                     strength.strip(),
+00337:                 ))
+00338:
+00339:         ingredient_sql = text("""
+00340:             INSERT INTO drug_ingredients (
+00341:                 product_id,
+00342:                 ingredient_name,
+00343:                 strength
+00344:             )
+00345:             VALUES (
+00346:                 :product_id,
+00347:                 :ingredient_name,
+00348:                 :strength
+00349:             )
+00350:             ON CONFLICT (
+00351:                 product_id,
+00352:                 ingredient_name,
+00353:                 strength
+00354:             )
+00355:             DO NOTHING
+00356:         """)
+00357:
+00358:         ingredient_payload = [
+00359:             {
+00360:                 "product_id": product_id,
+00361:                 "ingredient_name": name,
+00362:                 "strength": strength,
+
+GENERIC EXECUTE CALLS
+
+--- LINES 144-184 ---
+00144:             continue
+00145:
+00146:         candidates = normalize_ndc_candidates(ndc)
+00147:
+00148:         candidate_map[(set_id, ndc)] = candidates
+00149:         all_candidates.update(candidates)
+00150:
+00151:     with get_transaction() as connection:
+00152:
+00153:         # Create DailyMed-specific tables.
+00154:         for statement in CREATE_DAILYMED_TABLES.split(";"):
+00155:             if statement.strip():
+00156:                 connection.execute(text(statement))
+00157:
+00158:         # Retrieve matching FDA products.
+00159:         product_rows = []
+00160:
+00161:         if all_candidates:
+00162:             result = connection.execute(
+00163:                 text("""
+00164:                     SELECT product_id, ndc
+00165:                     FROM products
+00166:                     WHERE ndc = ANY(CAST(:ndcs AS varchar[]))
+00167:                 """),
+00168:                 {"ndcs": list(all_candidates)},
+00169:             )
+00170:
+00171:             product_rows = result.mappings().all()
+00172:
+00173:         products_by_ndc = {
+00174:             row["ndc"]: row["product_id"]
+00175:             for row in product_rows
+00176:         }
+00177:
+00178:         # Insert or update DailyMed label metadata.
+00179:         label_sql = text("""
+00180:             INSERT INTO dailymed_labels (
+00181:                 set_id,
+00182:                 document_id,
+00183:                 title,
+00184:                 published_date,
+
+--- LINES 216-250 ---
+00216:                 "set_id": row["set_id"],
+00217:                 "document_id": row.get("document_id"),
+00218:                 "title": row.get("title"),
+00219:                 "published_date": parse_published_date(
+00220:                     row.get("published_date")
+00221:                 ),
+00222:                 "manufacturer": row.get("manufacturer"),
+00223:                 "category": row.get("category"),
+00224:                 "source_filename": row.get("source_filename"),
+00225:             })
+00226:
+00227:         if label_records:
+00228:             connection.execute(label_sql, label_records)
+00229:
+00230:         stats["labels_loaded"] = len(label_records)
+00231:
+00232:         # Match DailyMed NDCs to FDA products.
+00233:         mapped_pairs = set()
+00234:         unmatched = set()
+00235:
+00236:         for (set_id, ndc), candidates in candidate_map.items():
+00237:
+00238:             matched_product_id = None
+00239:             matched_ndc = None
+00240:
+00241:             for candidate in candidates:
+00242:                 if candidate in products_by_ndc:
+00243:                     matched_product_id = products_by_ndc[candidate]
+00244:                     matched_ndc = candidate
+00245:                     break
+00246:
+00247:             if matched_product_id is None:
+00248:                 unmatched.add(ndc)
+00249:                 continue
+00250:
+
+--- LINES 271-330 ---
+00271:         """)
+00272:
+00273:         crosswalk_records = [
+00274:             {
+00275:                 "set_id": set_id,
+00276:                 "product_id": product_id,
+00277:                 "ndc": ndc,
+00278:             }
+00279:             for set_id, product_id, ndc in mapped_pairs
+00280:         ]
+00281:
+00282:         if crosswalk_records:
+00283:             connection.execute(
+00284:                 crosswalk_sql,
+00285:                 crosswalk_records,
+00286:             )
+00287:
+00288:         stats["crosswalks_loaded"] = len(crosswalk_records)
+00289:         stats["products_matched"] = len({
+00290:             product_id
+00291:             for _, product_id, _ in mapped_pairs
+00292:         })
+00293:
+00294:         # Update FDA product SPL references.
+00295:         product_spl_map = {}
+00296:
+00297:         for set_id, product_id, _ in mapped_pairs:
+00298:             product_spl_map[product_id] = set_id
+00299:
+00300:         update_spl_sql = text("""
+00301:             UPDATE products
+00302:             SET spl_id = :set_id
+00303:             WHERE product_id = :product_id
+00304:               AND (spl_id IS NULL OR spl_id = :set_id)
+00305:         """)
+00306:
+00307:         for product_id, set_id in product_spl_map.items():
+00308:             connection.execute(
+00309:                 update_spl_sql,
+00310:                 {
+00311:                     "product_id": product_id,
+00312:                     "set_id": set_id,
+00313:                 },
+00314:             )
+00315:
+00316:         # Map active ingredients to matched FDA products.
+00317:         products_by_set = {}
+00318:
+00319:         for set_id, product_id, _ in mapped_pairs:
+00320:             products_by_set.setdefault(set_id, set()).add(product_id)
+00321:
+00322:         ingredient_records = set()
+00323:
+00324:         for ingredient in ingredients:
+00325:             set_id = ingredient.get("set_id")
+00326:             name = ingredient.get("ingredient_name")
+00327:             strength = ingredient.get("strength") or ""
+00328:
+00329:             if not set_id or not name:
+00330:                 continue
+
+--- LINES 356-386 ---
+00356:         """)
+00357:
+00358:         ingredient_payload = [
+00359:             {
+00360:                 "product_id": product_id,
+00361:                 "ingredient_name": name,
+00362:                 "strength": strength,
+00363:             }
+00364:             for product_id, name, strength in ingredient_records
+00365:         ]
+00366:
+00367:         if ingredient_payload:
+00368:             result = connection.execute(
+00369:                 ingredient_sql,
+00370:                 ingredient_payload,
+00371:             )
+00372:             stats["ingredients_loaded"] = max(result.rowcount, 0)
+00373:
+00374:         stats["unmatched_ndcs"] = len(unmatched)
+00375:         stats["unmatched_details"] = sorted(unmatched)[:50]
+00376:
+00377:     logger.info("DailyMed load completed: %s", stats)
+00378:
+00379:     return stats
+00380:
+00381:
+00382: if __name__ == "__main__":
+00383:     print(
+00384:         "DailyMed loader module ready. "
+00385:         "Run it through the ETL pipeline."
+00386:     )
+
+RELATIONSHIP AND SOURCE MAPPING
+
+--- LINES 3-60 ---
+00003: # Load DailyMed SPL data into PostgreSQL
+00004:
+00005: from datetime import datetime
+00006: from sqlalchemy import text
+00007:
+00008: from src.etl.common.database import get_transaction
+00009: from src.etl.common.logging_config import setup_logger
+00010:
+00011: logger = setup_logger("dailymed_loader")
+00012:
+00013:
+00014: CREATE_DAILYMED_TABLES = """
+00015: CREATE TABLE IF NOT EXISTS dailymed_labels (
+00016:     set_id VARCHAR(100) PRIMARY KEY,
+00017:     document_id VARCHAR(100),
+00018:     title TEXT,
+00019:     published_date DATE,
+00020:     manufacturer TEXT,
+00021:     category VARCHAR(50),
+00022:     source_filename TEXT,
+00023:     loaded_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+00024: );
+00025:
+00026: CREATE TABLE IF NOT EXISTS dailymed_label_products (
+00027:     label_product_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+00028:     set_id VARCHAR(100) NOT NULL
+00029:         REFERENCES dailymed_labels(set_id) ON DELETE CASCADE,
+00030:     product_id BIGINT NOT NULL
+00031:         REFERENCES products(product_id) ON DELETE CASCADE,
+00032:     ndc VARCHAR(20),
+00033:     UNIQUE (set_id, product_id)
+00034: );
+00035: """
+00036:
+00037:
+00038: def normalize_ndc_candidates(ndc):
+00039:     """
+00040:     Return possible FDA product NDC formats.
+00041:
+00042:     DailyMed may provide product-level or package-level NDC.
+00043:     For package NDC, use the first two segments.
+00044:     """
+00045:
+00046:     if not ndc:
+00047:         return []
+00048:
+00049:     parts = str(ndc).strip().split("-")
+00050:
+00051:     if len(parts) >= 2:
+00052:         labeler = parts[0]
+00053:         product = parts[1]
+00054:
+00055:         candidates = [
+00056:             f"{labeler}-{product}"
+00057:         ]
+00058:
+00059:         # FDA may store a 3-digit product segment
+00060:         # as a 4-digit segment with a leading zero.
+
+--- LINES 128-354 ---
+00128:         "rejected_received": len(transformed_data["rejected"]),
+00129:     }
+00130:
+00131:     if not labels:
+00132:         logger.warning("No DailyMed labels to load.")
+00133:         return stats
+00134:
+00135:     # Build NDC candidates and collect all possible FDA product NDCs.
+00136:     candidate_map = {}
+00137:     all_candidates = set()
+00138:
+00139:     for row in ndc_crosswalk:
+00140:         set_id = row.get("set_id")
+00141:         ndc = row.get("ndc")
+00142:
+00143:         if not set_id or not ndc:
+00144:             continue
+00145:
+00146:         candidates = normalize_ndc_candidates(ndc)
+00147:
+00148:         candidate_map[(set_id, ndc)] = candidates
+00149:         all_candidates.update(candidates)
+00150:
+00151:     with get_transaction() as connection:
+00152:
+00153:         # Create DailyMed-specific tables.
+00154:         for statement in CREATE_DAILYMED_TABLES.split(";"):
+00155:             if statement.strip():
+00156:                 connection.execute(text(statement))
+00157:
+00158:         # Retrieve matching FDA products.
+00159:         product_rows = []
+00160:
+00161:         if all_candidates:
+00162:             result = connection.execute(
+00163:                 text("""
+00164:                     SELECT product_id, ndc
+00165:                     FROM products
+00166:                     WHERE ndc = ANY(CAST(:ndcs AS varchar[]))
+00167:                 """),
+00168:                 {"ndcs": list(all_candidates)},
+00169:             )
+00170:
+00171:             product_rows = result.mappings().all()
+00172:
+00173:         products_by_ndc = {
+00174:             row["ndc"]: row["product_id"]
+00175:             for row in product_rows
+00176:         }
+00177:
+00178:         # Insert or update DailyMed label metadata.
+00179:         label_sql = text("""
+00180:             INSERT INTO dailymed_labels (
+00181:                 set_id,
+00182:                 document_id,
+00183:                 title,
+00184:                 published_date,
+00185:                 manufacturer,
+00186:                 category,
+00187:                 source_filename
+00188:             )
+00189:             VALUES (
+00190:                 :set_id,
+00191:                 :document_id,
+00192:                 :title,
+00193:                 :published_date,
+00194:                 :manufacturer,
+00195:                 :category,
+00196:                 :source_filename
+00197:             )
+00198:             ON CONFLICT (set_id)
+00199:             DO UPDATE SET
+00200:                 document_id = EXCLUDED.document_id,
+00201:                 title = EXCLUDED.title,
+00202:                 published_date = EXCLUDED.published_date,
+00203:                 manufacturer = EXCLUDED.manufacturer,
+00204:                 category = EXCLUDED.category,
+00205:                 source_filename = EXCLUDED.source_filename,
+00206:                 loaded_at = CURRENT_TIMESTAMP
+00207:         """)
+00208:
+00209:         label_records = []
+00210:
+00211:         for row in labels:
+00212:             if not row.get("set_id"):
+00213:                 continue
+00214:
+00215:             label_records.append({
+00216:                 "set_id": row["set_id"],
+00217:                 "document_id": row.get("document_id"),
+00218:                 "title": row.get("title"),
+00219:                 "published_date": parse_published_date(
+00220:                     row.get("published_date")
+00221:                 ),
+00222:                 "manufacturer": row.get("manufacturer"),
+00223:                 "category": row.get("category"),
+00224:                 "source_filename": row.get("source_filename"),
+00225:             })
+00226:
+00227:         if label_records:
+00228:             connection.execute(label_sql, label_records)
+00229:
+00230:         stats["labels_loaded"] = len(label_records)
+00231:
+00232:         # Match DailyMed NDCs to FDA products.
+00233:         mapped_pairs = set()
+00234:         unmatched = set()
+00235:
+00236:         for (set_id, ndc), candidates in candidate_map.items():
+00237:
+00238:             matched_product_id = None
+00239:             matched_ndc = None
+00240:
+00241:             for candidate in candidates:
+00242:                 if candidate in products_by_ndc:
+00243:                     matched_product_id = products_by_ndc[candidate]
+00244:                     matched_ndc = candidate
+00245:                     break
+00246:
+00247:             if matched_product_id is None:
+00248:                 unmatched.add(ndc)
+00249:                 continue
+00250:
+00251:             mapped_pairs.add((
+00252:                 set_id,
+00253:                 matched_product_id,
+00254:                 matched_ndc,
+00255:             ))
+00256:
+00257:         # Save label-to-product relationships.
+00258:         crosswalk_sql = text("""
+00259:             INSERT INTO dailymed_label_products (
+00260:                 set_id,
+00261:                 product_id,
+00262:                 ndc
+00263:             )
+00264:             VALUES (
+00265:                 :set_id,
+00266:                 :product_id,
+00267:                 :ndc
+00268:             )
+00269:             ON CONFLICT (set_id, product_id)
+00270:             DO UPDATE SET ndc = EXCLUDED.ndc
+00271:         """)
+00272:
+00273:         crosswalk_records = [
+00274:             {
+00275:                 "set_id": set_id,
+00276:                 "product_id": product_id,
+00277:                 "ndc": ndc,
+00278:             }
+00279:             for set_id, product_id, ndc in mapped_pairs
+00280:         ]
+00281:
+00282:         if crosswalk_records:
+00283:             connection.execute(
+00284:                 crosswalk_sql,
+00285:                 crosswalk_records,
+00286:             )
+00287:
+00288:         stats["crosswalks_loaded"] = len(crosswalk_records)
+00289:         stats["products_matched"] = len({
+00290:             product_id
+00291:             for _, product_id, _ in mapped_pairs
+00292:         })
+00293:
+00294:         # Update FDA product SPL references.
+00295:         product_spl_map = {}
+00296:
+00297:         for set_id, product_id, _ in mapped_pairs:
+00298:             product_spl_map[product_id] = set_id
+00299:
+00300:         update_spl_sql = text("""
+00301:             UPDATE products
+00302:             SET spl_id = :set_id
+00303:             WHERE product_id = :product_id
+00304:               AND (spl_id IS NULL OR spl_id = :set_id)
+00305:         """)
+00306:
+00307:         for product_id, set_id in product_spl_map.items():
+00308:             connection.execute(
+00309:                 update_spl_sql,
+00310:                 {
+00311:                     "product_id": product_id,
+00312:                     "set_id": set_id,
+00313:                 },
+00314:             )
+00315:
+00316:         # Map active ingredients to matched FDA products.
+00317:         products_by_set = {}
+00318:
+00319:         for set_id, product_id, _ in mapped_pairs:
+00320:             products_by_set.setdefault(set_id, set()).add(product_id)
+00321:
+00322:         ingredient_records = set()
+00323:
+00324:         for ingredient in ingredients:
+00325:             set_id = ingredient.get("set_id")
+00326:             name = ingredient.get("ingredient_name")
+00327:             strength = ingredient.get("strength") or ""
+00328:
+00329:             if not set_id or not name:
+00330:                 continue
+00331:
+00332:             for product_id in products_by_set.get(set_id, set()):
+00333:                 ingredient_records.add((
+00334:                     product_id,
+00335:                     name.strip(),
+00336:                     strength.strip(),
+00337:                 ))
+00338:
+00339:         ingredient_sql = text("""
+00340:             INSERT INTO drug_ingredients (
+00341:                 product_id,
+00342:                 ingredient_name,
+00343:                 strength
+00344:             )
+00345:             VALUES (
+00346:                 :product_id,
+00347:                 :ingredient_name,
+00348:                 :strength
+00349:             )
+00350:             ON CONFLICT (
+00351:                 product_id,
+00352:                 ingredient_name,
+00353:                 strength
+00354:             )
+
+COMPLETE SOURCE FILE
+--------------------------------------------------------------------------------------------------------------
+00001: ﻿# Load validated DailyMed data into PostgreSQL
+00002:
+00003: # Load DailyMed SPL data into PostgreSQL
+00004:
+00005: from datetime import datetime
+00006: from sqlalchemy import text
+00007:
+00008: from src.etl.common.database import get_transaction
+00009: from src.etl.common.logging_config import setup_logger
+00010:
+00011: logger = setup_logger("dailymed_loader")
+00012:
+00013:
+00014: CREATE_DAILYMED_TABLES = """
+00015: CREATE TABLE IF NOT EXISTS dailymed_labels (
+00016:     set_id VARCHAR(100) PRIMARY KEY,
+00017:     document_id VARCHAR(100),
+00018:     title TEXT,
+00019:     published_date DATE,
+00020:     manufacturer TEXT,
+00021:     category VARCHAR(50),
+00022:     source_filename TEXT,
+00023:     loaded_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+00024: );
+00025:
+00026: CREATE TABLE IF NOT EXISTS dailymed_label_products (
+00027:     label_product_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+00028:     set_id VARCHAR(100) NOT NULL
+00029:         REFERENCES dailymed_labels(set_id) ON DELETE CASCADE,
+00030:     product_id BIGINT NOT NULL
+00031:         REFERENCES products(product_id) ON DELETE CASCADE,
+00032:     ndc VARCHAR(20),
+00033:     UNIQUE (set_id, product_id)
+00034: );
+00035: """
+00036:
+00037:
+00038: def normalize_ndc_candidates(ndc):
+00039:     """
+00040:     Return possible FDA product NDC formats.
+00041:
+00042:     DailyMed may provide product-level or package-level NDC.
+00043:     For package NDC, use the first two segments.
+00044:     """
+00045:
+00046:     if not ndc:
+00047:         return []
+00048:
+00049:     parts = str(ndc).strip().split("-")
+00050:
+00051:     if len(parts) >= 2:
+00052:         labeler = parts[0]
+00053:         product = parts[1]
+00054:
+00055:         candidates = [
+00056:             f"{labeler}-{product}"
+00057:         ]
+00058:
+00059:         # FDA may store a 3-digit product segment
+00060:         # as a 4-digit segment with a leading zero.
+00061:         if len(product) == 3:
+00062:             candidates.append(f"{labeler}-0{product}")
+00063:
+00064:         # Support 4-digit labeler segments as well.
+00065:         if len(labeler) == 4:
+00066:             padded_labeler = f"0{labeler}"
+00067:             candidates.append(f"{padded_labeler}-{product}")
+00068:
+00069:             if len(product) == 3:
+00070:                 candidates.append(
+00071:                     f"{padded_labeler}-0{product}"
+00072:                 )
+00073:
+00074:         return list(dict.fromkeys(candidates))
+00075:
+00076:     return [str(ndc).strip()]
+00077:
+00078:
+00079: def parse_published_date(value):
+00080:     """Convert DailyMed YYYYMMDD into a Python date."""
+00081:
+00082:     if not value:
+00083:         return None
+00084:
+00085:     try:
+00086:         return datetime.strptime(str(value), "%Y%m%d").date()
+00087:     except ValueError:
+00088:         return None
+00089:
+00090:
+00091: def load_dailymed_data(transformed_data):
+00092:     """
+00093:     Load DailyMed labels, product crosswalks and active ingredients.
+00094:
+00095:     Expected input:
+00096:         labels
+00097:         ingredients
+00098:         ndc_crosswalk
+00099:         rejected
+00100:     """
+00101:
+00102:     required_keys = {
+00103:         "labels",
+00104:         "ingredients",
+00105:         "ndc_crosswalk",
+00106:         "rejected",
+00107:     }
+00108:
+00109:     missing = required_keys - set(transformed_data)
+00110:
+00111:     if missing:
+00112:         raise ValueError(
+00113:             f"Missing transformed data keys: {sorted(missing)}"
+00114:         )
+00115:
+00116:     labels = transformed_data["labels"]
+00117:     ingredients = transformed_data["ingredients"]
+00118:     ndc_crosswalk = transformed_data["ndc_crosswalk"]
+00119:
+00120:     stats = {
+00121:         "labels_received": len(labels),
+00122:         "labels_loaded": 0,
+00123:         "products_matched": 0,
+00124:         "crosswalks_loaded": 0,
+00125:         "ingredients_loaded": 0,
+00126:         "unmatched_ndcs": 0,
+00127:         "unmatched_details": [],
+00128:         "rejected_received": len(transformed_data["rejected"]),
+00129:     }
+00130:
+00131:     if not labels:
+00132:         logger.warning("No DailyMed labels to load.")
+00133:         return stats
+00134:
+00135:     # Build NDC candidates and collect all possible FDA product NDCs.
+00136:     candidate_map = {}
+00137:     all_candidates = set()
+00138:
+00139:     for row in ndc_crosswalk:
+00140:         set_id = row.get("set_id")
+00141:         ndc = row.get("ndc")
+00142:
+00143:         if not set_id or not ndc:
+00144:             continue
+00145:
+00146:         candidates = normalize_ndc_candidates(ndc)
+00147:
+00148:         candidate_map[(set_id, ndc)] = candidates
+00149:         all_candidates.update(candidates)
+00150:
+00151:     with get_transaction() as connection:
+00152:
+00153:         # Create DailyMed-specific tables.
+00154:         for statement in CREATE_DAILYMED_TABLES.split(";"):
+00155:             if statement.strip():
+00156:                 connection.execute(text(statement))
+00157:
+00158:         # Retrieve matching FDA products.
+00159:         product_rows = []
+00160:
+00161:         if all_candidates:
+00162:             result = connection.execute(
+00163:                 text("""
+00164:                     SELECT product_id, ndc
+00165:                     FROM products
+00166:                     WHERE ndc = ANY(CAST(:ndcs AS varchar[]))
+00167:                 """),
+00168:                 {"ndcs": list(all_candidates)},
+00169:             )
+00170:
+00171:             product_rows = result.mappings().all()
+00172:
+00173:         products_by_ndc = {
+00174:             row["ndc"]: row["product_id"]
+00175:             for row in product_rows
+00176:         }
+00177:
+00178:         # Insert or update DailyMed label metadata.
+00179:         label_sql = text("""
+00180:             INSERT INTO dailymed_labels (
+00181:                 set_id,
+00182:                 document_id,
+00183:                 title,
+00184:                 published_date,
+00185:                 manufacturer,
+00186:                 category,
+00187:                 source_filename
+00188:             )
+00189:             VALUES (
+00190:                 :set_id,
+00191:                 :document_id,
+00192:                 :title,
+00193:                 :published_date,
+00194:                 :manufacturer,
+00195:                 :category,
+00196:                 :source_filename
+00197:             )
+00198:             ON CONFLICT (set_id)
+00199:             DO UPDATE SET
+00200:                 document_id = EXCLUDED.document_id,
+00201:                 title = EXCLUDED.title,
+00202:                 published_date = EXCLUDED.published_date,
+00203:                 manufacturer = EXCLUDED.manufacturer,
+00204:                 category = EXCLUDED.category,
+00205:                 source_filename = EXCLUDED.source_filename,
+00206:                 loaded_at = CURRENT_TIMESTAMP
+00207:         """)
+00208:
+00209:         label_records = []
+00210:
+00211:         for row in labels:
+00212:             if not row.get("set_id"):
+00213:                 continue
+00214:
+00215:             label_records.append({
+00216:                 "set_id": row["set_id"],
+00217:                 "document_id": row.get("document_id"),
+00218:                 "title": row.get("title"),
+00219:                 "published_date": parse_published_date(
+00220:                     row.get("published_date")
+00221:                 ),
+00222:                 "manufacturer": row.get("manufacturer"),
+00223:                 "category": row.get("category"),
+00224:                 "source_filename": row.get("source_filename"),
+00225:             })
+00226:
+00227:         if label_records:
+00228:             connection.execute(label_sql, label_records)
+00229:
+00230:         stats["labels_loaded"] = len(label_records)
+00231:
+00232:         # Match DailyMed NDCs to FDA products.
+00233:         mapped_pairs = set()
+00234:         unmatched = set()
+00235:
+00236:         for (set_id, ndc), candidates in candidate_map.items():
+00237:
+00238:             matched_product_id = None
+00239:             matched_ndc = None
+00240:
+00241:             for candidate in candidates:
+00242:                 if candidate in products_by_ndc:
+00243:                     matched_product_id = products_by_ndc[candidate]
+00244:                     matched_ndc = candidate
+00245:                     break
+00246:
+00247:             if matched_product_id is None:
+00248:                 unmatched.add(ndc)
+00249:                 continue
+00250:
+00251:             mapped_pairs.add((
+00252:                 set_id,
+00253:                 matched_product_id,
+00254:                 matched_ndc,
+00255:             ))
+00256:
+00257:         # Save label-to-product relationships.
+00258:         crosswalk_sql = text("""
+00259:             INSERT INTO dailymed_label_products (
+00260:                 set_id,
+00261:                 product_id,
+00262:                 ndc
+00263:             )
+00264:             VALUES (
+00265:                 :set_id,
+00266:                 :product_id,
+00267:                 :ndc
+00268:             )
+00269:             ON CONFLICT (set_id, product_id)
+00270:             DO UPDATE SET ndc = EXCLUDED.ndc
+00271:         """)
+00272:
+00273:         crosswalk_records = [
+00274:             {
+00275:                 "set_id": set_id,
+00276:                 "product_id": product_id,
+00277:                 "ndc": ndc,
+00278:             }
+00279:             for set_id, product_id, ndc in mapped_pairs
+00280:         ]
+00281:
+00282:         if crosswalk_reco
+
+PART 2: NOTEBOOK EXECUTION CONTEXTS
+
+====================================================================================================
+NOTEBOOK: notebooks/quality/00_advanced_data_quality_part1_reconciliation.ipynb.ipynb
+CELL INDEX: 82
+TOTAL CELL LINES: 464
+EXECUTION CALLS: 8
+SQL KEYWORD LINES: 17
+====================================================================================================
+
+--- LINES 42-367 ---
+00042:         "label_product_id", "set_id", "product_id", "ndc"
+00043:     ],
+00044:     "nppes_providers": ["provider_id", "npi", "entity_type"],
+00045:     "nppes_provider_taxonomies": ["taxonomy_id", "npi"]
+00046: }
+00047:
+00048: # -----------------------------------------------------
+00049: # 1. EXACT COMPLETENESS
+00050: # -----------------------------------------------------
+00051:
+00052: missing_details = []
+00053: tested_cells = 0
+00054: missing_cells = 0
+00055:
+00056: for table, columns in required.items():
+00057:     if table not in available:
+00058:         continue
+00059:
+00060:     metadata = {
+00061:         c["name"]: c for c in
+00062:         inspector.get_columns(table, schema=schema)
+00063:     }
+00064:
+00065:     for col in columns:
+00066:         if col not in metadata:
+00067:             continue
+00068:
+00069:         col_type = str(metadata[col]["type"]).lower()
+00070:         condition = f"{q(col)} IS NULL"
+00071:
+00072:         if any(x in col_type for x in ["text", "char", "string"]):
+00073:             condition = (
+00074:                 f"({q(col)} IS NULL OR BTRIM({q(col)}) = '')"
+00075:             )
+00076:
+00077:         with engine.connect() as conn:
+00078:             result = conn.execute(text(f"""
+00079:                 SELECT COUNT(*) AS total,
+00080:                        COUNT(*) FILTER (WHERE {condition}) AS missing
+00081:                 FROM {table_sql(table)}
+00082:             """)).mappings().one()
+00083:
+00084:         total = int(result["total"])
+00085:         missing = int(result["missing"])
+00086:
+00087:         tested_cells += total
+00088:         missing_cells += missing
+00089:
+00090:         if missing:
+00091:             missing_details.append({
+00092:                 "table": table,
+00093:                 "column": col,
+00094:                 "total_rows": total,
+00095:                 "missing_rows": missing,
+00096:                 "missing_percent": round(
+00097:                     missing / total * 100, 6
+00098:                 ) if total else 0
+00099:             })
+00100:
+00101: completeness = (
+00102:     100 * (tested_cells - missing_cells) / tested_cells
+00103:     if tested_cells else 100
+00104: )
+00105:
+00106: # -----------------------------------------------------
+00107: # 2. PRIMARY KEY UNIQUENESS
+00108: # -----------------------------------------------------
+00109:
+00110: pk_tested = 0
+00111: pk_duplicates = 0
+00112:
+00113: for table in sorted(available):
+00114:     pk = inspector.get_pk_constraint(
+00115:         table, schema=schema
+00116:     ).get("constrained_columns") or []
+00117:
+00118:     if not pk:
+00119:         continue
+00120:
+00121:     group_cols = ", ".join(q(c) for c in pk)
+00122:
+00123:     with engine.connect() as conn:
+00124:         rows = int(conn.execute(text(
+00125:             f"SELECT COUNT(*) FROM {table_sql(table)}"
+00126:         )).scalar_one())
+00127:
+00128:         duplicates = int(conn.execute(text(f"""
+00129:             SELECT COALESCE(SUM(n - 1), 0)
+00130:             FROM (
+00131:                 SELECT COUNT(*) AS n
+00132:                 FROM {table_sql(table)}
+00133:                 GROUP BY {group_cols}
+00134:                 HAVING COUNT(*) > 1
+00135:             ) d
+00136:         """)).scalar_one())
+00137:
+00138:     pk_tested += rows
+00139:     pk_duplicates += duplicates
+00140:
+00141: uniqueness = (
+00142:     100 * (pk_tested - pk_duplicates) / pk_tested
+00143:     if pk_tested else 100
+00144: )
+00145:
+00146: # -----------------------------------------------------
+00147: # 3. NPI VALIDITY
+00148: # -----------------------------------------------------
+00149:
+00150: def valid_npi(value):
+00151:     if value is None:
+00152:         return False
+00153:
+00154:     digits = re.sub(r"\D", "", str(value))
+00155:     if len(digits) != 10:
+00156:         return False
+00157:
+00158:     full = "80840" + digits
+00159:     total = 0
+00160:
+00161:     for i, char in enumerate(reversed(full)):
+00162:         digit = int(char)
+00163:
+00164:         if i % 2:
+00165:             digit *= 2
+00166:             if digit > 9:
+00167:                 digit -= 9
+00168:
+00169:         total += digit
+00170:
+00171:     return total % 10 == 0
+00172:
+00173: with engine.connect() as conn:
+00174:     npi_values = conn.execute(text("""
+00175:         SELECT npi FROM nppes_providers
+00176:         WHERE npi IS NOT NULL
+00177:     """)).scalars().all()
+00178:
+00179: valid_count = sum(valid_npi(x) for x in npi_values)
+00180: invalid_count = len(npi_values) - valid_count
+00181:
+00182: validity = (
+00183:     100 * valid_count / len(npi_values)
+00184:     if npi_values else 100
+00185: )
+00186:
+00187: # -----------------------------------------------------
+00188: # 4. FOREIGN KEY CONSISTENCY
+00189: # -----------------------------------------------------
+00190:
+00191: fk_tested = 0
+00192: fk_orphans = 0
+00193:
+00194: for child in sorted(available):
+00195:     for fk in inspector.get_foreign_keys(child, schema=schema):
+00196:
+00197:         cc = fk.get("constrained_columns") or []
+00198:         pc = fk.get("referred_columns") or []
+00199:         parent = fk.get("referred_table")
+00200:         parent_schema = fk.get("referred_schema") or schema
+00201:
+00202:         if not cc or not pc or not parent:
+00203:             continue
+00204:
+00205:         nonnull = " AND ".join(
+00206:             f"c.{q(x)} IS NOT NULL" for x in cc
+00207:         )
+00208:         join = " AND ".join(
+00209:             f"c.{q(a)} = p.{q(b)}"
+00210:             for a, b in zip(cc, pc)
+00211:         )
+00212:
+00213:         with engine.connect() as conn:
+00214:             checked = int(conn.execute(text(f"""
+00215:                 SELECT COUNT(*)
+00216:                 FROM {table_sql(child)} c
+00217:                 WHERE {nonnull}
+00218:             """)).scalar_one())
+00219:
+00220:             orphaned = int(conn.execute(text(f"""
+00221:                 SELECT COUNT(*)
+00222:                 FROM {table_sql(child)} c
+00223:                 LEFT JOIN {table_sql(parent, parent_schema)} p
+00224:                     ON {join}
+00225:                 WHERE {nonnull}
+00226:                   AND p.{q(pc[0])} IS NULL
+00227:             """)).scalar_one())
+00228:
+00229:         fk_tested += checked
+00230:         fk_orphans += orphaned
+00231:
+00232: consistency = (
+00233:     100 * (fk_tested - fk_orphans) / fk_tested
+00234:     if fk_tested else 100
+00235: )
+00236:
+00237: scores = pd.DataFrame([
+00238:     ["Completeness", completeness, tested_cells, missing_cells],
+00239:     ["Uniqueness", uniqueness, pk_tested, pk_duplicates],
+00240:     ["Validity", validity, len(npi_values), invalid_count],
+00241:     ["Consistency", consistency, fk_tested, fk_orphans]
+00242: ], columns=["dimension", "score_percent", "tested", "exceptions"])
+00243:
+00244: scores["score_percent"] = scores["score_percent"].round(6)
+00245:
+00246: # -----------------------------------------------------
+00247: # 5. LIVE DAILYMED EXCEPTION COUNTS
+00248: # -----------------------------------------------------
+00249:
+00250: with engine.connect() as conn:
+00251:     dailymed_missing_titles = int(conn.execute(text("""
+00252:         SELECT COUNT(*) FROM dailymed_labels
+00253:         WHERE title IS NULL OR BTRIM(title) = ''
+00254:     """)).scalar_one())
+00255:
+00256:     dailymed_unlinked = int(conn.execute(text("""
+00257:         SELECT COUNT(*)
+00258:         FROM dailymed_labels l
+00259:         WHERE NOT EXISTS (
+00260:             SELECT 1
+00261:             FROM dailymed_label_products lp
+00262:             WHERE lp.set_id = l.set_id
+00263:         )
+00264:     """)).scalar_one())
+00265:
+00266: # -----------------------------------------------------
+00267: # 6. REMAINING WORK REGISTER
+00268: # -----------------------------------------------------
+00269:
+00270: product_mismatches = {
+00271:     "product_name": 184,
+00272:     "brand_name": 761,
+00273:     "generic_name": 143,
+00274:     "dosage_form": 4,
+00275:     "manufacturer": 121,
+00276:     "product_type": 734,
+00277:     "route": 765,
+00278:     "marketing_category": 757,
+00279:     "application_number": 754,
+00280:     "spl_id": 1818,
+00281:     "marketing_start_date": 603,
+00282:     "marketing_end_date": 43,
+00283:     "listing_expiration_date": 134,
+00284:     "finished": 732
+00285: }
+00286:
+00287: work = [
+00288:     ["FDA", "NDC identity reconciliation", "PASS",
+00289:      "136,485 / 136,485 matched", "Closed for compared source snapshot."],
+00290:
+00291:     ["FDA", "Package reconciliation", "PASS",
+00292:      "257,248 / 257,248 matched", "Closed for compared source snapshot."],
+00293:
+00294:     ["FDA", "Ingredient reconciliation", "REVIEW",
+00295:      "158 database-only keys",
+00296:      "Determine whether historical records or stale ETL output."],
+00297:
+00298:     ["FDA", "Product field reconciliation", "REVIEW",
+00299:      f"{sum(product_mismatches.values()):,} field mismatch occurrences across 14 fields",
+00300:      "Resolve source-version and field-mapping differences."],
+00301:
+00302:     ["DailyMed", "Source label identity", "PASS",
+00303:      "303 / 303 labels found",
+00304:      "Closed for compared source archive."],
+00305:
+00306:     ["DailyMed", "Missing database titles", "REVIEW",
+00307:      f"{dailymed_missing_titles} null/blank titles in database; 17 were source-recoverable in prior comparison",
+00308:      "Inspect title extraction and source metadata."],
+00309:
+00310:     ["DailyMed", "Labels without product links", "REVIEW",
+00311:      f"{dailymed_unlinked} labels",
+00312:      "Determine whether the source label has a corresponding FDA product."],
+00313:
+00314:     ["DailyMed", "Package/product NDC mapping", "REVIEW",
+00315:      "68 comparisons unresolved in prior audit",
+00316:      "Implement a validated package-to-product mapping; do not assume prefix equality."],
+00317:
+00318:     ["NPPES", "Internal NPI validation", "PASS_INTERNAL",
+00319:      f"{valid_count:,} valid; {invalid_count} invalid",
+00320:      "Internal controls passed; raw-source reconciliation remains."],
+00321:
+00322:     ["NPPES", "Raw-source reconciliation", "NOT_DONE",
+00323:      "Not yet compared field-by-field to source archive",
+00324:      "Compare NPI and selected source attributes/taxonomies with November source."],
+00325:
+00326:     ["Cross-Dataset", "FDA / DailyMed links", "PARTIAL",
+00327:      "Internal product references and NDC checks performed",
+00328:      "Close remaining package-level identifier mapping."],
+00329:
+00330:     ["Cross-Dataset", "NPPES / FDA direct relationship", "DOCUMENTED",
+00331:      "No direct relationship established",
+00332:      "Document as unavailable; do not invent a join."],
+00333:
+00334:     ["Soda", "Quality contracts", "PASS",
+00335:      "7 / 7 contract verifications passed",
+00336:      "Keep contracts versioned and rerun after ETL changes."],
+00337:
+00338:     ["Quality Scoring", "Four structural dimensions", "PRELIMINARY",
+00339:      "Calculated with defined scopes",
+00340:      "Expand validity and completeness beyond selected critical fields."],
+00341:
+00342:     ["Reports", "Markdown and HTML dashboard", "PASS_BASIC",
+00343:      "Generated",
+00344:      "Add detailed trend charts only if historical runs are retained."]
+00345: ]
+00346:
+00347: work_df = pd.DataFrame(
+00348:     work,
+00349:     columns=["area", "check", "status", "evidence", "remaining_action"]
+00350: )
+00351:
+00352: missing_df = pd.DataFrame(missing_details)
+00353:
+00354: # -----------------------------------------------------
+00355: # 7. PHASE SUMMARY
+00356: # -----------------------------------------------------
+00357:
+00358: phase_df = pd.DataFrame([
+00359:     ["FDA Data Quality", "REVIEW"],
+00360:     ["DailyMed Reconciliation", "REVIEW"],
+00361:     ["NPPES Data Quality", "PASS_INTERNAL / SOURCE REVIEW PENDING"],
+00362:     ["Cross-Dataset Reconciliation", "PARTIAL / DOCUMENTED LIMITATION"],
+00363:     ["Soda Quality Contracts", "PASS — 7/7"],
+00364:     ["Quality Scoring", "PRELIMINARY COMPLETE"],
+00365:     ["Quality Reports & Dashboard", "BASIC OUTPUT COMPLETE"]
+00366: ], columns=["phase", "status"])
+00367:
+
+====================================================================================================
+NOTEBOOK: notebooks/quality/00_advanced_data_quality_part1_reconciliation.ipynb.ipynb
+CELL INDEX: 78
+TOTAL CELL LINES: 919
+EXECUTION CALLS: 6
+SQL KEYWORD LINES: 12
+====================================================================================================
+
+--- LINES 72-135 ---
+00072: # Database metadata
+00073: inspector = inspect(engine)
+00074: preparer = engine.dialect.identifier_preparer
+00075:
+00076: def qi(value):
+00077:     return preparer.quote_identifier(value)
+00078:
+00079: def qt(table, schema=schema_name):
+00080:     return f"{qi(schema)}.{qi(table)}"
+00081:
+00082: available_tables = set(inspector.get_table_names(schema=schema_name))
+00083:
+00084: # ============================================================
+00085: # 1. SODA DATA SOURCE CONFIGURATION
+00086: # ============================================================
+00087:
+00088: datasource_name = "pharmacyos"
+00089:
+00090: datasource_file = run_dir / "pharmacyos_datasource.yml"
+00091:
+00092: datasource_yaml = """type: postgres
+00093: name: pharmacyos
+00094: connection:
+00095:   host: ${env.DB_HOST}
+00096:   port: ${env.DB_PORT}
+00097:   user: ${env.DB_USER}
+00098:   password: ${env.DB_PASSWORD}
+00099:   database: ${env.DB_NAME}
+00100: """
+00101:
+00102: datasource_file.write_text(datasource_yaml, encoding="utf-8")
+00103:
+00104: soda_exe = root / ".venv-soda" / "Scripts" / "soda.exe"
+00105: soda_command = str(soda_exe) if soda_exe.exists() else shutil.which("soda")
+00106:
+00107: soda_env = os.environ.copy()
+00108:
+00109: def run_cli(args, log_file):
+00110:     try:
+00111:         result = subprocess.run(
+00112:             args,
+00113:             cwd=str(root),
+00114:             env=soda_env,
+00115:             capture_output=True,
+00116:             text=True,
+00117:             encoding="utf-8",
+00118:             errors="replace"
+00119:         )
+00120:         output = (result.stdout or "") + "\n" + (result.stderr or "")
+00121:         log_file.write_text(output, encoding="utf-8")
+00122:         return result.returncode, output
+00123:     except Exception as exc:
+00124:         log_file.write_text(str(exc), encoding="utf-8")
+00125:         return -1, str(exc)
+00126:
+00127: datasource_status = "NOT_RUN"
+00128: if soda_command and all(connection_values.values()):
+00129:     rc, output = run_cli(
+00130:         [
+00131:             soda_command, "data-source", "test",
+00132:             "--data-source", str(datasource_file)
+00133:         ],
+00134:         log_dir / "datasource_test.log"
+00135:     )
+
+--- LINES 359-582 ---
+00359:
+00360: soda_df = pd.DataFrame(soda_results)
+00361: if soda_df.empty:
+00362:     soda_df = pd.DataFrame(columns=[
+00363:         "table", "contract_test", "verification", "exit_code"
+00364:     ])
+00365:
+00366: # ============================================================
+00367: # 4. QUALITY SCORING
+00368: # ============================================================
+00369:
+00370: # A. Completeness: critical fields only
+00371: completeness_rows = []
+00372: total_cells = 0
+00373: total_missing = 0
+00374:
+00375: for table, cols in required_columns.items():
+00376:     if table not in available_tables:
+00377:         continue
+00378:
+00379:     actual_cols = {
+00380:         c["name"]: c for c in inspector.get_columns(
+00381:             table, schema=schema_name
+00382:         )
+00383:     }
+00384:     valid_cols = [c for c in cols if c in actual_cols]
+00385:
+00386:     for col in valid_cols:
+00387:         col_type = str(actual_cols[col]["type"]).lower()
+00388:         qc = qi(col)
+00389:
+00390:         condition = f"{qc} IS NULL"
+00391:         if any(t in col_type for t in ["char", "text", "string"]):
+00392:             condition = f"({qc} IS NULL OR BTRIM({qc}) = '')"
+00393:
+00394:         with engine.connect() as conn:
+00395:             row = conn.execute(text(
+00396:                 f"""
+00397:                 SELECT
+00398:                     COUNT(*) AS total,
+00399:                     COUNT(*) FILTER (WHERE {condition}) AS missing
+00400:                 FROM {qt(table)}
+00401:                 """
+00402:             )).mappings().one()
+00403:
+00404:         n = int(row["total"])
+00405:         missing = int(row["missing"])
+00406:         total_cells += n
+00407:         total_missing += missing
+00408:
+00409:         completeness_rows.append({
+00410:             "table": table,
+00411:             "column": col,
+00412:             "rows": n,
+00413:             "missing": missing,
+00414:             "completeness_percent": (
+00415:                 round(100 * (n - missing) / n, 2) if n else 100.0
+00416:             )
+00417:         })
+00418:
+00419: completeness_score = (
+00420:     100 * (total_cells - total_missing) / total_cells
+00421:     if total_cells else 100.0
+00422: )
+00423:
+00424: completeness_df = pd.DataFrame(completeness_rows)
+00425:
+00426: # B. Uniqueness: all declared primary keys
+00427: unique_total_rows = 0
+00428: duplicate_rows = 0
+00429: unique_rows_detail = []
+00430:
+00431: for table in sorted(available_tables):
+00432:     pk = inspector.get_pk_constraint(
+00433:         table, schema=schema_name
+00434:     ).get("constrained_columns") or []
+00435:
+00436:     if not pk:
+00437:         continue
+00438:
+00439:     with engine.connect() as conn:
+00440:         row_count = int(conn.execute(
+00441:             text(f"SELECT COUNT(*) FROM {qt(table)}")
+00442:         ).scalar_one())
+00443:
+00444:         if row_count == 0:
+00445:             continue
+00446:
+00447:         group_cols = ", ".join(qi(c) for c in pk)
+00448:         dup_count = int(conn.execute(text(f"""
+00449:             SELECT COALESCE(SUM(n - 1), 0)
+00450:             FROM (
+00451:                 SELECT COUNT(*) AS n
+00452:                 FROM {qt(table)}
+00453:                 GROUP BY {group_cols}
+00454:                 HAVING COUNT(*) > 1
+00455:             ) d
+00456:         """)).scalar_one())
+00457:
+00458:     unique_total_rows += row_count
+00459:     duplicate_rows += dup_count
+00460:
+00461:     unique_rows_detail.append({
+00462:         "table": table,
+00463:         "primary_key": ", ".join(pk),
+00464:         "rows": row_count,
+00465:         "duplicate_rows": dup_count,
+00466:         "status": "PASS" if dup_count == 0 else "REVIEW"
+00467:     })
+00468:
+00469: uniqueness_score = (
+00470:     100 * (unique_total_rows - duplicate_rows) / unique_total_rows
+00471:     if unique_total_rows else 100.0
+00472: )
+00473:
+00474: uniqueness_df = pd.DataFrame(unique_rows_detail)
+00475:
+00476: # C. Validity: NPI check digit
+00477: def valid_npi(value):
+00478:     if value is None:
+00479:         return False
+00480:
+00481:     digits = re.sub(r"\D", "", str(value))
+00482:     if len(digits) != 10:
+00483:         return False
+00484:
+00485:     full = "80840" + digits
+00486:     total = 0
+00487:
+00488:     for index, char in enumerate(reversed(full)):
+00489:         digit = int(char)
+00490:         if index % 2 == 1:
+00491:             digit *= 2
+00492:             if digit > 9:
+00493:                 digit -= 9
+00494:         total += digit
+00495:
+00496:     return total % 10 == 0
+00497:
+00498: with engine.connect() as conn:
+00499:     npi_values = conn.execute(text("""
+00500:         SELECT npi
+00501:         FROM nppes_providers
+00502:         WHERE npi IS NOT NULL
+00503:     """)).scalars().all()
+00504:
+00505: valid_npis = sum(valid_npi(v) for v in npi_values)
+00506: invalid_npis = len(npi_values) - valid_npis
+00507:
+00508: validity_score = (
+00509:     100 * valid_npis / len(npi_values)
+00510:     if npi_values else 100.0
+00511: )
+00512:
+00513: # D. Consistency: all declared foreign keys
+00514: fk_detail_rows = []
+00515: fk_checked_total = 0
+00516: fk_orphans_total = 0
+00517:
+00518: for child_table in sorted(available_tables):
+00519:     fks = inspector.get_foreign_keys(
+00520:         child_table, schema=schema_name
+00521:     )
+00522:
+00523:     for fk in fks:
+00524:         child_cols = fk.get("constrained_columns") or []
+00525:         parent_cols = fk.get("referred_columns") or []
+00526:         parent_table = fk.get("referred_table")
+00527:         parent_schema = fk.get("referred_schema") or schema_name
+00528:
+00529:         if not child_cols or not parent_cols or not parent_table:
+00530:             continue
+00531:
+00532:         child_condition = " AND ".join(
+00533:             f"c.{qi(c)} IS NOT NULL" for c in child_cols
+00534:         )
+00535:
+00536:         join_condition = " AND ".join(
+00537:             f"c.{qi(c)} = p.{qi(p)}"
+00538:             for c, p in zip(child_cols, parent_cols)
+00539:         )
+00540:
+00541:         child_sql = qt(child_table)
+00542:         parent_sql = (
+00543:             f"{qi(parent_schema)}.{qi(parent_table)}"
+00544:         )
+00545:
+00546:         with engine.connect() as conn:
+00547:             checked = int(conn.execute(text(f"""
+00548:                 SELECT COUNT(*)
+00549:                 FROM {child_sql} c
+00550:                 WHERE {child_condition}
+00551:             """)).scalar_one())
+00552:
+00553:             orphan_count = int(conn.execute(text(f"""
+00554:                 SELECT COUNT(*)
+00555:                 FROM {child_sql} c
+00556:                 LEFT JOIN {parent_sql} p
+00557:                     ON {join_condition}
+00558:                 WHERE {child_condition}
+00559:                   AND p.{qi(parent_cols[0])} IS NULL
+00560:             """)).scalar_one())
+00561:
+00562:         fk_checked_total += checked
+00563:         fk_orphans_total += orphan_count
+00564:
+00565:         fk_detail_rows.append({
+00566:             "child_table": child_table,
+00567:             "parent_table": parent_table,
+00568:             "checked_rows": checked,
+00569:             "orphan_rows": orphan_count,
+00570:             "status": "PASS" if orphan_count == 0 else "REVIEW"
+00571:         })
+00572:
+00573: consistency_score = (
+00574:     100 * (fk_checked_total - fk_orphans_total) / fk_checked_total
+00575:     if fk_checked_total else 100.0
+00576: )
+00577:
+00578: fk_df = pd.DataFrame(fk_detail_rows)
+00579:
+00580: # Overall structural score
+00581: score_rows = [
+00582:     {
+
+====================================================================================================
+NOTEBOOK: notebooks/quality/00_advanced_data_quality_part1_reconciliation.ipynb.ipynb
+CELL INDEX: 81
+TOTAL CELL LINES: 693
+EXECUTION CALLS: 6
+SQL KEYWORD LINES: 12
+====================================================================================================
+
+--- LINES 89-326 ---
+00089:     ],
+00090:     "nppes_providers": [
+00091:         "provider_id", "npi", "entity_type"
+00092:     ],
+00093:     "nppes_provider_taxonomies": [
+00094:         "taxonomy_id", "npi"
+00095:     ]
+00096: }
+00097:
+00098: completeness_rows = []
+00099: total_cells = 0
+00100: total_missing = 0
+00101:
+00102: for table, columns in required_columns.items():
+00103:
+00104:     if table not in available_tables:
+00105:         continue
+00106:
+00107:     metadata = {
+00108:         c["name"]: c
+00109:         for c in inspector.get_columns(table, schema=schema)
+00110:     }
+00111:
+00112:     for col in columns:
+00113:         if col not in metadata:
+00114:             continue
+00115:
+00116:         col_type = str(metadata[col]["type"]).lower()
+00117:         condition = f"{qi(col)} IS NULL"
+00118:
+00119:         if any(x in col_type for x in ["text", "char", "string"]):
+00120:             condition = (
+00121:                 f"({qi(col)} IS NULL OR BTRIM({qi(col)}) = '')"
+00122:             )
+00123:
+00124:         with engine.connect() as conn:
+00125:             result = conn.execute(text(f"""
+00126:                 SELECT
+00127:                     COUNT(*) AS total,
+00128:                     COUNT(*) FILTER (WHERE {condition}) AS missing
+00129:                 FROM {qt(table)}
+00130:             """)).mappings().one()
+00131:
+00132:         n = int(result["total"])
+00133:         missing = int(result["missing"])
+00134:
+00135:         total_cells += n
+00136:         total_missing += missing
+00137:
+00138:         completeness_rows.append({
+00139:             "table": table,
+00140:             "column": col,
+00141:             "total_rows": n,
+00142:             "missing_rows": missing,
+00143:             "completeness_percent": round(
+00144:                 100 * (n - missing) / n, 2
+00145:             ) if n else 100.0
+00146:         })
+00147:
+00148: completeness_df = pd.DataFrame(completeness_rows)
+00149:
+00150: completeness_score = (
+00151:     100 * (total_cells - total_missing) / total_cells
+00152:     if total_cells else 100.0
+00153: )
+00154:
+00155: # ============================================================
+00156: # 4. UNIQUENESS SCORE — PRIMARY KEYS
+00157: # ============================================================
+00158:
+00159: unique_detail = []
+00160: total_pk_rows = 0
+00161: total_duplicate_rows = 0
+00162:
+00163: for table in sorted(available_tables):
+00164:
+00165:     pk = inspector.get_pk_constraint(
+00166:         table, schema=schema
+00167:     ).get("constrained_columns") or []
+00168:
+00169:     if not pk:
+00170:         continue
+00171:
+00172:     group_cols = ", ".join(qi(c) for c in pk)
+00173:
+00174:     with engine.connect() as conn:
+00175:         row_count = int(conn.execute(
+00176:             text(f"SELECT COUNT(*) FROM {qt(table)}")
+00177:         ).scalar_one())
+00178:
+00179:         if row_count == 0:
+00180:             continue
+00181:
+00182:         duplicates = int(conn.execute(text(f"""
+00183:             SELECT COALESCE(SUM(n - 1), 0)
+00184:             FROM (
+00185:                 SELECT COUNT(*) AS n
+00186:                 FROM {qt(table)}
+00187:                 GROUP BY {group_cols}
+00188:                 HAVING COUNT(*) > 1
+00189:             ) d
+00190:         """)).scalar_one())
+00191:
+00192:     total_pk_rows += row_count
+00193:     total_duplicate_rows += duplicates
+00194:
+00195:     unique_detail.append({
+00196:         "table": table,
+00197:         "primary_key": ", ".join(pk),
+00198:         "rows": row_count,
+00199:         "duplicate_rows": duplicates,
+00200:         "status": "PASS" if duplicates == 0 else "REVIEW"
+00201:     })
+00202:
+00203: uniqueness_df = pd.DataFrame(unique_detail)
+00204:
+00205: uniqueness_score = (
+00206:     100 * (total_pk_rows - total_duplicate_rows) / total_pk_rows
+00207:     if total_pk_rows else 100.0
+00208: )
+00209:
+00210: # ============================================================
+00211: # 5. VALIDITY SCORE — NPI CHECKSUM
+00212: # ============================================================
+00213:
+00214: def valid_npi(value):
+00215:     if value is None:
+00216:         return False
+00217:
+00218:     digits = re.sub(r"\D", "", str(value))
+00219:
+00220:     if len(digits) != 10:
+00221:         return False
+00222:
+00223:     full = "80840" + digits
+00224:     total = 0
+00225:
+00226:     for i, char in enumerate(reversed(full)):
+00227:         digit = int(char)
+00228:
+00229:         if i % 2 == 1:
+00230:             digit *= 2
+00231:             if digit > 9:
+00232:                 digit -= 9
+00233:
+00234:         total += digit
+00235:
+00236:     return total % 10 == 0
+00237:
+00238: with engine.connect() as conn:
+00239:     npi_values = conn.execute(text("""
+00240:         SELECT npi
+00241:         FROM nppes_providers
+00242:         WHERE npi IS NOT NULL
+00243:     """)).scalars().all()
+00244:
+00245: valid_count = sum(valid_npi(x) for x in npi_values)
+00246: invalid_count = len(npi_values) - valid_count
+00247:
+00248: validity_score = (
+00249:     100 * valid_count / len(npi_values)
+00250:     if npi_values else 100.0
+00251: )
+00252:
+00253: # ============================================================
+00254: # 6. CONSISTENCY SCORE — FOREIGN KEYS
+00255: # ============================================================
+00256:
+00257: fk_details = []
+00258: fk_checked = 0
+00259: fk_orphans = 0
+00260:
+00261: for child_table in sorted(available_tables):
+00262:
+00263:     foreign_keys = inspector.get_foreign_keys(
+00264:         child_table, schema=schema
+00265:     )
+00266:
+00267:     for fk in foreign_keys:
+00268:
+00269:         child_cols = fk.get("constrained_columns") or []
+00270:         parent_cols = fk.get("referred_columns") or []
+00271:         parent_table = fk.get("referred_table")
+00272:         parent_schema = fk.get("referred_schema") or schema
+00273:
+00274:         if not child_cols or not parent_cols or not parent_table:
+00275:             continue
+00276:
+00277:         child_condition = " AND ".join(
+00278:             f"c.{qi(c)} IS NOT NULL" for c in child_cols
+00279:         )
+00280:
+00281:         join_condition = " AND ".join(
+00282:             f"c.{qi(c)} = p.{qi(p)}"
+00283:             for c, p in zip(child_cols, parent_cols)
+00284:         )
+00285:
+00286:         child_sql = qt(child_table)
+00287:         parent_sql = qt(parent_table, parent_schema)
+00288:
+00289:         with engine.connect() as conn:
+00290:
+00291:             checked = int(conn.execute(text(f"""
+00292:                 SELECT COUNT(*)
+00293:                 FROM {child_sql} c
+00294:                 WHERE {child_condition}
+00295:             """)).scalar_one())
+00296:
+00297:             orphans = int(conn.execute(text(f"""
+00298:                 SELECT COUNT(*)
+00299:                 FROM {child_sql} c
+00300:                 LEFT JOIN {parent_sql} p
+00301:                     ON {join_condition}
+00302:                 WHERE {child_condition}
+00303:                   AND p.{qi(parent_cols[0])} IS NULL
+00304:             """)).scalar_one())
+00305:
+00306:         fk_checked += checked
+00307:         fk_orphans += orphans
+00308:
+00309:         fk_details.append({
+00310:             "child_table": child_table,
+00311:             "parent_table": parent_table,
+00312:             "checked_rows": checked,
+00313:             "orphan_rows": orphans,
+00314:             "status": "PASS" if orphans == 0 else "REVIEW"
+00315:         })
+00316:
+00317: consistency_score = (
+00318:     100 * (fk_checked - fk_orphans) / fk_checked
+00319:     if fk_checked else 100.0
+00320: )
+00321:
+00322: fk_df = pd.DataFrame(fk_details)
+00323:
+00324: # ============================================================
+00325: # 7. QUALITY SCORE SUMMARY
+00326: # ============================================================
+
+--- LINES 335-398 ---
+00335:     },
+00336:     {
+00337:         "dimension": "Uniqueness",
+00338:         "score": round(uniqueness_score, 2),
+00339:         "tested": total_pk_rows,
+00340:         "exceptions": total_duplicate_rows,
+00341:         "scope": "Primary keys in populated database tables"
+00342:     },
+00343:     {
+00344:         "dimension": "Validity",
+00345:         "score": round(validity_score, 2),
+00346:         "tested": len(npi_values),
+00347:         "exceptions": invalid_count,
+00348:         "scope": "NPI format and checksum"
+00349:     },
+00350:     {
+00351:         "dimension": "Consistency",
+00352:         "score": round(consistency_score, 2),
+00353:         "tested": fk_checked,
+00354:         "exceptions": fk_orphans,
+00355:         "scope": "Declared foreign-key relationships"
+00356:     }
+00357: ])
+00358:
+00359: overall_score = round(scores_df["score"].mean(), 2)
+00360:
+00361: # ============================================================
+00362: # 8. DOCUMENTED SOURCE RECONCILIATION FINDINGS
+00363: # ============================================================
+00364:
+00365: findings_df = pd.DataFrame([
+00366:     [
+00367:         "FDA",
+00368:         "158 database-only ingredient keys",
+00369:         "REVIEW",
+00370:         "Investigate historical records; do not delete automatically."
+00371:     ],
+00372:     [
+00373:         "FDA",
+00374:         "Product field mismatches across 14 fields",
+00375:         "REVIEW",
+00376:         "Investigate source version and ETL mapping."
+00377:     ],
+00378:     [
+00379:         "FDA",
+00380:         "136,485/136,485 NDC identity matches",
+00381:         "PASS",
+00382:         "Identifier reconciliation for compared source snapshot."
+00383:     ],
+00384:     [
+00385:         "FDA",
+00386:         "257,248/257,248 package matches",
+00387:         "PASS",
+00388:         "Package field reconciliation for compared source snapshot."
+00389:     ],
+00390:     [
+00391:         "DailyMed",
+00392:         "303/303 labels found in source archive",
+00393:         "PASS",
+00394:         "Source archive identity reconciliation."
+00395:     ],
+00396:     [
+00397:         "DailyMed",
+00398:         "17 database titles missing; 2 source titles missing",
+
+====================================================================================================
+NOTEBOOK: notebooks/quality/00_advanced_data_quality_part1_reconciliation.ipynb.ipynb
+CELL INDEX: 71
+TOTAL CELL LINES: 190
+EXECUTION CALLS: 6
+SQL KEYWORD LINES: 9
+====================================================================================================
+
+--- LINES 1-138 ---
+00001: from pathlib import Path
+00002: from datetime import datetime
+00003: from sqlalchemy import inspect, text
+00004: import pandas as pd
+00005:
+00006: # READ-ONLY: DailyMed + NPPES integrity audit
+00007: tables = [
+00008:     "dailymed_labels",
+00009:     "dailymed_label_products",
+00010:     "nppes_providers",
+00011:     "nppes_provider_taxonomies",
+00012: ]
+00013:
+00014: inspector = inspect(engine)
+00015: quote = engine.dialect.identifier_preparer.quote
+00016: stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+00017:
+00018: summary_rows, column_rows, fk_rows = [], [], []
+00019:
+00020: def qtable(table, schema=None):
+00021:     return f"{quote(schema)}.{quote(table)}" if schema else quote(table)
+00022:
+00023: for table in tables:
+00024:     schema = None
+00025:     cols = inspector.get_columns(table, schema=schema)
+00026:     if not cols:
+00027:         print(f"TABLE NOT FOUND: {table}")
+00028:         continue
+00029:
+00030:     tbl = qtable(table, schema)
+00031:     col_names = [c["name"] for c in cols]
+00032:     pk_cols = inspector.get_pk_constraint(table, schema=schema).get("constrained_columns") or []
+00033:
+00034:     with engine.connect() as conn:
+00035:         row_count = conn.execute(text(f"SELECT COUNT(*) FROM {tbl}")).scalar_one()
+00036:
+00037:         # Column-level NULL and blank checks
+00038:         for c in cols:
+00039:             name = c["name"]
+00040:             qc = quote(name)
+00041:             type_name = str(c["type"]).lower()
+00042:             is_text = any(x in type_name for x in ["char", "text", "string"])
+00043:
+00044:             sql = f"SELECT COUNT(*) FILTER (WHERE {qc} IS NULL)"
+00045:             if is_text:
+00046:                 sql += f", COUNT(*) FILTER (WHERE {qc} IS NOT NULL AND BTRIM({qc}) = '')"
+00047:             else:
+00048:                 sql += ", 0"
+00049:             null_count, blank_count = conn.execute(text(sql + f" FROM {tbl}")).one()
+00050:
+00051:             column_rows.append({
+00052:                 "table": table,
+00053:                 "column": name,
+00054:                 "nullable_in_schema": c.get("nullable"),
+00055:                 "null_count": null_count,
+00056:                 "blank_count": blank_count,
+00057:                 "null_percent": round(null_count / row_count * 100, 2) if row_count else 0,
+00058:             })
+00059:
+00060:         # Primary key integrity
+00061:         pk_null_rows, duplicate_pk_groups = 0, 0
+00062:         if pk_cols:
+00063:             pk_expr = [quote(x) for x in pk_cols]
+00064:             null_condition = " OR ".join(f"{x} IS NULL" for x in pk_expr)
+00065:             pk_null_rows = conn.execute(
+00066:                 text(f"SELECT COUNT(*) FROM {tbl} WHERE {null_condition}")
+00067:             ).scalar_one()
+00068:
+00069:             group_cols = ", ".join(pk_expr)
+00070:             duplicate_pk_groups = conn.execute(text(f"""
+00071:                 SELECT COUNT(*) FROM (
+00072:                     SELECT {group_cols}
+00073:                     FROM {tbl}
+00074:                     GROUP BY {group_cols}
+00075:                     HAVING COUNT(*) > 1
+00076:                 ) d
+00077:             """)).scalar_one()
+00078:
+00079:     # Foreign key integrity
+00080:     fks = inspector.get_foreign_keys(table, schema=schema)
+00081:     total_orphans = 0
+00082:
+00083:     for fk in fks:
+00084:         child_cols = fk.get("constrained_columns") or []
+00085:         parent_cols = fk.get("referred_columns") or []
+00086:         parent_table = fk.get("referred_table")
+00087:         parent_schema = fk.get("referred_schema")
+00088:
+00089:         if not child_cols or not parent_cols or not parent_table:
+00090:             continue
+00091:
+00092:         child_table_sql = qtable(table, schema)
+00093:         parent_table_sql = qtable(parent_table, parent_schema)
+00094:
+00095:         join_condition = " AND ".join(
+00096:             f"c.{quote(a)} = p.{quote(b)}"
+00097:             for a, b in zip(child_cols, parent_cols)
+00098:         )
+00099:         complete_condition = " AND ".join(
+00100:             f"c.{quote(a)} IS NOT NULL" for a in child_cols
+00101:         )
+00102:
+00103:         with engine.connect() as conn:
+00104:             checked = conn.execute(text(f"""
+00105:                 SELECT COUNT(*) FROM {child_table_sql} c
+00106:                 WHERE {complete_condition}
+00107:             """)).scalar_one()
+00108:
+00109:             orphan_count = conn.execute(text(f"""
+00110:                 SELECT COUNT(*) FROM {child_table_sql} c
+00111:                 LEFT JOIN {parent_table_sql} p
+00112:                     ON {join_condition}
+00113:                 WHERE {complete_condition}
+00114:                   AND p.{quote(parent_cols[0])} IS NULL
+00115:             """)).scalar_one()
+00116:
+00117:         total_orphans += orphan_count
+00118:         fk_rows.append({
+00119:             "child_table": table,
+00120:             "parent_table": parent_table,
+00121:             "child_columns": ", ".join(child_cols),
+00122:             "parent_columns": ", ".join(parent_cols),
+00123:             "checked_rows": checked,
+00124:             "orphan_rows": orphan_count,
+00125:             "status": "PASS" if orphan_count == 0 else "REVIEW",
+00126:         })
+00127:
+00128:     summary_rows.append({
+00129:         "table": table,
+00130:         "rows": row_count,
+00131:         "primary_key": ", ".join(pk_cols) if pk_cols else "NOT FOUND",
+00132:         "pk_null_rows": pk_null_rows,
+00133:         "duplicate_pk_groups": duplicate_pk_groups,
+00134:         "foreign_keys": len(fks),
+00135:         "fk_orphan_rows": total_orphans,
+00136:         "status": (
+00137:             "PASS"
+00138:             if pk_cols and pk_null_rows == 0
+
+====================================================================================================
+NOTEBOOK: notebooks/quality/00_advanced_data_quality_part1_reconciliation.ipynb.ipynb
+CELL INDEX: 132
+TOTAL CELL LINES: 600
+EXECUTION CALLS: 5
+SQL KEYWORD LINES: 29
+====================================================================================================
+
+--- LINES 1-374 ---
+00001: from pathlib import Path
+00002: from zipfile import ZipFile
+00003: from io import BytesIO
+00004: from collections import defaultdict
+00005: import xml.etree.ElementTree as ET
+00006: import pandas as pd
+00007: import sqlalchemy as sa
+00008:
+00009: # ============================================================
+00010: # DAILYMED COMPLETE RECONCILIATION
+00011: # DM-003 / DM-004 / DM-005 / DM-006 / DM-007
+00012: # READ ONLY
+00013: # ============================================================
+00014:
+00015: root = Path(r"E:\Projects\pharmacy-management-system")
+00016: archive_path = root / "data/raw/dailymed/dm_spl_daily_update_12112026.zip"
+00017: tables_dir = root / "reports/quality/tables"
+00018:
+00019: labels = sa.Table("dailymed_labels", sa.MetaData(), autoload_with=engine)
+00020: links = sa.Table("dailymed_label_products", sa.MetaData(), autoload_with=engine)
+00021: products = sa.Table("products", sa.MetaData(), autoload_with=engine)
+00022: packages = sa.Table("product_packages", sa.MetaData(), autoload_with=engine)
+00023:
+00024: def digits(value):
+00025:     return "".join(ch for ch in str(value or "") if ch.isdigit())
+00026:
+00027: def local_name(tag):
+00028:     return tag.split("}")[-1] if "}" in tag else tag
+00029:
+00030: def read_count(connection, table):
+00031:     return connection.execute(
+00032:         sa.select(sa.func.count()).select_from(table)
+00033:     ).scalar_one()
+00034:
+00035: # ------------------------------------------------------------
+00036: # 1. BASELINE COUNTS
+00037: # ------------------------------------------------------------
+00038:
+00039: print("=" * 90)
+00040: print("1. DAILYMED BASELINE")
+00041: print("=" * 90)
+00042:
+00043: with engine.connect() as conn:
+00044:     print("Labels:", read_count(conn, labels))
+00045:     print("Label-product links:", read_count(conn, links))
+00046:     print("FDA products:", read_count(conn, products))
+00047:     print("FDA packages:", read_count(conn, packages))
+00048:
+00049:     print(
+00050:         "Unique label set_ids:",
+00051:         conn.execute(
+00052:             sa.select(sa.func.count(sa.distinct(labels.c.set_id)))
+00053:         ).scalar_one()
+00054:     )
+00055:     print(
+00056:         "Unique link set_ids:",
+00057:         conn.execute(
+00058:             sa.select(sa.func.count(sa.distinct(links.c.set_id)))
+00059:         ).scalar_one()
+00060:     )
+00061:     print(
+00062:         "Unique link NDCs:",
+00063:         conn.execute(
+00064:             sa.select(sa.func.count(sa.distinct(links.c.ndc)))
+00065:         ).scalar_one()
+00066:     )
+00067:
+00068: # ------------------------------------------------------------
+00069: # 2. DM-003 — LABELS WITHOUT PRODUCT LINKS
+00070: # ------------------------------------------------------------
+00071:
+00072: print("\n" + "=" * 90)
+00073: print("2. DM-003 — ORPHAN LABELS")
+00074: print("=" * 90)
+00075:
+00076: orphan_query = (
+00077:     sa.select(
+00078:         labels.c.set_id,
+00079:         labels.c.document_id,
+00080:         labels.c.title,
+00081:         labels.c.manufacturer,
+00082:         labels.c.category,
+00083:         labels.c.source_filename
+00084:     )
+00085:     .where(
+00086:         ~sa.exists(
+00087:             sa.select(1)
+00088:             .select_from(links)
+00089:             .where(links.c.set_id == labels.c.set_id)
+00090:         )
+00091:     )
+00092:     .order_by(labels.c.set_id)
+00093: )
+00094:
+00095: with engine.connect() as conn:
+00096:     orphan_df = pd.read_sql(orphan_query, conn)
+00097:
+00098: print("Orphan labels:", len(orphan_df))
+00099: print(orphan_df.to_string(index=False))
+00100:
+00101: orphan_set_ids = set(
+00102:     orphan_df["set_id"].dropna().astype(str).str.lower()
+00103: )
+00104:
+00105: # ------------------------------------------------------------
+00106: # 3. DM-004 — MULTIPLE PRODUCTS PER LABEL
+00107: # ------------------------------------------------------------
+00108:
+00109: print("\n" + "=" * 90)
+00110: print("3. DM-004 — MULTI-PRODUCT LABELS")
+00111: print("=" * 90)
+00112:
+00113: multi_query = (
+00114:     sa.select(
+00115:         links.c.set_id,
+00116:         sa.func.count(
+00117:             sa.distinct(links.c.product_id)
+00118:         ).label("product_count"),
+00119:         sa.func.count(
+00120:             sa.distinct(links.c.ndc)
+00121:         ).label("ndc_count")
+00122:     )
+00123:     .group_by(links.c.set_id)
+00124:     .having(
+00125:         sa.func.count(sa.distinct(links.c.product_id)) > 1
+00126:     )
+00127:     .order_by(
+00128:         sa.func.count(sa.distinct(links.c.product_id)).desc()
+00129:     )
+00130: )
+00131:
+00132: with engine.connect() as conn:
+00133:     multi_df = pd.read_sql(multi_query, conn)
+00134:
+00135: print("Labels with multiple products:", len(multi_df))
+00136: print("Product links in multi-product groups:",
+00137:       int(multi_df["product_count"].sum()) if len(multi_df) else 0)
+00138: print("\nAll multi-product groups:")
+00139: print(multi_df.to_string(index=False))
+00140:
+00141: # Product and NDC detail for each multi-product label.
+00142: multi_details = pd.DataFrame()
+00143:
+00144: if not multi_df.empty:
+00145:     multi_details_query = (
+00146:         sa.select(
+00147:             links.c.set_id,
+00148:             links.c.ndc.label("label_ndc"),
+00149:             links.c.product_id,
+00150:             products.c.ndc.label("fda_product_ndc"),
+00151:             products.c.product_name,
+00152:             products.c.manufacturer
+00153:         )
+00154:         .select_from(
+00155:             links.join(
+00156:                 products,
+00157:                 links.c.product_id == products.c.product_id
+00158:             )
+00159:         )
+00160:         .where(links.c.set_id.in_(multi_df["set_id"].tolist()))
+00161:         .order_by(links.c.set_id, links.c.ndc)
+00162:     )
+00163:
+00164:     with engine.connect() as conn:
+00165:         multi_details = pd.read_sql(multi_details_query, conn)
+00166:
+00167:     print("\nMulti-product relationship details:")
+00168:     print(multi_details.to_string(index=False))
+00169:
+00170: # ------------------------------------------------------------
+00171: # 4. DM-005 — NDC LINKED TO MULTIPLE LABELS
+00172: # ------------------------------------------------------------
+00173:
+00174: print("\n" + "=" * 90)
+00175: print("4. DM-005 — MULTI-LABEL NDCs")
+00176: print("=" * 90)
+00177:
+00178: multi_ndc_query = (
+00179:     sa.select(
+00180:         links.c.ndc,
+00181:         sa.func.count(
+00182:             sa.distinct(links.c.set_id)
+00183:         ).label("label_count"),
+00184:         sa.func.count(
+00185:             sa.distinct(links.c.product_id)
+00186:         ).label("product_count")
+00187:     )
+00188:     .where(links.c.ndc.is_not(None))
+00189:     .group_by(links.c.ndc)
+00190:     .having(
+00191:         sa.func.count(sa.distinct(links.c.set_id)) > 1
+00192:     )
+00193:     .order_by(links.c.ndc)
+00194: )
+00195:
+00196: with engine.connect() as conn:
+00197:     multi_ndc_df = pd.read_sql(multi_ndc_query, conn)
+00198:
+00199: print("NDCs linked to multiple labels:", len(multi_ndc_df))
+00200: print(multi_ndc_df.to_string(index=False))
+00201:
+00202: multi_ndc_details = pd.DataFrame()
+00203:
+00204: if not multi_ndc_df.empty:
+00205:     multi_ndc_details_query = (
+00206:         sa.select(
+00207:             links.c.ndc,
+00208:             links.c.set_id,
+00209:             labels.c.document_id,
+00210:             labels.c.title,
+00211:             labels.c.manufacturer,
+00212:             links.c.product_id,
+00213:             products.c.product_name
+00214:         )
+00215:         .select_from(
+00216:             links.join(
+00217:                 labels, links.c.set_id == labels.c.set_id
+00218:             ).join(
+00219:                 products, links.c.product_id == products.c.product_id
+00220:             )
+00221:         )
+00222:         .where(links.c.ndc.in_(multi_ndc_df["ndc"].tolist()))
+00223:         .order_by(links.c.ndc, links.c.set_id)
+00224:     )
+00225:
+00226:     with engine.connect() as conn:
+00227:         multi_ndc_details = pd.read_sql(
+00228:             multi_ndc_details_query, conn
+00229:         )
+00230:
+00231:     print("\nMulti-label NDC details:")
+00232:     print(multi_ndc_details.to_string(index=False))
+00233:
+00234: # ------------------------------------------------------------
+00235: # 5. NDC LINK VERSUS FDA PRODUCT/PACKAGE
+00236: # ------------------------------------------------------------
+00237:
+00238: print("\n" + "=" * 90)
+00239: print("5. DAILYMED LINK NDC — FDA PRODUCT/PACKAGE COMPARISON")
+00240: print("=" * 90)
+00241:
+00242: link_detail_query = (
+00243:     sa.select(
+00244:         links.c.set_id,
+00245:         links.c.ndc.label("label_ndc"),
+00246:         links.c.product_id,
+00247:         products.c.ndc.label("fda_product_ndc"),
+00248:         products.c.product_name
+00249:     )
+00250:     .select_from(
+00251:         links.join(
+00252:             products,
+00253:             links.c.product_id == products.c.product_id
+00254:         )
+00255:     )
+00256: )
+00257:
+00258: with engine.connect() as conn:
+00259:     link_detail_df = pd.read_sql(link_detail_query, conn)
+00260:
+00261: package_query = sa.select(
+00262:     packages.c.product_id,
+00263:     packages.c.package_ndc
+00264: )
+00265:
+00266: with engine.connect() as conn:
+00267:     package_df = pd.read_sql(package_query, conn)
+00268:
+00269: packages_by_product = defaultdict(set)
+00270:
+00271: for row in package_df.itertuples(index=False):
+00272:     key = digits(row.package_ndc)
+00273:     if key:
+00274:         packages_by_product[row.product_id].add(key)
+00275:
+00276: comparison_rows = []
+00277:
+00278: for row in link_detail_df.itertuples(index=False):
+00279:     label_ndc = digits(row.label_ndc)
+00280:     product_ndc = digits(row.fda_product_ndc)
+00281:     product_package_ndcs = packages_by_product.get(
+00282:         row.product_id, set()
+00283:     )
+00284:
+00285:     product_match = bool(
+00286:         label_ndc and product_ndc and label_ndc == product_ndc
+00287:     )
+00288:     package_match = label_ndc in product_package_ndcs if label_ndc else False
+00289:
+00290:     comparison_rows.append({
+00291:         "set_id": row.set_id,
+00292:         "label_ndc": row.label_ndc,
+00293:         "product_id": row.product_id,
+00294:         "fda_product_ndc": row.fda_product_ndc,
+00295:         "product_match": product_match,
+00296:         "package_match": package_match,
+00297:         "unmatched": not (product_match or package_match)
+00298:     })
+00299:
+00300: ndc_comparison_df = pd.DataFrame(comparison_rows)
+00301:
+00302: print("Link rows compared:", len(ndc_comparison_df))
+00303: print("Exact product NDC matches:",
+00304:       int(ndc_comparison_df["product_match"].sum()))
+00305: print("Exact package NDC matches:",
+00306:       int(ndc_comparison_df["package_match"].sum()))
+00307: print("No exact product/package match:",
+00308:       int(ndc_comparison_df["unmatched"].sum()))
+00309:
+00310: print("\nUnmatched link rows:")
+00311: unmatched_df = ndc_comparison_df[
+00312:     ndc_comparison_df["unmatched"]
+00313: ]
+00314: print(unmatched_df.to_string(index=False))
+00315:
+00316: # ------------------------------------------------------------
+00317: # 6. DM-006 — MISSING TITLES
+00318: # ------------------------------------------------------------
+00319:
+00320: print("\n" + "=" * 90)
+00321: print("6. DM-006 — MISSING TITLES")
+00322: print("=" * 90)
+00323:
+00324: missing_title_query = (
+00325:     sa.select(
+00326:         labels.c.set_id,
+00327:         labels.c.document_id,
+00328:         labels.c.manufacturer,
+00329:         labels.c.category,
+00330:         labels.c.source_filename
+00331:     )
+00332:     .where(
+00333:         sa.or_(
+00334:             labels.c.title.is_(None),
+00335:             sa.func.trim(labels.c.title) == ""
+00336:         )
+00337:     )
+00338:     .order_by(labels.c.set_id)
+00339: )
+00340:
+00341: with engine.connect() as conn:
+00342:     missing_title_df = pd.read_sql(
+00343:         missing_title_query, conn
+00344:     )
+00345:
+00346: print("Database labels with missing title:", len(missing_title_df))
+00347: print(missing_title_df.to_string(index=False))
+00348:
+00349: # The earlier complete source XML audit found all 19 source
+00350: # documents, but their direct document/title text was empty.
+00351: print(
+00352:     "Prior source XML audit: 19/19 source documents matched; "
+00353:     "direct document title text was empty in all 19."
+00354: )
+00355:
+00356: # ------------------------------------------------------------
+00357: # 7. DM-007 — FIND AND INSPECT NDC EVIDENCE
+00358: # ------------------------------------------------------------
+00359:
+00360: print("\n" + "=" * 90)
+00361: print("7. DM-007 — PACKAGE/PRODUCT NDC EVIDENCE")
+00362: print("=" * 90)
+00363:
+00364: evidence_files = []
+00365:
+00366: if tables_dir.exists():
+00367:     evidence_files = sorted(
+00368:         path for path in tables_dir.glob("*.csv")
+00369:         if "ndc" in path.name.lower()
+00370:         or "dailymed" in path.name.lower()
+00371:     )
+00372:
+00373: print("Candidate evidence files:", len(evidence_files))
+00374:
+
+--- LINES 385-430 ---
+00385:             col for col in frame.columns
+00386:             if any(
+00387:                 term in col.lower()
+00388:                 for term in [
+00389:                     "ndc", "match", "status",
+00390:                     "package", "product", "reason"
+00391:                 ]
+00392:             )
+00393:         ]
+00394:
+00395:         if relevant_columns:
+00396:             print("Relevant fields:")
+00397:             print(
+00398:                 frame[relevant_columns].head(20).to_string(index=False)
+00399:             )
+00400:         else:
+00401:             print(frame.head(5).to_string(index=False))
+00402:
+00403:     except Exception as exc:
+00404:         print("READ ERROR:", path.name, repr(exc))
+00405:
+00406: # ------------------------------------------------------------
+00407: # 8. DM-003 — SCAN SIX ORPHAN SOURCE XML FILES
+00408: # ------------------------------------------------------------
+00409:
+00410: print("\n" + "=" * 90)
+00411: print("8. DM-003 — ORPHAN SPL SOURCE NDC AUDIT")
+00412: print("=" * 90)
+00413:
+00414: NDC_CODE_SYSTEM = "2.16.840.1.113883.6.69"
+00415: orphan_source = {}
+00416: xml_errors = 0
+00417: nested_errors = 0
+00418: xml_files_scanned = 0
+00419:
+00420: with ZipFile(archive_path, "r") as outer:
+00421:     nested_zips = [
+00422:         name for name in outer.namelist()
+00423:         if name.lower().endswith(".zip")
+00424:         and not name.endswith("/")
+00425:     ]
+00426:
+00427:     for nested_name in nested_zips:
+00428:         try:
+00429:             with ZipFile(BytesIO(outer.read(nested_name)), "r") as inner:
+00430:                 for xml_name in inner.namelist():
+
+====================================================================================================
+NOTEBOOK: research/source_integration/01_source_discovery_and_metadata.ipynb
+CELL INDEX: 49
+TOTAL CELL LINES: 661
+EXECUTION CALLS: 5
+SQL KEYWORD LINES: 15
+====================================================================================================
+
+--- LINES 21-135 ---
+00021:
+00022: from pathlib import Path
+00023: from zipfile import ZipFile
+00024: from collections import Counter
+00025: from sqlalchemy import text
+00026: import hashlib
+00027: import csv
+00028: import io
+00029: import sys
+00030: import xml.etree.ElementTree as ET
+00031: import re
+00032:
+00033: # ------------------------------------------------------------
+00034: # 1. PROJECT CONFIGURATION
+00035: # ------------------------------------------------------------
+00036:
+00037: ROOT = Path(r"E:\Projects\pharmacy-management-system")
+00038:
+00039: SOURCES = {
+00040:     "DAILYMED": ROOT / (
+00041:         "data/raw/dailymed/"
+00042:         "dm_spl_daily_update_12112026.zip"
+00043:     ),
+00044:     "NPPES": ROOT / (
+00045:         "data/raw/nppes/"
+00046:         "NPPES_Data_Dissemination_November_2026_V2.zip"
+00047:     ),
+00048: }
+00049:
+00050: REPORT_DIR = ROOT / "reports/quality"
+00051: REPORT_PATH = (
+00052:     REPORT_DIR / "DAILYMED_NPPES_SOURCE_ASSESSMENT.txt"
+00053: )
+00054:
+00055: if str(ROOT) not in sys.path:
+00056:     sys.path.insert(0, str(ROOT))
+00057:
+00058: from src.etl.common.database import get_connection
+00059:
+00060: report_lines = []
+00061:
+00062: def emit(value=""):
+00063:     value = str(value)
+00064:     print(value)
+00065:     report_lines.append(value)
+00066:
+00067: emit("=" * 100)
+00068: emit("PHARMACYOS — DAILYMED & NPPES SOURCE ASSESSMENT")
+00069: emit("=" * 100)
+00070:
+00071: # ------------------------------------------------------------
+00072: # 2. ARCHIVE VERIFICATION
+00073: # ------------------------------------------------------------
+00074:
+00075: archive_results = {}
+00076:
+00077: def sha256_file(path):
+00078:
+00079:     digest = hashlib.sha256()
+00080:
+00081:     with path.open("rb") as file:
+00082:         for chunk in iter(
+00083:             lambda: file.read(1024 * 1024),
+00084:             b""
+00085:         ):
+00086:             digest.update(chunk)
+00087:
+00088:     return digest.hexdigest()
+00089:
+00090:
+00091: def inspect_archive(label, path):
+00092:
+00093:     emit("\n" + "=" * 95)
+00094:     emit(f"{label} — ARCHIVE VERIFICATION")
+00095:     emit("=" * 95)
+00096:
+00097:     if not path.exists():
+00098:         emit("STATUS: ARCHIVE NOT FOUND")
+00099:         archive_results[label] = {
+00100:             "exists": False
+00101:         }
+00102:         return
+00103:
+00104:     size_bytes = path.stat().st_size
+00105:     digest = sha256_file(path)
+00106:
+00107:     with ZipFile(path, "r") as zf:
+00108:
+00109:         members = [
+00110:             info for info in zf.infolist()
+00111:             if not info.is_dir()
+00112:         ]
+00113:
+00114:         bad_member = zf.testzip()
+00115:
+00116:         extension_counts = Counter(
+00117:             Path(info.filename).suffix.lower() or "[no extension]"
+00118:             for info in members
+00119:         )
+00120:
+00121:         compressed_bytes = sum(
+00122:             info.compress_size for info in members
+00123:         )
+00124:
+00125:         uncompressed_bytes = sum(
+00126:             info.file_size for info in members
+00127:         )
+00128:
+00129:         result = {
+00130:             "exists": True,
+00131:             "path": str(path),
+00132:             "archive_size_bytes": size_bytes,
+00133:             "sha256": digest,
+00134:             "zip_integrity": (
+00135:                 "PASSED" if bad_member is None
+
+--- LINES 154-449 ---
+00154:     emit(f"Total uncompressed member size: {uncompressed_bytes:,} bytes")
+00155:     emit("File types:")
+00156:
+00157:     for extension, count in sorted(extension_counts.items()):
+00158:         emit(f"  {extension}: {count:,}")
+00159:
+00160:     emit("\nFirst 20 archive members:")
+00161:
+00162:     for info in members[:20]:
+00163:         emit(
+00164:             f"  {info.filename} "
+00165:             f"| {info.file_size:,} bytes"
+00166:         )
+00167:
+00168:     if bad_member is not None:
+00169:         raise RuntimeError(
+00170:             f"{label} ZIP integrity check failed: {bad_member}"
+00171:         )
+00172:
+00173:
+00174: for label, path in SOURCES.items():
+00175:     inspect_archive(label, path)
+00176:
+00177: # ------------------------------------------------------------
+00178: # 3. DAILYMED XML STRUCTURE INSPECTION
+00179: # ------------------------------------------------------------
+00180:
+00181: emit("\n" + "=" * 100)
+00182: emit("DAILYMED — XML STRUCTURE INSPECTION")
+00183: emit("=" * 100)
+00184:
+00185: dailymed_path = SOURCES["DAILYMED"]
+00186:
+00187: if dailymed_path.exists():
+00188:
+00189:     with ZipFile(dailymed_path, "r") as zf:
+00190:
+00191:         xml_members = [
+00192:             info.filename
+00193:             for info in zf.infolist()
+00194:             if not info.is_dir()
+00195:             and info.filename.lower().endswith(".xml")
+00196:         ]
+00197:
+00198:         emit(f"XML member count: {len(xml_members):,}")
+00199:
+00200:         for filename in xml_members[:5]:
+00201:
+00202:             emit(f"\nXML sample: {filename}")
+00203:
+00204:             try:
+00205:                 with zf.open(filename) as xml_file:
+00206:
+00207:                     iterator = ET.iterparse(
+00208:                         xml_file,
+00209:                         events=("start",)
+00210:                     )
+00211:
+00212:                     _, root_element = next(iterator)
+00213:
+00214:                     emit(f"Root element: {root_element.tag}")
+00215:                     emit(
+00216:                         "Root attributes: "
+00217:                         + str(dict(root_element.attrib))
+00218:                     )
+00219:
+00220:             except Exception as exc:
+00221:                 emit(
+00222:                     "XML sample inspection error: "
+00223:                     + f"{type(exc).__name__}: {exc}"
+00224:                 )
+00225:
+00226:         # Inspect small readme / metadata text members.
+00227:         text_members = [
+00228:             info.filename
+00229:             for info in zf.infolist()
+00230:             if not info.is_dir()
+00231:             and Path(info.filename).suffix.lower()
+00232:             in {".txt", ".readme", ".md"}
+00233:         ]
+00234:
+00235:         emit("\nDailyMed text/readme members:")
+00236:
+00237:         for filename in text_members[:5]:
+00238:             emit(f"  {filename}")
+00239:
+00240:             with zf.open(filename) as file:
+00241:                 preview = file.read(5000).decode(
+00242:                     "utf-8",
+00243:                     errors="replace"
+00244:                 )
+00245:
+00246:             for line in preview.splitlines()[:12]:
+00247:                 emit("    " + line[:250])
+00248:
+00249: # ------------------------------------------------------------
+00250: # 4. NPPES CSV STRUCTURE INSPECTION
+00251: # ------------------------------------------------------------
+00252:
+00253: emit("\n" + "=" * 100)
+00254: emit("CMS NPPES — CSV STRUCTURE INSPECTION")
+00255: emit("=" * 100)
+00256:
+00257: nppes_path = SOURCES["NPPES"]
+00258:
+00259: nppes_csv_headers = {}
+00260:
+00261: if nppes_path.exists():
+00262:
+00263:     with ZipFile(nppes_path, "r") as zf:
+00264:
+00265:         csv_members = [
+00266:             info.filename
+00267:             for info in zf.infolist()
+00268:             if not info.is_dir()
+00269:             and info.filename.lower().endswith(".csv")
+00270:         ]
+00271:
+00272:         emit(f"CSV member count: {len(csv_members):,}")
+00273:
+00274:         for filename in csv_members[:5]:
+00275:
+00276:             emit(f"\nCSV member: {filename}")
+00277:
+00278:             with zf.open(filename) as binary_file:
+00279:
+00280:                 text_file = io.TextIOWrapper(
+00281:                     binary_file,
+00282:                     encoding="utf-8-sig",
+00283:                     errors="replace",
+00284:                     newline=""
+00285:                 )
+00286:
+00287:                 reader = csv.reader(text_file)
+00288:
+00289:                 header = next(reader, [])
+00290:                 first_row = next(reader, None)
+00291:
+00292:                 nppes_csv_headers[filename] = header
+00293:
+00294:                 emit(f"Header column count: {len(header):,}")
+00295:                 emit("Header fields:")
+00296:
+00297:                 for index, field in enumerate(header, start=1):
+00298:                     emit(f"  {index:>3}. {field}")
+00299:
+00300:                 emit(
+00301:                     "First data row available: "
+00302:                     + ("YES" if first_row is not None else "NO")
+00303:                 )
+00304:
+00305:                 emit(
+00306:                     "First data row printed: NO "
+00307:                     "(record-level privacy protection)"
+00308:                 )
+00309:
+00310:                 text_file.detach()
+00311:
+00312: # ------------------------------------------------------------
+00313: # 5. NPPES README / DOCUMENTATION PREVIEW
+00314: # ------------------------------------------------------------
+00315:
+00316: emit("\n" + "=" * 100)
+00317: emit("NPPES — DOCUMENTATION MEMBERS")
+00318: emit("=" * 100)
+00319:
+00320: if nppes_path.exists():
+00321:
+00322:     with ZipFile(nppes_path, "r") as zf:
+00323:
+00324:         documentation = [
+00325:             info.filename
+00326:             for info in zf.infolist()
+00327:             if not info.is_dir()
+00328:             and Path(info.filename).suffix.lower()
+00329:             in {".txt", ".md", ".readme"}
+00330:         ]
+00331:
+00332:         emit("Documentation files:")
+00333:
+00334:         for filename in documentation[:10]:
+00335:             emit(f"  {filename}")
+00336:
+00337:             try:
+00338:                 with zf.open(filename) as file:
+00339:                     preview = file.read(6000).decode(
+00340:                         "utf-8",
+00341:                         errors="replace"
+00342:                     )
+00343:
+00344:                 for line in preview.splitlines()[:15]:
+00345:                     emit("    " + line[:250])
+00346:
+00347:             except Exception as exc:
+00348:                 emit(
+00349:                     f"    Read error: {type(exc).__name__}: {exc}"
+00350:                 )
+00351:
+00352: # ------------------------------------------------------------
+00353: # 6. POSTGRESQL INVENTORY — READ ONLY
+00354: # ------------------------------------------------------------
+00355:
+00356: emit("\n" + "=" * 100)
+00357: emit("POSTGRESQL — DAILYMED AND NPPES TABLE INVENTORY")
+00358: emit("=" * 100)
+00359:
+00360: database_tables = [
+00361:     "dailymed_labels",
+00362:     "dailymed_label_products",
+00363:     "drug_ingredients",
+00364:     "nppes_providers",
+00365:     "nppes_provider_taxonomies",
+00366: ]
+00367:
+00368: database_results = {}
+00369:
+00370: with get_connection() as connection:
+00371:
+00372:     connection.execute(
+00373:         text("SET TRANSACTION READ ONLY")
+00374:     )
+00375:
+00376:     read_only = connection.execute(
+00377:         text("SHOW transaction_read_only")
+00378:     ).scalar()
+00379:
+00380:     if str(read_only).lower() != "on":
+00381:         raise RuntimeError(
+00382:             "PostgreSQL READ ONLY mode verification failed."
+00383:         )
+00384:
+00385:     database_version = connection.execute(
+00386:         text("SELECT version()")
+00387:     ).scalar()
+00388:
+00389:     placeholders = {
+00390:         f"table_{i}": name
+00391:         for i, name in enumerate(database_tables)
+00392:     }
+00393:
+00394:     in_clause = ", ".join(
+00395:         f":table_{i}"
+00396:         for i in range(len(database_tables))
+00397:     )
+00398:
+00399:     column_query = text(f"""
+00400:         SELECT
+00401:             table_name,
+00402:             ordinal_position,
+00403:             column_name,
+00404:             data_type,
+00405:             is_nullable
+00406:         FROM information_schema.columns
+00407:         WHERE table_schema = 'public'
+00408:           AND table_name IN ({in_clause})
+00409:         ORDER BY table_name, ordinal_position
+00410:     """)
+00411:
+00412:     column_rows = connection.execute(
+00413:         column_query,
+00414:         placeholders
+00415:     ).mappings().all()
+00416:
+00417:     for table_name in database_tables:
+00418:
+00419:         count = connection.execute(
+00420:             text(
+00421:                 f'SELECT COUNT(*) FROM public."{table_name}"'
+00422:             )
+00423:         ).scalar()
+00424:
+00425:         columns = [
+00426:             dict(row)
+00427:             for row in column_rows
+00428:             if row["table_name"] == table_name
+00429:         ]
+00430:
+00431:         database_results[table_name] = {
+00432:             "row_count": count,
+00433:             "columns": columns,
+00434:         }
+00435:
+00436: emit(f"Database version: {database_version}")
+00437:
+00438: for table_name, result in database_results.items():
+00439:
+00440:     emit("\n" + "-" * 85)
+00441:     emit(f"TABLE: public.{table_name}")
+00442:     emit(f"Exact row count: {result['row_count']:,}")
+00443:     emit(f"Column count: {len(result['columns'])}")
+00444:
+00445:     for column in result["columns"]:
+00446:         emit(
+00447:             f"  {column['ordinal_position']:>2}. "
+00448:             f"{column['column_name']} "
+00449:             f"| {column['data_type']} "
+
+====================================================================================================
+NOTEBOOK: research/source_integration/01_source_discovery_and_metadata.ipynb
+CELL INDEX: 50
+TOTAL CELL LINES: 726
+EXECUTION CALLS: 3
+SQL KEYWORD LINES: 17
+====================================================================================================
+
+--- LINES 1-158 ---
+00001:
+00002:
+00003: # ============================================================
+00004: # PHARMACYOS — DAILYMED NESTED ZIP & NPPES FULL DATASET PROFILING
+00005: # ============================================================
+00006: # DAILYMED
+00007: # - Inspects all nested ZIP archives without extracting files.
+00008: # - Counts XML files and archive members by category.
+00009: # - Verifies nested ZIP integrity.
+00010: # - Inspects representative XML root elements.
+00011: # - Profiles added/deleted manifests.
+00012: #
+00013: # NPPES
+00014: # - Reads all primary CSV datasets in streaming mode.
+00015: # - Counts exact data rows and malformed-width rows.
+00016: # - Compares data headers with companion fileheader CSVs.
+00017: # - Does not print provider-level personal/business records.
+00018: #
+00019: # DATABASE
+00020: # - Reads exact existing PostgreSQL row counts.
+00021: # - Uses READ ONLY transaction.
+00022: #
+00023: # OUTPUT
+00024: # - Consolidated text report under reports/quality.
+00025: #
+00026: # SAFETY
+00027: # - No archive extraction.
+00028: # - No full CSV loaded into memory.
+00029: # - No ETL execution.
+00030: # - No database modification.
+00031: # - No source archive modification.
+00032: # ============================================================
+00033:
+00034: from pathlib import Path
+00035: from zipfile import ZipFile, BadZipFile
+00036: from collections import Counter, defaultdict
+00037: from io import BytesIO, TextIOWrapper
+00038: from sqlalchemy import text
+00039: import hashlib
+00040: import csv
+00041: import json
+00042: import sys
+00043: import xml.etree.ElementTree as ET
+00044:
+00045: # ------------------------------------------------------------
+00046: # 1. CONFIGURATION
+00047: # ------------------------------------------------------------
+00048:
+00049: ROOT = Path(r"E:\Projects\pharmacy-management-system")
+00050:
+00051: DAILYMED_ARCHIVE = (
+00052:     ROOT / "data/raw/dailymed/dm_spl_daily_update_12112026.zip"
+00053: )
+00054:
+00055: NPPES_ARCHIVE = (
+00056:     ROOT / "data/raw/nppes/"
+00057:     "NPPES_Data_Dissemination_November_2026_V2.zip"
+00058: )
+00059:
+00060: REPORT_DIR = ROOT / "reports/quality"
+00061:
+00062: REPORT_PATH = (
+00063:     REPORT_DIR / "DAILYMED_NPPES_DEEP_INSPECTION.txt"
+00064: )
+00065:
+00066: if str(ROOT) not in sys.path:
+00067:     sys.path.insert(0, str(ROOT))
+00068:
+00069: from src.etl.common.database import get_connection
+00070:
+00071: for archive_path in (DAILYMED_ARCHIVE, NPPES_ARCHIVE):
+00072:     if not archive_path.exists():
+00073:         raise FileNotFoundError(archive_path)
+00074:
+00075: report = []
+00076:
+00077: def log(*values, sep=" "):
+00078:     value = sep.join(str(item) for item in values)
+00079:     print(value)
+00080:     report.append(value)
+00081:
+00082:
+00083: def sha256_file(path):
+00084:     digest = hashlib.sha256()
+00085:
+00086:     with path.open("rb") as file:
+00087:         for chunk in iter(
+00088:             lambda: file.read(1024 * 1024),
+00089:             b""
+00090:         ):
+00091:             digest.update(chunk)
+00092:
+00093:     return digest.hexdigest()
+00094:
+00095:
+00096: log("=" * 100)
+00097: log("PHARMACYOS — DAILYMED & NPPES DEEP INSPECTION")
+00098: log("=" * 100)
+00099:
+00100: # ============================================================
+00101: # 2. DAILYMED — NESTED ZIP INSPECTION
+00102: # ============================================================
+00103:
+00104: log("\n" + "=" * 100)
+00105: log("DAILYMED — NESTED ZIP ARCHIVE INSPECTION")
+00106: log("=" * 100)
+00107:
+00108: daily_summary = {
+00109:     "outer_archive_members": 0,
+00110:     "nested_zip_count": 0,
+00111:     "nested_zip_valid": 0,
+00112:     "nested_zip_errors": 0,
+00113:     "inner_members": 0,
+00114:     "xml_count": 0,
+00115:     "other_extensions": Counter(),
+00116:     "categories": defaultdict(
+00117:         lambda: {
+00118:             "zip_count": 0,
+00119:             "member_count": 0,
+00120:             "xml_count": 0,
+00121:             "extensions": Counter(),
+00122:             "uncompressed_bytes": 0,
+00123:             "errors": 0,
+00124:         }
+00125:     ),
+00126:     "xml_samples": {},
+00127:     "manifest_counts": {},
+00128: }
+00129:
+00130: with ZipFile(DAILYMED_ARCHIVE, "r") as outer_zip:
+00131:
+00132:     outer_bad_member = outer_zip.testzip()
+00133:
+00134:     if outer_bad_member is not None:
+00135:         raise RuntimeError(
+00136:             f"DailyMed outer ZIP integrity failure: {outer_bad_member}"
+00137:         )
+00138:
+00139:     outer_infos = [
+00140:         info for info in outer_zip.infolist()
+00141:         if not info.is_dir()
+00142:     ]
+00143:
+00144:     daily_summary["outer_archive_members"] = len(outer_infos)
+00145:
+00146:     nested_infos = [
+00147:         info for info in outer_infos
+00148:         if info.filename.lower().endswith(".zip")
+00149:     ]
+00150:
+00151:     daily_summary["nested_zip_count"] = len(nested_infos)
+00152:
+00153:     log("Outer archive:", DAILYMED_ARCHIVE.name)
+00154:     log("Outer SHA-256:", sha256_file(DAILYMED_ARCHIVE))
+00155:     log("Outer ZIP integrity: PASSED")
+00156:     log("Outer members:", len(outer_infos))
+00157:     log("Nested ZIP archives:", len(nested_infos))
+00158:
+
+--- LINES 181-290 ---
+00181:         )
+00182:
+00183:         entries = [
+00184:             line.strip()
+00185:             for line in content.splitlines()
+00186:             if line.strip()
+00187:         ]
+00188:
+00189:         daily_summary["manifest_counts"][manifest_name] = len(entries)
+00190:
+00191:         log(f"{manifest_name}: {len(entries):,} non-empty entries")
+00192:
+00193:         for entry in entries[:3]:
+00194:             log("  Example:", entry)
+00195:
+00196:     # --------------------------------------------------------
+00197:     # 2B. OPEN EVERY NESTED ZIP WITHOUT EXTRACTING
+00198:     # --------------------------------------------------------
+00199:
+00200:     for index, outer_info in enumerate(nested_infos, start=1):
+00201:
+00202:         nested_name = outer_info.filename
+00203:         category = (
+00204:             Path(nested_name).parts[0]
+00205:             if len(Path(nested_name).parts) > 1
+00206:             else "[root]"
+00207:         )
+00208:
+00209:         category_stats = daily_summary["categories"][category]
+00210:         category_stats["zip_count"] += 1
+00211:
+00212:         try:
+00213:
+00214:             nested_bytes = outer_zip.read(nested_name)
+00215:
+00216:             with ZipFile(BytesIO(nested_bytes), "r") as inner_zip:
+00217:
+00218:                 bad_member = inner_zip.testzip()
+00219:
+00220:                 if bad_member is not None:
+00221:                     raise BadZipFile(
+00222:                         f"Corrupt inner member: {bad_member}"
+00223:                     )
+00224:
+00225:                 daily_summary["nested_zip_valid"] += 1
+00226:
+00227:                 inner_infos = [
+00228:                     info for info in inner_zip.infolist()
+00229:                     if not info.is_dir()
+00230:                 ]
+00231:
+00232:                 category_stats["member_count"] += len(inner_infos)
+00233:                 daily_summary["inner_members"] += len(inner_infos)
+00234:
+00235:                 xml_members = [
+00236:                     info for info in inner_infos
+00237:                     if info.filename.lower().endswith(".xml")
+00238:                 ]
+00239:
+00240:                 category_stats["xml_count"] += len(xml_members)
+00241:                 category_stats["uncompressed_bytes"] += sum(
+00242:                     info.file_size for info in inner_infos
+00243:                 )
+00244:
+00245:                 daily_summary["xml_count"] += len(xml_members)
+00246:
+00247:                 for info in inner_infos:
+00248:
+00249:                     extension = (
+00250:                         Path(info.filename).suffix.lower()
+00251:                         or "[no extension]"
+00252:                     )
+00253:
+00254:                     category_stats["extensions"][extension] += 1
+00255:                     daily_summary["other_extensions"][extension] += 1
+00256:
+00257:                 # Keep one representative XML sample per category.
+00258:                 if xml_members and category not in daily_summary["xml_samples"]:
+00259:
+00260:                     sample_name = xml_members[0].filename
+00261:
+00262:                     with inner_zip.open(sample_name) as xml_file:
+00263:
+00264:                         iterator = ET.iterparse(
+00265:                             xml_file,
+00266:                             events=("start",)
+00267:                         )
+00268:
+00269:                         _, root_element = next(iterator)
+00270:
+00271:                         daily_summary["xml_samples"][category] = {
+00272:                             "archive": nested_name,
+00273:                             "xml_member": sample_name,
+00274:                             "root_tag": root_element.tag,
+00275:                             "root_attributes": dict(
+00276:                                 root_element.attrib
+00277:                             ),
+00278:                         }
+00279:
+00280:         except Exception as exc:
+00281:
+00282:             daily_summary["nested_zip_errors"] += 1
+00283:             category_stats["errors"] += 1
+00284:
+00285:             log(
+00286:                 "NESTED ZIP ERROR:",
+00287:                 nested_name,
+00288:                 type(exc).__name__,
+00289:                 str(exc)[:250]
+00290:             )
+
+--- LINES 324-387 ---
+00324:         daily_summary["xml_samples"].items()
+00325:     ):
+00326:
+00327:         log(f"\nCategory: {category}")
+00328:         log("  Archive:", sample["archive"])
+00329:         log("  XML member:", sample["xml_member"])
+00330:         log("  Root element:", sample["root_tag"])
+00331:         log(
+00332:             "  Root attributes:",
+00333:             json.dumps(
+00334:                 sample["root_attributes"],
+00335:                 ensure_ascii=False
+00336:             )
+00337:         )
+00338:
+00339: else:
+00340:     log("No XML samples found inside nested ZIP files.")
+00341:
+00342: # ============================================================
+00343: # 3. NPPES — FULL CSV STREAMING PROFILE
+00344: # ============================================================
+00345:
+00346: log("\n" + "=" * 100)
+00347: log("CMS NPPES — FULL CSV STREAMING PROFILE")
+00348: log("=" * 100)
+00349:
+00350: nppes_summary = {
+00351:     "data_files": {},
+00352:     "header_files": {},
+00353:     "pdf_files": [],
+00354:     "total_data_rows": 0,
+00355:     "total_header_columns": 0,
+00356:     "scan_errors": [],
+00357: }
+00358:
+00359: with ZipFile(NPPES_ARCHIVE, "r") as nppes_zip:
+00360:
+00361:     bad_member = nppes_zip.testzip()
+00362:
+00363:     if bad_member is not None:
+00364:         raise RuntimeError(
+00365:             f"NPPES ZIP integrity failure: {bad_member}"
+00366:         )
+00367:
+00368:     all_members = [
+00369:         info for info in nppes_zip.infolist()
+00370:         if not info.is_dir()
+00371:     ]
+00372:
+00373:     data_csv_members = [
+00374:         info for info in all_members
+00375:         if info.filename.lower().endswith(".csv")
+00376:         and "_fileheader.csv" not in info.filename.lower()
+00377:     ]
+00378:
+00379:     header_csv_members = [
+00380:         info for info in all_members
+00381:         if info.filename.lower().endswith("_fileheader.csv")
+00382:     ]
+00383:
+00384:     pdf_members = [
+00385:         info for info in all_members
+00386:         if info.filename.lower().endswith(".pdf")
+00387:     ]
+
+--- LINES 418-505 ---
+00418:
+00419:     # --------------------------------------------------------
+00420:     # 3A. STREAM EACH FULL DATA CSV
+00421:     # --------------------------------------------------------
+00422:
+00423:     for file_index, info in enumerate(
+00424:         data_csv_members,
+00425:         start=1
+00426:     ):
+00427:
+00428:         filename = info.filename
+00429:
+00430:         log("\n" + "-" * 90)
+00431:         log(f"NPPES DATA FILE {file_index}/{len(data_csv_members)}")
+00432:         log("File:", filename)
+00433:         log("Uncompressed size:", f"{info.file_size:,} bytes")
+00434:         log("Streaming scan started; record values will not be printed.")
+00435:
+00436:         result = {
+00437:             "file": filename,
+00438:             "file_size_bytes": info.file_size,
+00439:             "columns": 0,
+00440:             "data_rows": 0,
+00441:             "nonempty_npi_rows": 0,
+00442:             "empty_npi_rows": 0,
+00443:             "blank_rows": 0,
+00444:             "wrong_width_rows": 0,
+00445:             "header_match": None,
+00446:             "header_file": None,
+00447:             "scan_status": "STARTED",
+00448:             "error": None,
+00449:         }
+00450:
+00451:         try:
+00452:
+00453:             with nppes_zip.open(filename) as binary_file:
+00454:
+00455:                 with TextIOWrapper(
+00456:                     binary_file,
+00457:                     encoding="utf-8-sig",
+00458:                     errors="replace",
+00459:                     newline=""
+00460:                 ) as text_file:
+00461:
+00462:                     reader = csv.reader(text_file)
+00463:
+00464:                     header = next(reader, None)
+00465:
+00466:                     if header is None:
+00467:                         raise ValueError("CSV data file has no header.")
+00468:
+00469:                     result["columns"] = len(header)
+00470:                     result["header"] = header
+00471:
+00472:                     result["npi_column_present"] = (
+00473:                         len(header) > 0
+00474:                         and header[0].strip().upper() == "NPI"
+00475:                     )
+00476:
+00477:                     companion = header_file_map.get(filename)
+00478:
+00479:                     if companion is not None:
+00480:
+00481:                         result["header_file"] = companion.filename
+00482:
+00483:                         with nppes_zip.open(companion.filename) as header_binary:
+00484:
+00485:                             with TextIOWrapper(
+00486:                                 header_binary,
+00487:                                 encoding="utf-8-sig",
+00488:                                 errors="replace",
+00489:                                 newline=""
+00490:                             ) as header_text:
+00491:
+00492:                                 companion_reader = csv.reader(header_text)
+00493:                                 companion_header = next(
+00494:                                     companion_reader,
+00495:                                     None
+00496:                                 )
+00497:
+00498:                         result["header_match"] = (
+00499:                             companion_header == header
+00500:                         )
+00501:
+00502:                     for row in reader:
+00503:
+00504:                         if not row:
+00505:                             result["blank_rows"] += 1
+
+====================================================================================================
+NOTEBOOK: research/source_integration/01_source_discovery_and_metadata.ipynb
+CELL INDEX: 71
+TOTAL CELL LINES: 572
+EXECUTION CALLS: 4
+SQL KEYWORD LINES: 10
+====================================================================================================
+
+--- LINES 1-84 ---
+00001:
+00002: # ============================================================
+00003: # PHARMACYOS — DAILYMED SOURCE-TO-DATABASE RECONCILIATION
+00004: # CONSOLIDATED READ-ONLY INVESTIGATION
+00005: # ============================================================
+00006: # 1. Inspect the existing DailyMed ETL implementation.
+00007: # 2. Read all 350 nested ZIP archives.
+00008: # 3. Extract SPL setId candidates from every XML document.
+00009: # 4. Compare source identifiers with PostgreSQL labels.
+00010: # 5. Inspect label-product relationships.
+00011: # 6. Identify source records not represented in the database.
+00012: # 7. Generate a detailed reconciliation report.
+00013: #
+00014: # SAFETY:
+00015: # Archives: READ ONLY
+00016: # PostgreSQL: READ ONLY
+00017: # ETL functions executed: NO
+00018: # Database modified: NO
+00019: # Source files modified: NO
+00020: # ============================================================
+00021:
+00022: from pathlib import Path
+00023: from zipfile import ZipFile
+00024: from io import BytesIO
+00025: from collections import Counter, defaultdict
+00026: from sqlalchemy import text
+00027: import xml.etree.ElementTree as ET
+00028: import ast
+00029: import hashlib
+00030: import sys
+00031: import json
+00032:
+00033: # ------------------------------------------------------------
+00034: # 1. CONFIGURATION
+00035: # ------------------------------------------------------------
+00036:
+00037: ROOT = Path(r"E:\Projects\pharmacy-management-system")
+00038:
+00039: ARCHIVE = (
+00040:     ROOT / "data/raw/dailymed/"
+00041:     "dm_spl_daily_update_12112026.zip"
+00042: )
+00043:
+00044: ETL_DIR = ROOT / "src/etl/dailymed"
+00045:
+00046: REPORT_DIR = ROOT / "reports/quality"
+00047:
+00048: REPORT_PATH = (
+00049:     REPORT_DIR / "DAILYMED_SOURCE_DATABASE_RECONCILIATION.txt"
+00050: )
+00051:
+00052: if not ARCHIVE.exists():
+00053:     raise FileNotFoundError(ARCHIVE)
+00054:
+00055: if str(ROOT) not in sys.path:
+00056:     sys.path.insert(0, str(ROOT))
+00057:
+00058: from src.etl.common.database import get_connection
+00059:
+00060: report = []
+00061:
+00062: def emit(*values):
+00063:     line = " ".join(str(v) for v in values)
+00064:     print(line)
+00065:     report.append(line)
+00066:
+00067:
+00068: def local_name(tag):
+00069:     return tag.rsplit("}", 1)[-1]
+00070:
+00071:
+00072: # ------------------------------------------------------------
+00073: # 2. STATIC DAILYMED ETL IMPLEMENTATION REVIEW
+00074: # ------------------------------------------------------------
+00075:
+00076: emit("=" * 100)
+00077: emit("1. DAILYMED ETL IMPLEMENTATION REVIEW")
+00078: emit("=" * 100)
+00079:
+00080: function_targets = {
+00081:     "extract.py": [
+00082:         "extract_dailymed_files",
+00083:     ],
+00084:     "transform.py": [
+
+--- LINES 126-255 ---
+00126:         node = functions.get(function_name)
+00127:
+00128:         if node is None:
+00129:             report.append(
+00130:                 f"\nFUNCTION NOT FOUND: {function_name}"
+00131:             )
+00132:             continue
+00133:
+00134:         function_source = ast.get_source_segment(
+00135:             source,
+00136:             node
+00137:         )
+00138:
+00139:         report.append(
+00140:             f"\nFUNCTION: {function_name} "
+00141:             f"(L{node.lineno}-L{node.end_lineno})"
+00142:         )
+00143:
+00144:         report.append(function_source)
+00145:
+00146: # ------------------------------------------------------------
+00147: # 3. DAILYMED OUTER ARCHIVE AND NESTED XML PROFILING
+00148: # ------------------------------------------------------------
+00149:
+00150: emit("\n" + "=" * 100)
+00151: emit("2. DAILYMED XML IDENTIFIER PROFILING")
+00152: emit("=" * 100)
+00153:
+00154: xml_documents = []
+00155: xml_errors = []
+00156:
+00157: category_counts = Counter()
+00158: set_id_root_values = Counter()
+00159: set_id_extension_values = Counter()
+00160:
+00161: with ZipFile(ARCHIVE, "r") as outer_zip:
+00162:
+00163:     bad_member = outer_zip.testzip()
+00164:
+00165:     if bad_member is not None:
+00166:         raise RuntimeError(
+00167:             f"Outer ZIP integrity failure: {bad_member}"
+00168:         )
+00169:
+00170:     nested_files = [
+00171:         info.filename
+00172:         for info in outer_zip.infolist()
+00173:         if not info.is_dir()
+00174:         and info.filename.lower().endswith(".zip")
+00175:     ]
+00176:
+00177:     emit("Nested ZIP files:", len(nested_files))
+00178:
+00179:     for index, nested_name in enumerate(
+00180:         nested_files,
+00181:         start=1
+00182:     ):
+00183:
+00184:         category = (
+00185:             Path(nested_name).parts[0]
+00186:             if len(Path(nested_name).parts) > 1
+00187:             else "unknown"
+00188:         )
+00189:
+00190:         try:
+00191:
+00192:             nested_bytes = outer_zip.read(nested_name)
+00193:
+00194:             with ZipFile(
+00195:                 BytesIO(nested_bytes),
+00196:                 "r"
+00197:             ) as inner_zip:
+00198:
+00199:                 bad_member = inner_zip.testzip()
+00200:
+00201:                 if bad_member is not None:
+00202:                     raise RuntimeError(
+00203:                         f"Invalid nested member: {bad_member}"
+00204:                     )
+00205:
+00206:                 for info in inner_zip.infolist():
+00207:
+00208:                     if info.is_dir():
+00209:                         continue
+00210:
+00211:                     if not info.filename.lower().endswith(".xml"):
+00212:                         continue
+00213:
+00214:                     category_counts[category] += 1
+00215:
+00216:                     result = {
+00217:                         "outer_archive": nested_name,
+00218:                         "category": category,
+00219:                         "xml_member": info.filename,
+00220:                         "root_element": None,
+00221:                         "set_ids": [],
+00222:                         "status": "PENDING",
+00223:                     }
+00224:
+00225:                     try:
+00226:
+00227:                         with inner_zip.open(info.filename) as xml_file:
+00228:
+00229:                             iterator = ET.iterparse(
+00230:                                 xml_file,
+00231:                                 events=("start",)
+00232:                             )
+00233:
+00234:                             for _, element in iterator:
+00235:
+00236:                                 tag = local_name(element.tag)
+00237:
+00238:                                 if tag == "document" and (
+00239:                                     result["root_element"] is None
+00240:                                 ):
+00241:                                     result["root_element"] = element.tag
+00242:
+00243:                                 if tag == "setId":
+00244:
+00245:                                     attributes = dict(element.attrib)
+00246:
+00247:                                     set_record = {
+00248:                                         "root": attributes.get("root"),
+00249:                                         "extension": attributes.get("extension"),
+00250:                                     }
+00251:
+00252:                                     result["set_ids"].append(
+00253:                                         set_record
+00254:                                     )
+00255:
+
+--- LINES 288-411 ---
+00288:                     f"{type(exc).__name__}: {exc}"
+00289:                 ),
+00290:             })
+00291:
+00292:         if index % 50 == 0:
+00293:             emit(
+00294:                 "Progress:",
+00295:                 f"{index}/{len(nested_files)}"
+00296:             )
+00297:
+00298: parsed_count = sum(
+00299:     item["status"] == "PARSED"
+00300:     for item in xml_documents
+00301: )
+00302:
+00303: xml_with_setid = sum(
+00304:     bool(item["set_ids"])
+00305:     for item in xml_documents
+00306: )
+00307:
+00308: xml_without_setid = (
+00309:     len(xml_documents) - xml_with_setid
+00310: )
+00311:
+00312: multiple_setid_documents = sum(
+00313:     len(item["set_ids"]) > 1
+00314:     for item in xml_documents
+00315: )
+00316:
+00317: emit("\nXML DOCUMENT SUMMARY")
+00318: emit("XML documents inspected:", len(xml_documents))
+00319: emit("Successfully parsed:", parsed_count)
+00320: emit("XML errors:", len(xml_errors))
+00321: emit("Documents containing setId:", xml_with_setid)
+00322: emit("Documents without setId:", xml_without_setid)
+00323: emit("Documents with multiple setId elements:", multiple_setid_documents)
+00324:
+00325: emit("\nXML DOCUMENTS BY CATEGORY")
+00326:
+00327: for category, count in sorted(category_counts.items()):
+00328:     emit(category, ":", count)
+00329:
+00330: emit("\nSET ID EXAMPLES")
+00331:
+00332: for item in xml_documents[:5]:
+00333:
+00334:     emit(
+00335:         item["category"],
+00336:         "|",
+00337:         item["xml_member"],
+00338:         "|",
+00339:         "setId:",
+00340:         item["set_ids"][:2]
+00341:     )
+00342:
+00343: # ------------------------------------------------------------
+00344: # 4. POSTGRESQL DAILYMED TABLE RECONCILIATION
+00345: # ------------------------------------------------------------
+00346:
+00347: emit("\n" + "=" * 100)
+00348: emit("3. POSTGRESQL DAILYMED LABEL INVENTORY")
+00349: emit("=" * 100)
+00350:
+00351: with get_connection() as connection:
+00352:
+00353:     connection.execute(
+00354:         text("SET TRANSACTION READ ONLY")
+00355:     )
+00356:
+00357:     read_only = connection.execute(
+00358:         text("SHOW transaction_read_only")
+00359:     ).scalar()
+00360:
+00361:     if str(read_only).lower() != "on":
+00362:         raise RuntimeError(
+00363:             "PostgreSQL READ ONLY mode could not be verified."
+00364:         )
+00365:
+00366:     label_rows = connection.execute(
+00367:         text("""
+00368:             SELECT
+00369:                 set_id,
+00370:                 document_id,
+00371:                 title,
+00372:                 published_date,
+00373:                 manufacturer,
+00374:                 category,
+00375:                 source_filename
+00376:             FROM public.dailymed_labels
+00377:             ORDER BY set_id
+00378:         """)
+00379:     ).mappings().all()
+00380:
+00381:     link_stats = connection.execute(
+00382:         text("""
+00383:             SELECT
+00384:                 COUNT(*) AS link_rows,
+00385:                 COUNT(DISTINCT set_id) AS distinct_label_ids,
+00386:                 COUNT(DISTINCT product_id) AS distinct_product_ids,
+00387:                 COUNT(*) FILTER (
+00388:                     WHERE ndc IS NULL OR BTRIM(ndc) = ''
+00389:                 ) AS missing_ndc_rows
+00390:             FROM public.dailymed_label_products
+00391:         """)
+00392:     ).mappings().one()
+00393:
+00394: db_set_ids = {
+00395:     str(row["set_id"]).strip()
+00396:     for row in label_rows
+00397:     if row["set_id"]
+00398: }
+00399:
+00400: db_document_ids = {
+00401:     str(row["document_id"]).strip()
+00402:     for row in label_rows
+00403:     if row["document_id"]
+00404: }
+00405:
+00406: # ------------------------------------------------------------
+00407: # 5. SOURCE IDENTIFIER CANDIDATE RECONCILIATION
+00408: # ------------------------------------------------------------
+00409:
+00410: emit("\n" + "=" * 100)
+00411: emit("4. SOURCE-TO-DATABASE SET ID CANDIDATE MATCHING")
+
+--- LINES 464-527 ---
+00464:     str(row["category"] or "NULL")
+00465:     for row in label_rows
+00466: )
+00467:
+00468: for category, count in sorted(database_categories.items()):
+00469:     emit(category, ":", count)
+00470:
+00471: emit("\nDATABASE SOURCE FILENAME EXAMPLES")
+00472:
+00473: for row in label_rows[:10]:
+00474:     emit(
+00475:         row["set_id"],
+00476:         "|",
+00477:         row["source_filename"]
+00478:     )
+00479:
+00480: # ------------------------------------------------------------
+00481: # 7. ETL FIELD MAPPING REVIEW SUMMARY
+00482: # ------------------------------------------------------------
+00483:
+00484: emit("\n" + "=" * 100)
+00485: emit("6. ETL MAPPING REVIEW POINTERS")
+00486: emit("=" * 100)
+00487:
+00488: emit(
+00489:     "Full extract, transform and load function implementations "
+00490:     "are included in the detailed report."
+00491: )
+00492:
+00493: emit(
+00494:     "Check transform_spl_xml() to identify the exact source XML "
+00495:     "attribute mapped to database set_id."
+00496: )
+00497:
+00498: emit(
+00499:     "Compare that verified mapping with the candidate matching "
+00500:     "results above. Do not assume setId root or extension is "
+00501:     "the authoritative key until the ETL mapping is confirmed."
+00502: )
+00503:
+00504: # ------------------------------------------------------------
+00505: # 8. WRITE DETAILED REPORT
+00506: # ------------------------------------------------------------
+00507:
+00508: report.append("\n" + "=" * 100)
+00509: report.append("7. SOURCE XML DOCUMENT INVENTORY")
+00510: report.append("=" * 100)
+00511:
+00512: for item in xml_documents:
+00513:
+00514:     report.append(
+00515:         json.dumps(
+00516:             item,
+00517:             ensure_ascii=False,
+00518:             default=str
+00519:         )
+00520:     )
+00521:
+00522: report.append("\n" + "=" * 100)
+00523: report.append("8. POSTGRESQL LABEL RECORD INVENTORY")
+00524: report.append("=" * 100)
+00525:
+00526: for row in label_rows:
+00527:

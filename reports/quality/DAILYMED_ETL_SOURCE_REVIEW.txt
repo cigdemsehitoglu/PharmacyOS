@@ -1,0 +1,3392 @@
+
+====================================================================================================
+NOTEBOOK: research/source_integration/01_source_discovery_and_metadata.ipynb
+====================================================================================================
+
+------------------------------------------------------------------------------------------
+CELL 67 | TYPE: code | TOTAL LINES: 1098
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 16
+
+--- SOURCE LINES 83-97 ---
+00083: # ------------------------------------------------------------
+00084: # 2. VALIDATE EXISTING SOURCE REGISTER BEFORE REFRESH
+00085: # ------------------------------------------------------------
+00086:
+00087: expected_source_ids = {
+00088:     "FDA_NDC",
+00089:     "DAILYMED_SPL",
+00090:     "CMS_NPPES",
+00091:     "NLM_RXNORM",
+00092:     "NLM_RXCLASS",
+00093: }
+00094:
+00095: expected_headers = [
+00096:     "source_id",
+00097:     "provider",
+
+--- SOURCE LINES 103-117 ---
+00103:     "local_file_name",
+00104:     "archive_size_bytes",
+00105:     "sha256",
+00106:     "archive_integrity",
+00107:     "release_identifier",
+00108:     "source_record_count",
+00109:     "database_tables",
+00110:     "existing_etl_module",
+00111:     "integration_status",
+00112:     "coverage_status",
+00113:     "known_gaps",
+00114:     "last_verified_date",
+00115:     "notes",
+00116: ]
+00117:
+
+--- SOURCE LINES 167-206 ---
+00167:     "local_file_name",
+00168:     "archive_size_bytes",
+00169:     "sha256",
+00170:     "archive_integrity",
+00171:     "release_identifier",
+00172:     "source_record_count",
+00173:     "database_tables",
+00174:     "existing_etl_module",
+00175:     "integration_status",
+00176:     "coverage_status",
+00177:     "known_gaps",
+00178:     "last_verified_date",
+00179:     "notes",
+00180: ]
+00181:
+00182: register_rows = [
+00183:
+00184:     {
+00185:         "source_id": "FDA_NDC",
+00186:         "provider": "U.S. Food and Drug Administration",
+00187:         "dataset": "openFDA National Drug Code Directory",
+00188:         "source_role": "Drug product and package reference data",
+00189:         "source_url": "https://open.fda.gov/apis/drug/ndc/",
+00190:         "download_or_api_url": "https://open.fda.gov/apis/drug/ndc/download/",
+00191:         "local_directory": "data/raw/fda",
+00192:         "local_file_name": "drug-ndc-0001-of-0001.json.zip",
+00193:         "archive_size_bytes": "28161109",
+00194:         "sha256": "8c29dc2fb576b08f17412981159757736c46dcd72f96463d6bf0614d0f0ee922",
+00195:         "archive_integrity": "PASS — ZIP CRC verification",
+00196:         "release_identifier": "openFDA NDC metadata last_updated 2026-12-11",
+00197:         "source_record_count": (
+00198:             "138921 product records; "
+00199:             "136485 unique product NDCs; "
+00200:             "257252 package occurrences; "
+00201:             "257248 unique package NDCs"
+00202:         ),
+00203:         "database_tables": (
+00204:             "products; drug_ingredients; product_packages"
+00205:         ),
+00206:         "existing_etl_module": "src/etl/fda",
+
+--- SOURCE LINES 236-255 ---
+00236:         "sha256": "94bb3b1fd9f2bc9bbbad17bdc5254de3c807b75ad5d4f9139e9c927bca50d519",
+00237:         "archive_integrity": (
+00238:             "PASS — outer ZIP and 350/350 nested ZIP archives"
+00239:         ),
+00240:         "release_identifier": "DailyMed daily update 2026-12-11",
+00241:         "source_record_count": (
+00242:             "350 nested ZIP archives; 350 XML documents; "
+00243:             "1400 inner archive members"
+00244:         ),
+00245:         "database_tables": (
+00246:             "dailymed_labels; dailymed_label_products; drug_ingredients"
+00247:         ),
+00248:         "existing_etl_module": "src/etl/dailymed",
+00249:         "integration_status": (
+00250:             "IMPLEMENTED — extraction, transformation and loading modules exist"
+00251:         ),
+00252:         "coverage_status": (
+00253:             "Source archive validated; database contains 303 labels "
+00254:             "and 426 label-product links; full source-to-database "
+00255:             "reconciliation pending"
+
+--- SOURCE LINES 278-292 ---
+00278:         "local_file_name": "NPPES_Data_Dissemination_November_2026_V2.zip",
+00279:         "archive_size_bytes": "1130479129",
+00280:         "sha256": "c5a34fba9b2e04bcb87358a1e3f9f4bbfc79b49b71fb37b71f9de43570c18713",
+00281:         "archive_integrity": "PASS — ZIP CRC verification",
+00282:         "release_identifier": "Local November 2026 V2; core data through 2026-11-02",
+00283:         "source_record_count": (
+00284:             "npidata 9891116; endpoint 609854; "
+00285:             "pl 1284848; othername 866962; "
+00286:             "total CSV data rows 12652780"
+00287:         ),
+00288:         "database_tables": (
+00289:             "nppes_providers; nppes_provider_taxonomies"
+00290:         ),
+00291:         "existing_etl_module": "src/etl/nppes",
+00292:         "integration_status": (
+
+--- SOURCE LINES 326-340 ---
+00326:         "sha256": "",
+00327:         "archive_integrity": "NOT AVAILABLE — no local archive",
+00328:         "release_identifier": (
+00329:             "NLM page lists December 7, 2026 full monthly release"
+00330:         ),
+00331:         "source_record_count": "NOT LOCALLY PROFILED",
+00332:         "database_tables": "NONE — no current RxNorm tables identified",
+00333:         "existing_etl_module": "NONE — src/etl/rxnorm not found",
+00334:         "integration_status": "NOT INTEGRATED — planned source",
+00335:         "coverage_status": "NOT APPLICABLE — no local source data or ETL",
+00336:         "known_gaps": (
+00337:             "No local archive, source folder, dedicated ETL module, "
+00338:             "or source configuration support. Full Monthly release "
+00339:             "license/access requirements must be reviewed; "
+00340:             "Prescribable Content is a separate no-license option."
+
+--- SOURCE LINES 357-371 ---
+00357:         "local_file_name": "",
+00358:         "archive_size_bytes": "",
+00359:         "sha256": "",
+00360:         "archive_integrity": "NOT APPLICABLE — API source candidate",
+00361:         "release_identifier": "API-backed; relation source/version should be captured per retrieval",
+00362:         "source_record_count": "NOT LOCALLY PROFILED",
+00363:         "database_tables": "NONE — no current RxClass tables identified",
+00364:         "existing_etl_module": "NONE — src/etl/rxclass not found",
+00365:         "integration_status": "NOT INTEGRATED — API integration planned",
+00366:         "coverage_status": "NOT APPLICABLE — no local integration",
+00367:         "known_gaps": (
+00368:             "No local data, dedicated ETL module or source configuration. "
+00369:             "API client, request provenance, relation-source versioning, "
+00370:             "response validation and persistence schema remain to be designed."
+00371:         ),
+
+--- SOURCE LINES 464-478 ---
+00464:
+00465: **Outstanding data-quality limitations:**
+00466:
+00467: Four duplicate package NDC groups have different `marketing_start_date`
+00468: values. `transform.py` currently applies
+00469: `drop_duplicates(subset=["package_ndc"])`, retaining the first occurrence
+00470: under Pandas' default behavior. The source-date selection policy remains
+00471: a review item. The package-level `marketing_end_date` is not retained by
+00472: the current transformation and database mapping.
+00473:
+00474: ### 11.2 DailyMed — Structured Product Labeling
+00475:
+00476: **Status: Local archive and nested ZIP integrity passed; source-to-database reconciliation pending.**
+00477:
+00478: - Local archive: `data/raw/dailymed/dm_spl_daily_update_12112026.zip`
+
+--- SOURCE LINES 501-516 ---
+00501: - `files_added.txt`: 350 non-empty entries.
+00502: - `files_deleted_from_item.txt`: zero entries.
+00503: - `files_deleted.txt`: 396 non-empty entries.
+00504:
+00505: Current PostgreSQL inventory:
+00506: - `dailymed_labels`: 303 rows.
+00507: - `dailymed_label_products`: 426 rows.
+00508: - `drug_ingredients`: shared with FDA contributions.
+00509:
+00510: The difference between the 350 source XML files and 303 database labels
+00511: must not automatically be interpreted as missing data. Reconciliation
+00512: must account for the exact extraction, transformation, deletion,
+00513: selection, and loading rules before determining expected database counts.
+00514:
+00515: ### 11.3 CMS NPPES — National Provider Identifier Data
+00516:
+
+--- SOURCE LINES 673-688 ---
+00673:
+00674: `DailyMed outer ZIP → nested ZIP packages → SPL XML → XML transformation → PostgreSQL`
+00675:
+00676: | Source object | Current destination |
+00677: |---|---|
+00678: | SPL document metadata | `dailymed_labels` |
+00679: | SPL-to-product associations | `dailymed_label_products` |
+00680: | Extracted ingredients | `drug_ingredients` |
+00681:
+00682: All 350 nested ZIP archives passed integrity checks and contained
+00683: 350 XML documents in total.
+00684:
+00685: The current database contains 303 label rows and 426 label-product
+00686: links. These counts have not yet been reconciled document by document
+00687: against the 350 source XMLs and manifest rules.
+00688:
+
+--- SOURCE LINES 797-811 ---
+00797: ### Priority 2 — DailyMed Record-Level Reconciliation
+00798:
+00799: **Status: REQUIRED**
+00800:
+00801: 1. Map each of the 350 source SPL XML documents to its set ID.
+00802: 2. Compare source set IDs with `dailymed_labels.set_id`.
+00803: 3. Inspect the 350 added-manifest entries and 396 deleted-manifest entries.
+00804: 4. Identify the effect of deleted and replaced SPL documents.
+00805: 5. Compare transformed and loaded label-product relationships.
+00806: 6. Explain the current 303-label and 426-link database snapshot.
+00807: 7. Record expected exclusions and rejected XML documents explicitly.
+00808:
+00809: Exit criteria: a reproducible source-to-database reconciliation with
+00810: documented additions, deletions, exclusions, and unmatched identifiers.
+00811:
+
+------------------------------------------------------------------------------------------
+CELL 50 | TYPE: code | TOTAL LINES: 726
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 11
+
+--- SOURCE LINES 30-44 ---
+00030: # - No database modification.
+00031: # - No source archive modification.
+00032: # ============================================================
+00033:
+00034: from pathlib import Path
+00035: from zipfile import ZipFile, BadZipFile
+00036: from collections import Counter, defaultdict
+00037: from io import BytesIO, TextIOWrapper
+00038: from sqlalchemy import text
+00039: import hashlib
+00040: import csv
+00041: import json
+00042: import sys
+00043: import xml.etree.ElementTree as ET
+00044:
+
+--- SOURCE LINES 62-87 ---
+00062: REPORT_PATH = (
+00063:     REPORT_DIR / "DAILYMED_NPPES_DEEP_INSPECTION.txt"
+00064: )
+00065:
+00066: if str(ROOT) not in sys.path:
+00067:     sys.path.insert(0, str(ROOT))
+00068:
+00069: from src.etl.common.database import get_connection
+00070:
+00071: for archive_path in (DAILYMED_ARCHIVE, NPPES_ARCHIVE):
+00072:     if not archive_path.exists():
+00073:         raise FileNotFoundError(archive_path)
+00074:
+00075: report = []
+00076:
+00077: def log(*values, sep=" "):
+00078:     value = sep.join(str(item) for item in values)
+00079:     print(value)
+00080:     report.append(value)
+00081:
+00082:
+00083: def sha256_file(path):
+00084:     digest = hashlib.sha256()
+00085:
+00086:     with path.open("rb") as file:
+00087:         for chunk in iter(
+
+--- SOURCE LINES 125-139 ---
+00125:     ),
+00126:     "xml_samples": {},
+00127:     "manifest_counts": {},
+00128: }
+00129:
+00130: with ZipFile(DAILYMED_ARCHIVE, "r") as outer_zip:
+00131:
+00132:     outer_bad_member = outer_zip.testzip()
+00133:
+00134:     if outer_bad_member is not None:
+00135:         raise RuntimeError(
+00136:             f"DailyMed outer ZIP integrity failure: {outer_bad_member}"
+00137:         )
+00138:
+00139:     outer_infos = [
+
+--- SOURCE LINES 211-225 ---
+00211:
+00212:         try:
+00213:
+00214:             nested_bytes = outer_zip.read(nested_name)
+00215:
+00216:             with ZipFile(BytesIO(nested_bytes), "r") as inner_zip:
+00217:
+00218:                 bad_member = inner_zip.testzip()
+00219:
+00220:                 if bad_member is not None:
+00221:                     raise BadZipFile(
+00222:                         f"Corrupt inner member: {bad_member}"
+00223:                     )
+00224:
+00225:                 daily_summary["nested_zip_valid"] += 1
+
+--- SOURCE LINES 259-273 ---
+00259:
+00260:                     sample_name = xml_members[0].filename
+00261:
+00262:                     with inner_zip.open(sample_name) as xml_file:
+00263:
+00264:                         iterator = ET.iterparse(
+00265:                             xml_file,
+00266:                             events=("start",)
+00267:                         )
+00268:
+00269:                         _, root_element = next(iterator)
+00270:
+00271:                         daily_summary["xml_samples"][category] = {
+00272:                             "archive": nested_name,
+00273:                             "xml_member": sample_name,
+
+--- SOURCE LINES 354-368 ---
+00354:     "total_data_rows": 0,
+00355:     "total_header_columns": 0,
+00356:     "scan_errors": [],
+00357: }
+00358:
+00359: with ZipFile(NPPES_ARCHIVE, "r") as nppes_zip:
+00360:
+00361:     bad_member = nppes_zip.testzip()
+00362:
+00363:     if bad_member is not None:
+00364:         raise RuntimeError(
+00365:             f"NPPES ZIP integrity failure: {bad_member}"
+00366:         )
+00367:
+00368:     all_members = [
+
+--- SOURCE LINES 587-602 ---
+00587:         raise RuntimeError(
+00588:             "PostgreSQL READ ONLY mode verification failed."
+00589:         )
+00590:
+00591:     for table_name in (
+00592:         "dailymed_labels",
+00593:         "dailymed_label_products",
+00594:         "nppes_providers",
+00595:         "nppes_provider_taxonomies",
+00596:     ):
+00597:
+00598:         count = connection.execute(
+00599:             text(
+00600:                 f'SELECT COUNT(*) FROM public."{table_name}"'
+00601:             )
+00602:         ).scalar()
+
+--- SOURCE LINES 638-652 ---
+00638:     )
+00639:
+00640: log("\nDailyMed nested XML files:", f"{daily_summary['xml_count']:,}")
+00641: log(
+00642:     "PostgreSQL DailyMed labels:",
+00643:     f"{database_counts['dailymed_labels']:,}"
+00644: )
+00645: log(
+00646:     "Important: XML file count and database label count may differ "
+00647:     "because source archive categories, history, deletions and "
+00648:     "ETL selection rules must be considered."
+00649: )
+00650:
+00651: # ============================================================
+00652: # 6. FINAL ASSESSMENT
+
+--- SOURCE LINES 714-726 ---
+00714: # ============================================================
+00715:
+00716: REPORT_DIR.mkdir(parents=True, exist_ok=True)
+00717:
+00718: REPORT_PATH.write_text(
+00719:     "\n".join(report),
+00720:     encoding="utf-8"
+00721: )
+00722:
+00723: print("\n" + "=" * 100)
+00724: print("DEEP INSPECTION COMPLETED")
+00725: print("Report:", REPORT_PATH)
+00726: print("=" * 100)
+
+------------------------------------------------------------------------------------------
+CELL 49 | TYPE: code | TOTAL LINES: 661
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 13
+
+--- SOURCE LINES 18-32 ---
+00018: # - No ETL execution.
+00019: # - No database or source-code modification.
+00020: # ============================================================
+00021:
+00022: from pathlib import Path
+00023: from zipfile import ZipFile
+00024: from collections import Counter
+00025: from sqlalchemy import text
+00026: import hashlib
+00027: import csv
+00028: import io
+00029: import sys
+00030: import xml.etree.ElementTree as ET
+00031: import re
+00032:
+
+--- SOURCE LINES 51-65 ---
+00051: REPORT_PATH = (
+00052:     REPORT_DIR / "DAILYMED_NPPES_SOURCE_ASSESSMENT.txt"
+00053: )
+00054:
+00055: if str(ROOT) not in sys.path:
+00056:     sys.path.insert(0, str(ROOT))
+00057:
+00058: from src.etl.common.database import get_connection
+00059:
+00060: report_lines = []
+00061:
+00062: def emit(value=""):
+00063:     value = str(value)
+00064:     print(value)
+00065:     report_lines.append(value)
+
+--- SOURCE LINES 102-116 ---
+00102:         return
+00103:
+00104:     size_bytes = path.stat().st_size
+00105:     digest = sha256_file(path)
+00106:
+00107:     with ZipFile(path, "r") as zf:
+00108:
+00109:         members = [
+00110:             info for info in zf.infolist()
+00111:             if not info.is_dir()
+00112:         ]
+00113:
+00114:         bad_member = zf.testzip()
+00115:
+00116:         extension_counts = Counter(
+
+--- SOURCE LINES 184-198 ---
+00184:
+00185: dailymed_path = SOURCES["DAILYMED"]
+00186:
+00187: if dailymed_path.exists():
+00188:
+00189:     with ZipFile(dailymed_path, "r") as zf:
+00190:
+00191:         xml_members = [
+00192:             info.filename
+00193:             for info in zf.infolist()
+00194:             if not info.is_dir()
+00195:             and info.filename.lower().endswith(".xml")
+00196:         ]
+00197:
+00198:         emit(f"XML member count: {len(xml_members):,}")
+
+--- SOURCE LINES 202-216 ---
+00202:             emit(f"\nXML sample: {filename}")
+00203:
+00204:             try:
+00205:                 with zf.open(filename) as xml_file:
+00206:
+00207:                     iterator = ET.iterparse(
+00208:                         xml_file,
+00209:                         events=("start",)
+00210:                     )
+00211:
+00212:                     _, root_element = next(iterator)
+00213:
+00214:                     emit(f"Root element: {root_element.tag}")
+00215:                     emit(
+00216:                         "Root attributes: "
+
+--- SOURCE LINES 258-272 ---
+00258:
+00259: nppes_csv_headers = {}
+00260:
+00261: if nppes_path.exists():
+00262:
+00263:     with ZipFile(nppes_path, "r") as zf:
+00264:
+00265:         csv_members = [
+00266:             info.filename
+00267:             for info in zf.infolist()
+00268:             if not info.is_dir()
+00269:             and info.filename.lower().endswith(".csv")
+00270:         ]
+00271:
+00272:         emit(f"CSV member count: {len(csv_members):,}")
+
+--- SOURCE LINES 317-331 ---
+00317: emit("NPPES — DOCUMENTATION MEMBERS")
+00318: emit("=" * 100)
+00319:
+00320: if nppes_path.exists():
+00321:
+00322:     with ZipFile(nppes_path, "r") as zf:
+00323:
+00324:         documentation = [
+00325:             info.filename
+00326:             for info in zf.infolist()
+00327:             if not info.is_dir()
+00328:             and Path(info.filename).suffix.lower()
+00329:             in {".txt", ".md", ".readme"}
+00330:         ]
+00331:
+
+--- SOURCE LINES 356-371 ---
+00356: emit("\n" + "=" * 100)
+00357: emit("POSTGRESQL — DAILYMED AND NPPES TABLE INVENTORY")
+00358: emit("=" * 100)
+00359:
+00360: database_tables = [
+00361:     "dailymed_labels",
+00362:     "dailymed_label_products",
+00363:     "drug_ingredients",
+00364:     "nppes_providers",
+00365:     "nppes_provider_taxonomies",
+00366: ]
+00367:
+00368: database_results = {}
+00369:
+00370: with get_connection() as connection:
+00371:
+
+--- SOURCE LINES 389-403 ---
+00389:     placeholders = {
+00390:         f"table_{i}": name
+00391:         for i, name in enumerate(database_tables)
+00392:     }
+00393:
+00394:     in_clause = ", ".join(
+00395:         f":table_{i}"
+00396:         for i in range(len(database_tables))
+00397:     )
+00398:
+00399:     column_query = text(f"""
+00400:         SELECT
+00401:             table_name,
+00402:             ordinal_position,
+00403:             column_name,
+
+--- SOURCE LINES 563-583 ---
+00563:     )
+00564: )
+00565: emit(
+00566:     "  Database labels: "
+00567:     + str(database_results.get(
+00568:         "dailymed_labels", {}
+00569:     ).get("row_count", "UNKNOWN"))
+00570: )
+00571: emit(
+00572:     "  Database label-product links: "
+00573:     + str(database_results.get(
+00574:         "dailymed_label_products", {}
+00575:     ).get("row_count", "UNKNOWN"))
+00576: )
+00577:
+00578: emit("\nCMS NPPES")
+00579: emit(
+00580:     "  Archive found: "
+00581:     + str(archive_results.get("NPPES", {}).get("exists", False))
+00582: )
+00583: emit(
+
+--- SOURCE LINES 649-661 ---
+00649: emit("ETL source files modified: NO")
+00650:
+00651: REPORT_DIR.mkdir(parents=True, exist_ok=True)
+00652:
+00653: REPORT_PATH.write_text(
+00654:     "\n".join(report_lines),
+00655:     encoding="utf-8"
+00656: )
+00657:
+00658: print("\n" + "=" * 100)
+00659: print("ASSESSMENT COMPLETED")
+00660: print("Report created:", REPORT_PATH)
+00661: print("=" * 100)
+
+------------------------------------------------------------------------------------------
+CELL 114 | TYPE: code | TOTAL LINES: 1178
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 81
+
+--- SOURCE LINES 1-12 ---
+00001:
+00002: from pathlib import Path
+00003: from zipfile import ZipFile
+00004: from datetime import date
+00005: import hashlib
+00006: import sys
+00007: from sqlalchemy import text
+00008:
+00009: # ============================================================
+00010: # 1. PROJECT CONFIGURATION AND SAFETY CHECKS
+00011: # ============================================================
+00012:
+
+--- SOURCE LINES 35-49 ---
+00035: )
+00036:
+00037: src_path = str(project_root / "src")
+00038:
+00039: if src_path not in sys.path:
+00040:     sys.path.insert(0, src_path)
+00041:
+00042: from etl.common.database import get_connection
+00043:
+00044: RELEASE_DATE = date(2026, 12, 7)
+00045: RELEASE_LABEL = "Current Prescribable Content — 2026-12-07"
+00046:
+00047: EXPECTED_MD5 = "39d54c59bc981c02b063b8f053d0bcc4"
+00048:
+00049: EXPECTED_ROWS = {
+
+--- SOURCE LINES 140-154 ---
+00140:
+00141: DDL = [
+00142: """
+00143: CREATE TABLE IF NOT EXISTS public.rxnorm_concepts (
+00144:     rxcui VARCHAR(20) PRIMARY KEY,
+00145:     source_release_date DATE NOT NULL,
+00146:     release_label TEXT NOT NULL,
+00147:     atom_count INTEGER NOT NULL DEFAULT 0,
+00148:     loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+00149: )
+00150: """,
+00151:
+00152: """
+00153: CREATE TABLE IF NOT EXISTS public.rxnorm_atoms (
+00154:     rxaui VARCHAR(20) PRIMARY KEY,
+
+--- SOURCE LINES 170-184 ---
+00170:     str TEXT,
+00171:     srl TEXT,
+00172:     suppress TEXT,
+00173:     cvf TEXT,
+00174:
+00175:     source_release_date DATE NOT NULL,
+00176:     loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+00177: )
+00178: """,
+00179:
+00180: """
+00181: CREATE TABLE IF NOT EXISTS public.rxnorm_relationships (
+00182:     relationship_id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+00183:     source_row_hash TEXT NOT NULL UNIQUE,
+00184:
+
+--- SOURCE LINES 199-213 ---
+00199:     dir TEXT,
+00200:     rg TEXT,
+00201:     suppress TEXT,
+00202:     cvf TEXT,
+00203:
+00204:     source_release_date DATE NOT NULL,
+00205:     loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+00206: )
+00207: """,
+00208:
+00209: """
+00210: CREATE TABLE IF NOT EXISTS public.rxnorm_attributes (
+00211:     attribute_id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+00212:     source_row_hash TEXT NOT NULL UNIQUE,
+00213:
+
+--- SOURCE LINES 223-237 ---
+00223:     sab TEXT,
+00224:     atv TEXT,
+00225:     suppress TEXT,
+00226:     cvf TEXT,
+00227:
+00228:     source_release_date DATE NOT NULL,
+00229:     loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+00230: )
+00231: """,
+00232:
+00233: """
+00234: CREATE TABLE IF NOT EXISTS public.rxnorm_ndc_crosswalk (
+00235:     ndc_assertion_id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+00236:
+00237:     attribute_hash TEXT NOT NULL UNIQUE
+
+--- SOURCE LINES 245-262 ---
+00245:     code TEXT,
+00246:     atui TEXT,
+00247:
+00248:     source_sab TEXT NOT NULL,
+00249:     ndc_raw TEXT NOT NULL,
+00250:     ndc_normalized VARCHAR(11),
+00251:
+00252:     suppress TEXT,
+00253:     source_release_date DATE NOT NULL,
+00254:     loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+00255: )
+00256: """,
+00257:
+00258: """
+00259: CREATE TABLE IF NOT EXISTS public.rxnorm_fda_package_crosswalk (
+00260:     crosswalk_id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+00261:
+00262:     package_id BIGINT NOT NULL
+
+--- SOURCE LINES 269-296 ---
+00269:
+00270:     ndc_assertion_id BIGINT NOT NULL
+00271:         REFERENCES public.rxnorm_ndc_crosswalk(ndc_assertion_id)
+00272:         ON DELETE CASCADE,
+00273:
+00274:     fda_package_ndc_raw TEXT NOT NULL,
+00275:     fda_ndc_normalized VARCHAR(11) NOT NULL,
+00276:
+00277:     rxnorm_ndc_raw TEXT NOT NULL,
+00278:     rxnorm_ndc_normalized VARCHAR(11) NOT NULL,
+00279:
+00280:     rxnorm_rxcui VARCHAR(20) NOT NULL
+00281:         REFERENCES public.rxnorm_concepts(rxcui),
+00282:
+00283:     evidence_source TEXT NOT NULL,
+00284:     match_method TEXT NOT NULL,
+00285:     match_status TEXT NOT NULL,
+00286:
+00287:     source_release_date DATE NOT NULL,
+00288:     loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+00289:
+00290:     CONSTRAINT uq_rxnorm_fda_package_assertion
+00291:         UNIQUE (package_id, ndc_assertion_id)
+00292: )
+00293: """
+00294: ]
+00295:
+00296: # ============================================================
+
+--- SOURCE LINES 323-360 ---
+00323:     "ON public.rxnorm_attributes(rxcui)",
+00324:
+00325:     "CREATE INDEX IF NOT EXISTS idx_rxnorm_attributes_atn_sab "
+00326:     "ON public.rxnorm_attributes(atn, sab)",
+00327:
+00328:     "CREATE INDEX IF NOT EXISTS idx_rxnorm_ndc_normalized "
+00329:     "ON public.rxnorm_ndc_crosswalk(ndc_normalized)",
+00330:
+00331:     "CREATE INDEX IF NOT EXISTS idx_rxnorm_ndc_rxcui "
+00332:     "ON public.rxnorm_ndc_crosswalk(rxcui)",
+00333:
+00334:     "CREATE INDEX IF NOT EXISTS idx_rxnorm_ndc_source "
+00335:     "ON public.rxnorm_ndc_crosswalk(source_sab)",
+00336:
+00337:     "CREATE INDEX IF NOT EXISTS idx_rxnorm_fda_crosswalk_product "
+00338:     "ON public.rxnorm_fda_package_crosswalk(product_id)",
+00339:
+00340:     "CREATE INDEX IF NOT EXISTS idx_rxnorm_fda_crosswalk_rxcui "
+00341:     "ON public.rxnorm_fda_package_crosswalk(rxnorm_rxcui)",
+00342:
+00343:     "CREATE INDEX IF NOT EXISTS idx_rxnorm_fda_crosswalk_ndc "
+00344:     "ON public.rxnorm_fda_package_crosswalk(fda_ndc_normalized)"
+00345: ]
+00346:
+00347: # ============================================================
+00348: # 5. ZIP MEMBER DISCOVERY
+00349: # ============================================================
+00350:
+00351: archive = ZipFile(archive_path, "r")
+00352:
+00353: member_map = {}
+00354:
+00355: for member in archive.namelist():
+00356:
+00357:     basename = Path(member).name.upper()
+00358:
+00359:     if basename in RRF_COLUMNS:
+00360:         member_map[basename] = member
+
+--- SOURCE LINES 362-376 ---
+00362: missing_members = set(RRF_COLUMNS) - set(member_map)
+00363:
+00364: if missing_members:
+00365:     archive.close()
+00366:     raise RuntimeError(
+00367:         "Missing RRF files: " + ", ".join(sorted(missing_members))
+00368:     )
+00369:
+00370: # ============================================================
+00371: # 6. BULK RRF COPY HELPER
+00372: # ============================================================
+00373:
+00374: def copy_rrf_to_stage(
+00375:     connection,
+00376:     archive,
+
+--- SOURCE LINES 382-396 ---
+00382: ):
+00383:
+00384:     extra_columns = ["source_row_hash"] if hash_rows else []
+00385:     stage_columns = columns + extra_columns
+00386:
+00387:     stage_definition = ", ".join(
+00388:         f'"{column}" TEXT'
+00389:         for column in stage_columns
+00390:     )
+00391:
+00392:     connection.execute(
+00393:         text(
+00394:             f"""
+00395:             CREATE TEMP TABLE {stage_name} (
+00396:                 {stage_definition}
+
+--- SOURCE LINES 399-413 ---
+00399:         )
+00400:     )
+00401:
+00402:     copy_sql = (
+00403:         f"COPY {stage_name} "
+00404:         f"({', '.join(stage_columns)}) FROM STDIN"
+00405:     )
+00406:
+00407:     raw_connection = connection.connection.driver_connection
+00408:
+00409:     rows_loaded = 0
+00410:
+00411:     print(f"\nLoading {filename} ...")
+00412:
+00413:     with archive.open(member_map[filename], "r") as source:
+
+--- SOURCE LINES 483-486 ---
+00483:     )
+00484:
+00485:     return rows_loaded
+00486:
+
+------------------------------------------------------------------------------------------
+CELL 129 | TYPE: code | TOTAL LINES: 479
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 11
+
+--- SOURCE LINES 46-60 ---
+00046:
+00047: if not fieldnames:
+00048:     raise RuntimeError("SOURCE_REGISTER.csv has no header.")
+00049:
+00050: updates = {
+00051:     "FDA_NDC": {
+00052:         "integration_status": "IMPLEMENTED — source archive, ETL and PostgreSQL integration verified",
+00053:         "coverage_status": (
+00054:             "136485 unique product NDCs and 257248 unique package NDCs; "
+00055:             "100% unique-key presence against inspected PostgreSQL snapshot."
+00056:         ),
+00057:         "known_gaps": (
+00058:             "Four duplicate package NDC groups have conflicting marketing_start_date values; "
+00059:             "current transform retains the first occurrence. Package-level marketing_end_date "
+00060:             "is not retained. Attribute-level semantic completeness is not implied by key coverage."
+
+--- SOURCE LINES 108-146 ---
+00108:         "local_file_name": "RxNorm_full_prescribe_12072026.zip",
+00109:         "archive_size_bytes": "75153777",
+00110:         "sha256": "aed29ece757239fb5fab943ae4ac779576b781c13631b497ad0f370885389487",
+00111:         "archive_integrity": "PASS — ZIP CRC verification; 16 members",
+00112:         "release_identifier": "RxNorm Current Prescribable Content — 2026-12-07",
+00113:         "source_record_count": (
+00114:             "RXNCONSO 248232; RXNREL 2600682; RXNSAT 3391518; "
+00115:             "RXNORM NDC 240242; MTHSPL NDC 204106 attribute rows"
+00116:         ),
+00117:         "database_tables": (
+00118:             "rxnorm_concepts; rxnorm_atoms; rxnorm_relationships; "
+00119:             "rxnorm_attributes; rxnorm_ndc_crosswalk; rxnorm_fda_package_crosswalk"
+00120:         ),
+00121:         "existing_etl_module": "Controlled notebook-based extraction, transformation and PostgreSQL load; dedicated src/etl/rxnorm module not established",
+00122:         "integration_status": "IMPLEMENTED — source archive profiled and six PostgreSQL tables loaded and independently verified",
+00123:         "coverage_status": (
+00124:             "83,087 concepts; 248,232 atoms; 2,600,682 relationships; 3,391,518 attributes; "
+00125:             "444,348 NDC crosswalk rows. FDA package crosswalk contains 336,580 rows and "
+00126:             "164,965 distinct normalized FDA NDCs with direct source NDC assertions."
+00127:         ),
+00128:         "known_gaps": (
+00129:             "Crosswalk represents direct normalized NDC source assertions, not complete clinical "
+00130:             "equivalence or a validated mapping for every product. 92,281 FDA normalized NDCs "
+00131:             "were not matched in the inspected source-level comparison. No unconfirmed name-based "
+00132:             "candidate mappings were persisted. Dedicated reusable RxNorm ETL module is not established."
+00133:         ),
+00134:         "last_verified_date": TODAY,
+00135:         "notes": (
+00136:             "Archive MD5 39d54c59bc981c02b063b8f053d0bcc4; SHA256 verified. "
+00137:             "Six tables independently visible after commit. 164965 distinct FDA normalized NDC "
+00138:             "matches are supported by direct RxNorm/MTHSPL source NDC assertions."
+00139:         ),
+00140:     },
+00141:     "NLM_RXCLASS": {
+00142:         "download_or_api_url": "https://rxnav.nlm.nih.gov/REST/rxclass",
+00143:         "local_directory": "data/raw/rxclass",
+00144:         "local_file_name": "API retrieval — no source archive",
+00145:         "archive_size_bytes": "",
+00146:         "sha256": "",
+
+--- SOURCE LINES 148-162 ---
+00148:         "release_identifier": (
+00149:             "API-backed; source-specific versions recorded at retrieval. "
+00150:             "RxNorm 07-Dec-2026; ATC 2026_01_28; ATCPROD 1.2026.9; "
+00151:             "FDASPL/FMTSME/MEDRT 2026.11.02; SNOMEDCT 20260901; VA 2026_10_30"
+00152:         ),
+00153:         "source_record_count": (
+00154:             "22667 class catalogue records; 10 relationship-source version records; "
+00155:             "327 membership records from a five-RxCUI stratified sample"
+00156:         ),
+00157:         "database_tables": (
+00158:             "rxclass_classes; rxclass_source_versions; rxclass_memberships"
+00159:         ),
+00160:         "existing_etl_module": "Controlled notebook-based API retrieval and PostgreSQL load; dedicated src/etl/rxclass module not established",
+00161:         "integration_status": "IMPLEMENTED — API retrieval, PostgreSQL persistence and independent verification PASS",
+00162:         "coverage_status": (
+
+--- SOURCE LINES 268-282 ---
+00268: - Archive: `RxNorm_full_prescribe_12072026.zip`.
+00269: - Release: Current Prescribable Content, 2026-12-07.
+00270: - Archive size: 75,153,777 bytes.
+00271: - SHA256: `aed29ece757239fb5fab943ae4ac779576b781c13631b497ad0f370885389487`.
+00272: - Six PostgreSQL tables: `rxnorm_concepts`, `rxnorm_atoms`, `rxnorm_relationships`, `rxnorm_attributes`, `rxnorm_ndc_crosswalk`, `rxnorm_fda_package_crosswalk`.
+00273: - FDA crosswalk: 336,580 rows; 164,965 distinct normalized FDA NDCs with direct source NDC assertions.
+00274: - These are source-level NDC assertions; they do not establish complete clinical equivalence.
+00275:
+00276: ### RxClass
+00277:
+00278: - API base: `https://rxnav.nlm.nih.gov/REST/rxclass`.
+00279: - PostgreSQL tables: `rxclass_classes`, `rxclass_source_versions`, `rxclass_memberships`.
+00280: - Class catalogue: 22,667 records across 13 class types.
+00281: - Source-version register: 10 relationship sources.
+00282: - Membership sample: 327 rows from five stratified FDA-crosswalk RxCUI queries.
+
+--- SOURCE LINES 319-346 ---
+00319: - Origin: U.S. National Library of Medicine DailyMed.
+00320: - Local artifact: `data/raw/dailymed/dm_spl_daily_update_12112026.zip`.
+00321: - Release: 2026-12-11.
+00322: - SHA256: `94bb3b1fd9f2bc9bbbad17bdc5254de3c807b75ad5d4f9139e9c927bca50d519`.
+00323: - Processing: 350 nested archives validated and 350 XML documents parsed; configured category allowlist retains prescription and OTC.
+00324: - PostgreSQL lineage: `dailymed_labels`, `dailymed_label_products`, and shared `drug_ingredients`.
+00325: - Result: 303 labels, 426 label-product links and 218,460 DailyMed ingredient rows.
+00326: - Scope exclusion: 47 animal, homeopathic and other-category documents are outside the configured ETL scope.
+00327:
+00328: ### RxNorm
+00329:
+00330: - Origin: U.S. National Library of Medicine RxNorm.
+00331: - Local artifact: `data/raw/rxnorm/RxNorm_full_prescribe_12072026.zip`.
+00332: - Release: Current Prescribable Content, 2026-12-07.
+00333: - Size: 75,153,777 bytes; MD5 `39d54c59bc981c02b063b8f053d0bcc4`; SHA256 `aed29ece757239fb5fab943ae4ac779576b781c13631b497ad0f370885389487`.
+00334: - Source files profiled: RXNCONSO, RXNREL, RXNSAT and NDC-related source assertions.
+00335: - PostgreSQL lineage: `rxnorm_concepts`, `rxnorm_atoms`, `rxnorm_relationships`, `rxnorm_attributes`, `rxnorm_ndc_crosswalk`, `rxnorm_fda_package_crosswalk`.
+00336: - Counts: 83,087 concepts; 248,232 atoms; 2,600,682 relationships; 3,391,518 attributes; 444,348 NDC crosswalk rows; 336,580 FDA package crosswalk rows.
+00337: - Matching policy: direct normalized NDC assertions from RxNorm/MTHSPL. Name-based candidates were not persisted as confirmed mappings.
+00338: - Limitation: direct NDC assertions do not prove full clinical equivalence.
+00339:
+00340: ### RxClass
+00341:
+00342: - Origin: U.S. National Library of Medicine RxClass API.
+00343: - API base: `https://rxnav.nlm.nih.gov/REST/rxclass`.
+00344: - Retrieval date: 2026-12-16.
+00345: - Retrieval lineage: `allClasses.json`, relation-source version metadata and `class/byRxcui.json` for five stratified RxCUIs selected from the FDA crosswalk.
+00346: - PostgreSQL lineage: `rxclass_classes`, `rxclass_source_versions`, `rxclass_memberships`.
+
+--- SOURCE LINES 386-400 ---
+00386: 5. **CMS NPPES:** pharmacy organization subset integrated; filtered provider and taxonomy source reconciliation passed.
+00387:
+00388: ### Controlled PostgreSQL destinations
+00389:
+00390: - FDA: `products`, `drug_ingredients`, `product_packages`.
+00391: - DailyMed: `dailymed_labels`, `dailymed_label_products`, shared `drug_ingredients`.
+00392: - RxNorm: `rxnorm_concepts`, `rxnorm_atoms`, `rxnorm_relationships`, `rxnorm_attributes`, `rxnorm_ndc_crosswalk`, `rxnorm_fda_package_crosswalk`.
+00393: - RxClass: `rxclass_classes`, `rxclass_source_versions`, `rxclass_memberships`.
+00394: - CMS NPPES: `nppes_providers`, `nppes_provider_taxonomies`.
+00395:
+00396: ### Remaining limitations and follow-up work
+00397:
+00398: - FDA duplicate package-date conflicts and omitted package-level marketing end date remain documented.
+00399: - DailyMed animal, homeopathic and other categories remain outside configured ETL scope.
+00400: - RxNorm direct NDC assertions are not a complete clinical-equivalence model.
+
+====================================================================================================
+NOTEBOOK: research/pharmaceutical_data_modeling/01_pharmaceutical_data_modeling_schema_inventory.ipynb
+====================================================================================================
+
+------------------------------------------------------------------------------------------
+CELL 14 | TYPE: code | TOTAL LINES: 700
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 41
+
+--- SOURCE LINES 5-23 ---
+00005: #
+00006: # Objective:
+00007: # Find the actual code that creates FDA–DailyMed relationships.
+00008: #
+00009: # Inspect:
+00010: #   - dailymed_label_products construction
+00011: #   - product / label NDC matching
+00012: #   - set_id / document_id handling
+00013: #   - source_filename and release provenance
+00014: #   - DataFrame merge / SQL JOIN / insertion logic
+00015: #
+00016: # READ-ONLY FILE INSPECTION
+00017: # NO DATABASE OPERATIONS
+00018: # NO PROJECT FILE MODIFICATIONS
+00019: # ============================================================
+00020:
+00021: from pathlib import Path
+00022: import json
+00023: import re
+
+--- SOURCE LINES 60-111 ---
+00060: # ------------------------------------------------------------
+00061: # 2. SOURCE MATCHING TERMS
+00062: # ------------------------------------------------------------
+00063:
+00064: RELATION_TERMS = [
+00065:     "dailymed_label_products",
+00066:     "label_product_id"
+00067: ]
+00068:
+00069: DAILYMED_TERMS = [
+00070:     "dailymed_labels",
+00071:     "dailymed",
+00072:     "spl"
+00073: ]
+00074:
+00075: IDENTIFIER_TERMS = [
+00076:     "ndc",
+00077:     "set_id",
+00078:     "document_id",
+00079:     "spl_id",
+00080:     "product_id",
+00081:     "source_filename"
+00082: ]
+00083:
+00084: PROVENANCE_TERMS = [
+00085:     "source_filename",
+00086:     "source_file",
+00087:     "release_date",
+00088:     "source_release",
+00089:     "retrieved_at",
+00090:     "loaded_at",
+00091:     "source_version",
+00092:     "batch_id",
+00093:     "archive",
+00094:     "zip"
+00095: ]
+00096:
+00097: TRANSFORM_TERMS = [
+00098:     "merge(",
+00099:     ".merge",
+00100:     "join(",
+00101:     "to_sql",
+00102:     "insert into",
+00103:     "executemany",
+00104:     "copy_expert",
+00105:     "copy_from",
+00106:     "drop_duplicates",
+00107:     "groupby",
+00108:     "concat("
+00109: ]
+00110:
+00111:
+
+--- SOURCE LINES 126-140 ---
+00126:     ):
+00127:
+00128:         source = cell.get("source", [])
+00129:
+00130:         if isinstance(source, list):
+00131:             source = "".join(source)
+00132:
+00133:         cells.append({
+00134:             "cell_index": index,
+00135:             "cell_type": cell.get("cell_type", "unknown"),
+00136:             "source": source
+00137:         })
+00138:
+00139:     return cells
+00140:
+
+--- SOURCE LINES 177-191 ---
+00177:             continue
+00178:
+00179:         try:
+00180:             cells = read_notebook_cells(path)
+00181:
+00182:             all_source = "\n".join(
+00183:                 cell["source"] for cell in cells
+00184:             )
+00185:
+00186:             if not all_source.strip():
+00187:                 continue
+00188:
+00189:             total_notebooks_scanned += 1
+00190:
+00191:             relation_hits = count_terms(
+
+--- SOURCE LINES 201-227 ---
+00201:             ndc_hits = count_terms(
+00202:                 all_source,
+00203:                 ["ndc"]
+00204:             )
+00205:
+00206:             set_id_hits = count_terms(
+00207:                 all_source,
+00208:                 ["set_id"]
+00209:             )
+00210:
+00211:             document_id_hits = count_terms(
+00212:                 all_source,
+00213:                 ["document_id"]
+00214:             )
+00215:
+00216:             source_filename_hits = count_terms(
+00217:                 all_source,
+00218:                 ["source_filename"]
+00219:             )
+00220:
+00221:             provenance_hits = count_terms(
+00222:                 all_source,
+00223:                 PROVENANCE_TERMS
+00224:             )
+00225:
+00226:             transform_hits = count_terms(
+00227:                 all_source,
+
+--- SOURCE LINES 229-253 ---
+00229:             )
+00230:
+00231:             if not any([
+00232:                 relation_hits,
+00233:                 dailymed_hits,
+00234:                 source_filename_hits
+00235:             ]):
+00236:                 continue
+00237:
+00238:             # Prioritize explicit relationship references.
+00239:             priority_score = (
+00240:                 relation_hits * 1000
+00241:                 + source_filename_hits * 100
+00242:                 + dailymed_hits * 50
+00243:                 + set_id_hits * 10
+00244:                 + document_id_hits * 10
+00245:                 + ndc_hits
+00246:                 + provenance_hits * 5
+00247:                 + transform_hits * 3
+00248:             )
+00249:
+00250:             notebook_candidates.append({
+00251:                 "path": path,
+00252:                 "relative_path": str(
+00253:                     path.relative_to(PROJECT_ROOT)
+
+--- SOURCE LINES 255-271 ---
+00255:                 "cells": cells,
+00256:                 "priority_score": priority_score,
+00257:                 "relationship_refs": relation_hits,
+00258:                 "dailymed_refs": dailymed_hits,
+00259:                 "ndc_refs": ndc_hits,
+00260:                 "set_id_refs": set_id_hits,
+00261:                 "document_id_refs": document_id_hits,
+00262:                 "source_filename_refs": source_filename_hits,
+00263:                 "provenance_refs": provenance_hits,
+00264:                 "transformation_refs": transform_hits
+00265:             })
+00266:
+00267:         except Exception as exc:
+00268:
+00269:             print(
+00270:                 f"Skipped {path.name}: "
+00271:                 f"{type(exc).__name__}: {exc}"
+
+--- SOURCE LINES 290-306 ---
+00290:         "file": item["relative_path"],
+00291:         "priority_score": item["priority_score"],
+00292:         "relationship_refs": item["relationship_refs"],
+00293:         "dailymed_refs": item["dailymed_refs"],
+00294:         "ndc_refs": item["ndc_refs"],
+00295:         "set_id_refs": item["set_id_refs"],
+00296:         "document_id_refs": item["document_id_refs"],
+00297:         "source_filename_refs": item["source_filename_refs"],
+00298:         "provenance_refs": item["provenance_refs"],
+00299:         "transformation_refs": item["transformation_refs"]
+00300:     }
+00301:     for index, item in enumerate(selected_candidates)
+00302: ])
+00303:
+00304: print("\n[1] TOP ETL NOTEBOOK CANDIDATES")
+00305: print("-" * 95)
+00306:
+
+--- SOURCE LINES 407-421 ---
+00407:         "cell_score": item["cell_score"],
+00408:         "source_lines": len(
+00409:             item["source"].splitlines()
+00410:         ),
+00411:         "contains_relationship_table": (
+00412:             "dailymed_label_products"
+00413:             in item["source"].lower()
+00414:         ),
+00415:         "contains_provenance_terms": (
+00416:             count_terms(
+00417:                 item["source"],
+00418:                 PROVENANCE_TERMS
+00419:             ) > 0
+00420:         )
+00421:     }
+
+--- SOURCE LINES 440-457 ---
+00440:     print("Total lines:", len(lines))
+00441:     print("-" * 95)
+00442:
+00443:     if len(lines) <= max_lines:
+00444:
+00445:         print("\n".join(
+00446:             f"{index + 1:04d}: {line}"
+00447:             for index, line in enumerate(lines)
+00448:         ))
+00449:
+00450:         return
+00451:
+00452:     # When a cell is large, show windows around the actual
+00453:     # relationship, transformation and provenance operations.
+00454:     anchor_patterns = [
+00455:         "dailymed_label_products",
+00456:         "dailymed_labels",
+00457:         "source_filename",
+
+------------------------------------------------------------------------------------------
+CELL 10 | TYPE: code | TOTAL LINES: 842
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 51
+
+--- SOURCE LINES 32-46 ---
+00032: PROJECT_ROOT = Path(
+00033:     r"E:\Projects\pharmacy-management-system"
+00034: )
+00035:
+00036: if str(PROJECT_ROOT) not in sys.path:
+00037:     sys.path.insert(0, str(PROJECT_ROOT))
+00038:
+00039: from src.etl.common.database import get_connection
+00040:
+00041: EXPECTED_DATABASE = "pharmacyos"
+00042:
+00043: pd.set_option("display.max_columns", 30)
+00044: pd.set_option("display.max_rows", 100)
+00045: pd.set_option("display.width", 220)
+00046:
+
+--- SOURCE LINES 88-113 ---
+00088:     COUNT(*) AS total_products,
+00089:
+00090:     COUNT(*) FILTER (
+00091:         WHERE EXISTS (
+00092:             SELECT 1
+00093:             FROM public.dailymed_labels d
+00094:             WHERE d.set_id = p.spl_id
+00095:         )
+00096:     ) AS products_with_exact_dailymed_set_id_match,
+00097:
+00098:     COUNT(DISTINCT p.spl_id) AS distinct_product_spl_ids,
+00099:
+00100:     COUNT(DISTINCT p.spl_id) FILTER (
+00101:         WHERE EXISTS (
+00102:             SELECT 1
+00103:             FROM public.dailymed_labels d
+00104:             WHERE d.set_id = p.spl_id
+00105:         )
+00106:     ) AS matched_distinct_spl_ids
+00107:
+00108: FROM public.products p;
+00109: """)
+00110:
+00111:
+00112: # ------------------------------------------------------------
+00113: # 3. FDA–DAILYMED RELATIONSHIP CONSISTENCY
+
+--- SOURCE LINES 118-231 ---
+00118:     COUNT(*) AS relationship_rows,
+00119:
+00120:     COUNT(DISTINCT l.product_id)
+00121:         AS distinct_linked_products,
+00122:
+00123:     COUNT(DISTINCT l.set_id)
+00124:         AS distinct_linked_labels,
+00125:
+00126:     COUNT(*) FILTER (
+00127:         WHERE p.spl_id = l.set_id
+00128:     ) AS rows_where_product_spl_matches_label_set_id,
+00129:
+00130:     COUNT(*) FILTER (
+00131:         WHERE p.spl_id IS DISTINCT FROM l.set_id
+00132:     ) AS rows_where_product_spl_differs_from_label_set_id,
+00133:
+00134:     COUNT(*) FILTER (
+00135:         WHERE p.ndc = l.ndc
+00136:     ) AS exact_product_ndc_matches,
+00137:
+00138:     COUNT(*) FILTER (
+00139:         WHERE REGEXP_REPLACE(p.ndc, '[^0-9]', '', 'g')
+00140:             = REGEXP_REPLACE(l.ndc, '[^0-9]', '', 'g')
+00141:     ) AS digit_normalized_product_ndc_matches,
+00142:
+00143:     COUNT(*) FILTER (
+00144:         WHERE EXISTS (
+00145:             SELECT 1
+00146:             FROM public.product_packages pp
+00147:             WHERE pp.product_id = l.product_id
+00148:               AND pp.package_ndc = l.ndc
+00149:         )
+00150:     ) AS exact_package_ndc_matches,
+00151:
+00152:     COUNT(*) FILTER (
+00153:         WHERE EXISTS (
+00154:             SELECT 1
+00155:             FROM public.product_packages pp
+00156:             WHERE pp.product_id = l.product_id
+00157:               AND REGEXP_REPLACE(
+00158:                     pp.package_ndc,
+00159:                     '[^0-9]',
+00160:                     '',
+00161:                     'g'
+00162:                   )
+00163:                   =
+00164:                   REGEXP_REPLACE(
+00165:                     l.ndc,
+00166:                     '[^0-9]',
+00167:                     '',
+00168:                     'g'
+00169:                   )
+00170:         )
+00171:     ) AS digit_normalized_package_ndc_matches
+00172:
+00173: FROM public.dailymed_label_products l
+00174:
+00175: JOIN public.products p
+00176:     ON p.product_id = l.product_id;
+00177: """)
+00178:
+00179: LABEL_PRODUCT_DETAILS_SQL = text("""
+00180: SELECT
+00181:     l.set_id,
+00182:     l.product_id,
+00183:     p.ndc AS fda_product_ndc,
+00184:     l.ndc AS dailymed_link_ndc,
+00185:     p.spl_id AS fda_spl_id,
+00186:
+00187:     CASE
+00188:         WHEN p.spl_id = l.set_id
+00189:         THEN 'EXACT_SPL_ID_MATCH'
+00190:         ELSE 'SPL_ID_DIFFERENCE'
+00191:     END AS spl_match_status
+00192:
+00193: FROM public.dailymed_label_products l
+00194:
+00195: JOIN public.products p
+00196:     ON p.product_id = l.product_id
+00197:
+00198: ORDER BY
+00199:     l.set_id,
+00200:     l.product_id
+00201:
+00202: LIMIT 30;
+00203: """)
+00204:
+00205: UNLINKED_LABELS_SQL = text("""
+00206: SELECT
+00207:     d.set_id,
+00208:     d.document_id,
+00209:     d.title,
+00210:     d.manufacturer,
+00211:     d.published_date,
+00212:     d.category
+00213:
+00214: FROM public.dailymed_labels d
+00215:
+00216: WHERE NOT EXISTS (
+00217:     SELECT 1
+00218:     FROM public.dailymed_label_products l
+00219:     WHERE l.set_id = d.set_id
+00220: )
+00221:
+00222: ORDER BY d.set_id;
+00223: """)
+00224:
+00225:
+00226: # ------------------------------------------------------------
+00227: # 4. NDC FORMAT AND ANOMALY INVESTIGATION
+00228: # ------------------------------------------------------------
+00229:
+00230: NDC_SHAPE_SQL = text("""
+00231: WITH ndc_values AS (
+
+--- SOURCE LINES 236-259 ---
+00236:     FROM public.products
+00237:
+00238:     UNION ALL
+00239:
+00240:     SELECT
+00241:         'product_packages.package_ndc',
+00242:         package_ndc
+00243:     FROM public.product_packages
+00244:
+00245:     UNION ALL
+00246:
+00247:     SELECT
+00248:         'dailymed_label_products.ndc',
+00249:         ndc
+00250:     FROM public.dailymed_label_products
+00251: ),
+00252:
+00253: profiled AS (
+00254:
+00255:     SELECT
+00256:         source_field,
+00257:         ndc_value,
+00258:
+00259:         CHAR_LENGTH(ndc_value) AS raw_length,
+
+--- SOURCE LINES 324-349 ---
+00324:     FROM public.products
+00325:
+00326:     UNION ALL
+00327:
+00328:     SELECT
+00329:         'product_packages.package_ndc',
+00330:         package_ndc,
+00331:         'PACKAGE'
+00332:     FROM public.product_packages
+00333:
+00334:     UNION ALL
+00335:
+00336:     SELECT
+00337:         'dailymed_label_products.ndc',
+00338:         ndc,
+00339:         'DAILYMED_LINK'
+00340:     FROM public.dailymed_label_products
+00341: ),
+00342:
+00343: profiled AS (
+00344:
+00345:     SELECT
+00346:         source_field,
+00347:         ndc_value,
+00348:         ndc_level,
+00349:
+
+--- SOURCE LINES 435-449 ---
+00435:         COALESCE(i.ingredient_count, 0)
+00436:             AS ingredient_count
+00437:
+00438:     FROM public.products p
+00439:
+00440:     LEFT JOIN ingredient_counts i
+00441:         ON i.product_id = p.product_id
+00442: )
+00443:
+00444: SELECT
+00445:     ingredient_count,
+00446:     COUNT(*) AS product_count,
+00447:
+00448:     ROUND(
+00449:         100.0 * COUNT(*) /
+
+------------------------------------------------------------------------------------------
+CELL 11 | TYPE: code | TOTAL LINES: 618
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 76
+
+--- SOURCE LINES 3-17 ---
+00003: # PHARMACYOS — 4.6.1 FDA–DAILYMED MATCH RULE & PROVENANCE
+00004: # ============================================================
+00005: #
+00006: # OBJECTIVES
+00007: # 1. Verify all FDA–DailyMed relationship records.
+00008: # 2. Compare product NDC, package NDC, SPL ID and set_id.
+00009: # 3. Identify the actual matching pattern.
+00010: # 4. Inspect the ETL implementation that created the links.
+00011: # 5. Identify available source evidence and provenance fields.
+00012: #
+00013: # SAFETY
+00014: # READ-ONLY DATABASE TRANSACTION
+00015: # READ-ONLY PROJECT FILE INSPECTION
+00016: # NO DATABASE OR FILE MODIFICATIONS
+00017: # ============================================================
+
+--- SOURCE LINES 32-46 ---
+00032: PROJECT_ROOT = Path(
+00033:     r"E:\Projects\pharmacy-management-system"
+00034: )
+00035:
+00036: if str(PROJECT_ROOT) not in sys.path:
+00037:     sys.path.insert(0, str(PROJECT_ROOT))
+00038:
+00039: from src.etl.common.database import get_connection
+00040:
+00041: EXPECTED_DATABASE = "pharmacyos"
+00042:
+00043: pd.set_option("display.max_columns", 30)
+00044: pd.set_option("display.max_rows", 100)
+00045: pd.set_option("display.width", 220)
+00046:
+
+--- SOURCE LINES 55-121 ---
+00055:     COUNT(*) AS total_relationship_rows,
+00056:
+00057:     COUNT(DISTINCT l.product_id)
+00058:         AS distinct_products,
+00059:
+00060:     COUNT(DISTINCT l.set_id)
+00061:         AS distinct_labels,
+00062:
+00063:     COUNT(*) FILTER (
+00064:         WHERE l.ndc = p.ndc
+00065:     ) AS exact_product_ndc_matches,
+00066:
+00067:     COUNT(*) FILTER (
+00068:         WHERE REGEXP_REPLACE(l.ndc, '[^0-9]', '', 'g')
+00069:             = REGEXP_REPLACE(p.ndc, '[^0-9]', '', 'g')
+00070:     ) AS normalized_product_ndc_matches,
+00071:
+00072:     COUNT(*) FILTER (
+00073:         WHERE p.spl_id = l.set_id
+00074:     ) AS product_spl_set_id_matches,
+00075:
+00076:     COUNT(*) FILTER (
+00077:         WHERE p.spl_id = d.document_id
+00078:     ) AS product_spl_document_id_matches,
+00079:
+00080:     COUNT(*) FILTER (
+00081:         WHERE EXISTS (
+00082:             SELECT 1
+00083:             FROM public.product_packages pp
+00084:             WHERE pp.product_id = l.product_id
+00085:               AND pp.package_ndc = l.ndc
+00086:         )
+00087:     ) AS exact_package_ndc_matches,
+00088:
+00089:     COUNT(*) FILTER (
+00090:         WHERE EXISTS (
+00091:             SELECT 1
+00092:             FROM public.product_packages pp
+00093:             WHERE pp.product_id = l.product_id
+00094:               AND pp.package_ndc LIKE l.ndc || '-%'
+00095:         )
+00096:     ) AS package_ndc_prefix_matches,
+00097:
+00098:     COUNT(*) FILTER (
+00099:         WHERE l.ndc IS NULL OR BTRIM(l.ndc) = ''
+00100:     ) AS missing_link_ndc_rows,
+00101:
+00102:     COUNT(*) FILTER (
+00103:         WHERE p.ndc IS NULL OR BTRIM(p.ndc) = ''
+00104:     ) AS missing_product_ndc_rows
+00105:
+00106: FROM public.dailymed_label_products l
+00107:
+00108: JOIN public.products p
+00109:     ON p.product_id = l.product_id
+00110:
+00111: JOIN public.dailymed_labels d
+00112:     ON d.set_id = l.set_id;
+00113: """)
+00114:
+00115:
+00116: # ------------------------------------------------------------
+00117: # 3. PRODUCT SPL ID MATCH AUDIT
+00118: # ------------------------------------------------------------
+00119:
+00120: SPL_ID_AUDIT_SQL = text("""
+00121: SELECT
+
+--- SOURCE LINES 126-215 ---
+00126:         AS distinct_product_spl_ids,
+00127:
+00128:     COUNT(*) FILTER (
+00129:         WHERE EXISTS (
+00130:             SELECT 1
+00131:             FROM public.dailymed_labels d
+00132:             WHERE d.set_id = p.spl_id
+00133:         )
+00134:     ) AS products_matching_dailymed_set_id,
+00135:
+00136:     COUNT(*) FILTER (
+00137:         WHERE EXISTS (
+00138:             SELECT 1
+00139:             FROM public.dailymed_labels d
+00140:             WHERE d.document_id = p.spl_id
+00141:         )
+00142:     ) AS products_matching_dailymed_document_id,
+00143:
+00144:     COUNT(DISTINCT p.spl_id) FILTER (
+00145:         WHERE EXISTS (
+00146:             SELECT 1
+00147:             FROM public.dailymed_labels d
+00148:             WHERE d.set_id = p.spl_id
+00149:         )
+00150:     ) AS distinct_matching_set_ids,
+00151:
+00152:     COUNT(DISTINCT p.spl_id) FILTER (
+00153:         WHERE EXISTS (
+00154:             SELECT 1
+00155:             FROM public.dailymed_labels d
+00156:             WHERE d.document_id = p.spl_id
+00157:         )
+00158:     ) AS distinct_matching_document_ids
+00159:
+00160: FROM public.products p;
+00161: """)
+00162:
+00163:
+00164: # ------------------------------------------------------------
+00165: # 4. RELATIONSHIP MATCH CLASSIFICATION
+00166: # ------------------------------------------------------------
+00167:
+00168: MATCH_CLASSIFICATION_SQL = text("""
+00169: SELECT
+00170:
+00171:     CASE
+00172:         WHEN l.ndc = p.ndc
+00173:              AND p.spl_id = l.set_id
+00174:             THEN 'PRODUCT_NDC_AND_SPL_ID_MATCH'
+00175:
+00176:         WHEN l.ndc = p.ndc
+00177:              AND p.spl_id IS DISTINCT FROM l.set_id
+00178:             THEN 'PRODUCT_NDC_MATCH_SPL_ID_DIFFERENT'
+00179:
+00180:         WHEN REGEXP_REPLACE(l.ndc, '[^0-9]', '', 'g')
+00181:              =
+00182:              REGEXP_REPLACE(p.ndc, '[^0-9]', '', 'g')
+00183:             THEN 'NORMALIZED_NDC_MATCH'
+00184:
+00185:         WHEN EXISTS (
+00186:             SELECT 1
+00187:             FROM public.product_packages pp
+00188:             WHERE pp.product_id = l.product_id
+00189:               AND pp.package_ndc LIKE l.ndc || '-%'
+00190:         )
+00191:             THEN 'PACKAGE_NDC_PREFIX_MATCH'
+00192:
+00193:         ELSE 'NO_MATCHING_PATTERN'
+00194:     END AS relationship_pattern,
+00195:
+00196:     COUNT(*) AS relationship_rows,
+00197:
+00198:     COUNT(DISTINCT l.product_id)
+00199:         AS distinct_products,
+00200:
+00201:     COUNT(DISTINCT l.set_id)
+00202:         AS distinct_labels
+00203:
+00204: FROM public.dailymed_label_products l
+00205:
+00206: JOIN public.products p
+00207:     ON p.product_id = l.product_id
+00208:
+00209: GROUP BY 1
+00210:
+00211: ORDER BY relationship_rows DESC;
+00212: """)
+00213:
+00214:
+00215: # ------------------------------------------------------------
+
+--- SOURCE LINES 217-249 ---
+00217: # ------------------------------------------------------------
+00218:
+00219: LINK_MISMATCH_SQL = text("""
+00220: SELECT
+00221:
+00222:     l.set_id,
+00223:     l.product_id,
+00224:
+00225:     l.ndc AS dailymed_link_ndc,
+00226:     p.ndc AS fda_product_ndc,
+00227:
+00228:     p.spl_id AS fda_product_spl_id,
+00229:
+00230:     d.document_id AS dailymed_document_id,
+00231:
+00232:     CASE
+00233:         WHEN l.ndc = p.ndc
+00234:             THEN 'EXACT_NDC_MATCH'
+00235:
+00236:         WHEN REGEXP_REPLACE(l.ndc, '[^0-9]', '', 'g')
+00237:              =
+00238:              REGEXP_REPLACE(p.ndc, '[^0-9]', '', 'g')
+00239:             THEN 'NORMALIZED_NDC_MATCH'
+00240:
+00241:         ELSE 'NDC_MISMATCH'
+00242:     END AS ndc_match_status,
+00243:
+00244:     CASE
+00245:         WHEN p.spl_id = l.set_id
+00246:             THEN 'SET_ID_MATCH'
+00247:
+00248:         WHEN p.spl_id = d.document_id
+00249:             THEN 'DOCUMENT_ID_MATCH'
+
+------------------------------------------------------------------------------------------
+CELL 13 | TYPE: code | TOTAL LINES: 382
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 30
+
+--- SOURCE LINES 41-62 ---
+00041: MAX_CONTEXTS_PER_FILE = 15
+00042: MAX_TOTAL_CONTEXTS = 80
+00043:
+00044: # High-value terms receive higher priority.
+00045: SEARCH_TERMS = {
+00046:     "dailymed_label_products": 12,
+00047:     "label_product": 8,
+00048:     "dailymed_labels": 6,
+00049:     "source_filename": 5,
+00050:     "set_id": 4,
+00051:     "document_id": 4,
+00052:     "product_ndc": 5,
+00053:     "package_ndc": 5,
+00054:     "product_id": 2,
+00055:     "ndc": 1,
+00056:     "to_sql": 1,
+00057:     "insert_dataframe": 2
+00058: }
+00059:
+00060: candidate_files = []
+00061: file_contents = {}
+00062: seen_paths = set()
+
+--- SOURCE LINES 108-122 ---
+00108:                 ):
+00109:
+00110:                     source = cell.get("source", [])
+00111:
+00112:                     if isinstance(source, list):
+00113:                         source = "".join(source)
+00114:
+00115:                     if cell.get("cell_type") == "code":
+00116:                         blocks.append(
+00117:                             (f"CODE CELL {cell_no}", source)
+00118:                         )
+00119:
+00120:             else:
+00121:
+00122:                 blocks = [
+
+--- SOURCE LINES 127-141 ---
+00127:                             errors="replace"
+00128:                         )
+00129:                     )
+00130:                 ]
+00131:
+00132:             full_text = "\n".join(
+00133:                 content for _, content in blocks
+00134:             )
+00135:
+00136:             lower_text = full_text.lower()
+00137:
+00138:             counts = {
+00139:                 term: lower_text.count(term.lower())
+00140:                 for term in SEARCH_TERMS
+00141:             }
+
+--- SOURCE LINES 145-167 ---
+00145:                 for term, weight in SEARCH_TERMS.items()
+00146:             )
+00147:
+00148:             # Keep files with meaningful DailyMed references.
+00149:             if (
+00150:                 counts["dailymed_label_products"] > 0
+00151:                 or counts["label_product"] > 0
+00152:                 or (
+00153:                     counts["dailymed_labels"] > 0
+00154:                     and counts["ndc"] > 0
+00155:                 )
+00156:                 or (
+00157:                     counts["set_id"] > 0
+00158:                     and counts["product_ndc"] > 0
+00159:                 )
+00160:             ):
+00161:
+00162:                 candidate_files.append({
+00163:                     "path": path,
+00164:                     "score": score,
+00165:                     "counts": counts,
+00166:                     "blocks": blocks
+00167:                 })
+
+--- SOURCE LINES 175-189 ---
+00175:
+00176:
+00177: candidate_files.sort(
+00178:     key=lambda x: (
+00179:         x["score"],
+00180:         x["counts"]["dailymed_label_products"],
+00181:         x["counts"]["label_product"]
+00182:     ),
+00183:     reverse=True
+00184: )
+00185:
+00186:
+00187: # ------------------------------------------------------------
+00188: # 2. DISPLAY PRIORITIZED FILE INVENTORY
+00189: # ------------------------------------------------------------
+
+--- SOURCE LINES 204-275 ---
+00204:     print("\n", relative_path)
+00205:     print("Priority score:", item["score"])
+00206:
+00207:     print(
+00208:         "Exact relationship table references:",
+00209:         item["counts"]["dailymed_label_products"]
+00210:     )
+00211:
+00212:     print(
+00213:         "DailyMed label references:",
+00214:         item["counts"]["dailymed_labels"]
+00215:     )
+00216:
+00217:     print(
+00218:         "NDC references:",
+00219:         item["counts"]["ndc"]
+00220:     )
+00221:
+00222:     print(
+00223:         "SPL set_id references:",
+00224:         item["counts"]["set_id"]
+00225:     )
+00226:
+00227:     print(
+00228:         "Source filename references:",
+00229:         item["counts"]["source_filename"]
+00230:     )
+00231:
+00232:
+00233: # ------------------------------------------------------------
+00234: # 3. EXTRACT HIGH-VALUE SOURCE CONTEXTS
+00235: # ------------------------------------------------------------
+00236:
+00237: print("\n" + "=" * 95)
+00238: print("ETL MATCHING LOGIC — SOURCE EXCERPTS")
+00239: print("=" * 95)
+00240:
+00241: exact_patterns = [
+00242:     re.compile(
+00243:         r"dailymed_label_products",
+00244:         re.IGNORECASE
+00245:     ),
+00246:     re.compile(
+00247:         r"label_product",
+00248:         re.IGNORECASE
+00249:     ),
+00250:     re.compile(
+00251:         r"dailymed_labels",
+00252:         re.IGNORECASE
+00253:     )
+00254: ]
+00255:
+00256: secondary_patterns = [
+00257:     re.compile(
+00258:         r"set_id|document_id|source_filename",
+00259:         re.IGNORECASE
+00260:     ),
+00261:     re.compile(
+00262:         r"product_ndc|package_ndc",
+00263:         re.IGNORECASE
+00264:     ),
+00265:     re.compile(
+00266:         r"merge\s*\(|join\s*\(|\.merge\s*\(",
+00267:         re.IGNORECASE
+00268:     ),
+00269:     re.compile(
+00270:         r"to_sql|insert_dataframe",
+00271:         re.IGNORECASE
+00272:     )
+00273: ]
+00274:
+00275: total_contexts = 0
+
+--- SOURCE LINES 303-328 ---
+00303:             ):
+00304:
+00305:                 nearby_start = max(0, index - 15)
+00306:                 nearby_end = min(len(lines), index + 16)
+00307:
+00308:                 nearby_text = "\n".join(
+00309:                     lines[nearby_start:nearby_end]
+00310:                 )
+00311:
+00312:                 if (
+00313:                     re.search(
+00314:                         r"ndc",
+00315:                         nearby_text,
+00316:                         re.IGNORECASE
+00317:                     )
+00318:                     and re.search(
+00319:                         r"dailymed|set_id|document_id|label",
+00320:                         nearby_text,
+00321:                         re.IGNORECASE
+00322:                     )
+00323:                 ):
+00324:                     matched_lines.add(index)
+00325:
+00326:         selected = sorted(matched_lines)
+00327:
+00328:         if not selected:
+
+--- SOURCE LINES 349-363 ---
+00349:             )
+00350:             print("LOCATION:", block_name)
+00351:             print("MATCH LINE:", index + 1)
+00352:
+00353:             print(
+00354:                 "\n".join(
+00355:                     f"{line_no + 1:04d}: {lines[line_no]}"
+00356:                     for line_no in range(start, end)
+00357:                 )
+00358:             )
+00359:
+00360:             printed_for_file += 1
+00361:             total_contexts += 1
+00362:
+00363:
+
+--- SOURCE LINES 374-382 ---
+00374: print("Source contexts displayed:", total_contexts)
+00375:
+00376: print("\nReview these items in particular:")
+00377: print("1. Actual NDC extraction from the DailyMed source.")
+00378: print("2. Comparison between DailyMed NDC and FDA product NDC.")
+00379: print("3. Creation of set_id / product_id relationship rows.")
+00380: print("4. Insertion into dailymed_label_products.")
+00381: print("5. Original source_filename and release tracking.")
+00382: print("\nProject files modified: NONE")
+
+------------------------------------------------------------------------------------------
+CELL 12 | TYPE: code | TOTAL LINES: 390
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 60
+
+--- SOURCE LINES 21-188 ---
+00021: PROJECT_ROOT = Path(
+00022:     r"E:\Projects\pharmacy-management-system"
+00023: )
+00024:
+00025: if str(PROJECT_ROOT) not in sys.path:
+00026:     sys.path.insert(0, str(PROJECT_ROOT))
+00027:
+00028: from src.etl.common.database import get_connection
+00029:
+00030: # ------------------------------------------------------------
+00031: # 1. FULL MATCH EVIDENCE MATRIX
+00032: # ------------------------------------------------------------
+00033:
+00034: MATCH_EVIDENCE_SQL = text("""
+00035: SELECT
+00036:     COUNT(*) AS total_links,
+00037:
+00038:     COUNT(*) FILTER (
+00039:         WHERE l.ndc = p.ndc
+00040:     ) AS exact_product_ndc,
+00041:
+00042:     COUNT(*) FILTER (
+00043:         WHERE p.spl_id = l.set_id
+00044:     ) AS spl_equals_set_id,
+00045:
+00046:     COUNT(*) FILTER (
+00047:         WHERE p.spl_id = d.document_id
+00048:     ) AS spl_equals_document_id,
+00049:
+00050:     COUNT(*) FILTER (
+00051:         WHERE p.spl_id = l.set_id
+00052:           AND p.spl_id = d.document_id
+00053:     ) AS matches_both_label_identifiers,
+00054:
+00055:     COUNT(*) FILTER (
+00056:         WHERE l.ndc = p.ndc
+00057:           AND p.spl_id = d.document_id
+00058:     ) AS ndc_and_document_id_match,
+00059:
+00060:     COUNT(*) FILTER (
+00061:         WHERE l.ndc = p.ndc
+00062:           AND p.spl_id = l.set_id
+00063:     ) AS ndc_and_set_id_match,
+00064:
+00065:     COUNT(*) FILTER (
+00066:         WHERE l.ndc = p.ndc
+00067:           AND p.spl_id IS DISTINCT FROM l.set_id
+00068:           AND p.spl_id IS DISTINCT FROM d.document_id
+00069:     ) AS ndc_only_no_spl_identifier_match,
+00070:
+00071:     COUNT(*) FILTER (
+00072:         WHERE l.ndc IS DISTINCT FROM p.ndc
+00073:     ) AS product_ndc_mismatch,
+00074:
+00075:     COUNT(*) FILTER (
+00076:         WHERE EXISTS (
+00077:             SELECT 1
+00078:             FROM public.product_packages pp
+00079:             WHERE pp.product_id = p.product_id
+00080:               AND pp.package_ndc LIKE l.ndc || '-%'
+00081:         )
+00082:     ) AS product_package_prefix_matches
+00083:
+00084: FROM public.dailymed_label_products l
+00085:
+00086: JOIN public.products p
+00087:     ON p.product_id = l.product_id
+00088:
+00089: JOIN public.dailymed_labels d
+00090:     ON d.set_id = l.set_id;
+00091: """)
+00092:
+00093: # ------------------------------------------------------------
+00094: # 2. DETAILED IDENTITY MATCH CLASSES
+00095: # ------------------------------------------------------------
+00096:
+00097: MATCH_INTERSECTION_SQL = text("""
+00098: SELECT
+00099:     CASE
+00100:         WHEN p.spl_id = l.set_id
+00101:          AND p.spl_id = d.document_id
+00102:             THEN 'SET_ID_AND_DOCUMENT_ID'
+00103:
+00104:         WHEN p.spl_id = l.set_id
+00105:             THEN 'SET_ID_ONLY'
+00106:
+00107:         WHEN p.spl_id = d.document_id
+00108:             THEN 'DOCUMENT_ID_ONLY'
+00109:
+00110:         ELSE 'NEITHER_SET_ID_NOR_DOCUMENT_ID'
+00111:     END AS spl_identity_pattern,
+00112:
+00113:     CASE
+00114:         WHEN l.ndc = p.ndc
+00115:             THEN 'EXACT_PRODUCT_NDC'
+00116:         ELSE 'PRODUCT_NDC_DIFFERENT'
+00117:     END AS ndc_pattern,
+00118:
+00119:     COUNT(*) AS relationship_rows,
+00120:     COUNT(DISTINCT l.product_id) AS distinct_products,
+00121:     COUNT(DISTINCT l.set_id) AS distinct_labels
+00122:
+00123: FROM public.dailymed_label_products l
+00124:
+00125: JOIN public.products p
+00126:     ON p.product_id = l.product_id
+00127:
+00128: JOIN public.dailymed_labels d
+00129:     ON d.set_id = l.set_id
+00130:
+00131: GROUP BY 1, 2
+00132: ORDER BY relationship_rows DESC;
+00133: """)
+00134:
+00135: # ------------------------------------------------------------
+00136: # 3. INSPECT DOCUMENT ID MATCH EXAMPLES
+00137: # ------------------------------------------------------------
+00138:
+00139: DOCUMENT_MATCH_DETAILS_SQL = text("""
+00140: SELECT
+00141:     l.set_id,
+00142:     d.document_id,
+00143:     p.spl_id AS fda_spl_id,
+00144:     p.product_id,
+00145:     p.ndc AS fda_product_ndc,
+00146:     l.ndc AS dailymed_link_ndc,
+00147:     d.source_filename,
+00148:     d.category,
+00149:     d.published_date
+00150:
+00151: FROM public.dailymed_label_products l
+00152:
+00153: JOIN public.products p
+00154:     ON p.product_id = l.product_id
+00155:
+00156: JOIN public.dailymed_labels d
+00157:     ON d.set_id = l.set_id
+00158:
+00159: WHERE p.spl_id = d.document_id
+00160:
+00161: ORDER BY l.set_id, p.product_id
+00162: LIMIT 30;
+00163: """)
+00164:
+00165: # ------------------------------------------------------------
+00166: # 4. DAILYMED SOURCE FILE SUMMARY
+00167: # ------------------------------------------------------------
+00168:
+00169: SOURCE_FILE_SQL = text("""
+00170: SELECT
+00171:     source_filename,
+00172:     category,
+00173:     COUNT(*) AS label_count,
+00174:     MIN(published_date) AS earliest_date,
+00175:     MAX(published_date) AS latest_date
+00176:
+00177: FROM public.dailymed_labels
+00178:
+00179: GROUP BY source_filename, category
+00180: ORDER BY label_count DESC;
+00181: """)
+00182:
+00183: # ------------------------------------------------------------
+00184: # 5. EXECUTE READ-ONLY DATABASE QUERIES
+00185: # ------------------------------------------------------------
+00186:
+00187: print("=" * 90)
+00188: print("FDA–DAILYMED FINAL MATCH EVIDENCE")
+
+--- SOURCE LINES 221-252 ---
+00221:             for row in connection.execute(
+00222:                 DOCUMENT_MATCH_DETAILS_SQL
+00223:             ).mappings().all()
+00224:         ])
+00225:
+00226:         source_files = pd.DataFrame([
+00227:             dict(row)
+00228:             for row in connection.execute(
+00229:                 SOURCE_FILE_SQL
+00230:             ).mappings().all()
+00231:         ])
+00232:
+00233: print("\n[1] MATCH EVIDENCE MATRIX")
+00234: display(evidence)
+00235:
+00236: print("\n[2] IDENTITY MATCH INTERSECTIONS")
+00237: display(intersections)
+00238:
+00239: print("\n[3] FDA SPL ID = DAILYMED DOCUMENT ID")
+00240: display(document_matches)
+00241:
+00242: print("\n[4] DAILYMED SOURCE FILE SUMMARY")
+00243: display(source_files)
+00244:
+00245:
+00246: # ------------------------------------------------------------
+00247: # 6. ETL SOURCE CODE INSPECTION
+00248: # ------------------------------------------------------------
+00249:
+00250: print("\n" + "=" * 90)
+00251: print("ETL SOURCE CODE — RELATIONSHIP CREATION LOGIC")
+00252: print("=" * 90)
+
+--- SOURCE LINES 262-281 ---
+00262:     ".venv", "venv", "__pycache__",
+00263:     ".git", ".ipynb_checkpoints", "node_modules"
+00264: }
+00265:
+00266: TERMS = [
+00267:     "dailymed_label_products",
+00268:     "INSERT INTO dailymed_label_products",
+00269:     "to_sql",
+00270:     "set_id",
+00271:     "document_id",
+00272:     "source_filename"
+00273: ]
+00274:
+00275: MAX_EXCERPTS = 35
+00276: MAX_FILE_SIZE = 8 * 1024 * 1024
+00277:
+00278: found = []
+00279: scanned = set()
+00280:
+00281: for root in SEARCH_ROOTS:
+
+------------------------------------------------------------------------------------------
+CELL 9 | TYPE: code | TOTAL LINES: 717
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 50
+
+--- SOURCE LINES 39-53 ---
+00039: PROJECT_ROOT = Path(
+00040:     r"E:\Projects\pharmacy-management-system"
+00041: )
+00042:
+00043: if str(PROJECT_ROOT) not in sys.path:
+00044:     sys.path.insert(0, str(PROJECT_ROOT))
+00045:
+00046: from src.etl.common.database import get_connection
+00047:
+00048: EXPECTED_DATABASE = "pharmacyos"
+00049:
+00050: pd.set_option("display.max_columns", 30)
+00051: pd.set_option("display.max_rows", 150)
+00052: pd.set_option("display.width", 220)
+00053:
+
+--- SOURCE LINES 83-102 ---
+00083:     COUNT(*) AS package_rows,
+00084:     COUNT(DISTINCT package_id) AS distinct_package_ids,
+00085:
+00086:     COUNT(DISTINCT product_id) AS products_with_packages,
+00087:
+00088:     COUNT(package_ndc) AS populated_package_ndc_rows,
+00089:     COUNT(*) FILTER (
+00090:         WHERE package_ndc IS NULL
+00091:     ) AS null_package_ndc_rows,
+00092:
+00093:     COUNT(DISTINCT package_ndc) AS distinct_package_ndc_values
+00094:
+00095: FROM public.product_packages;
+00096: """)
+00097:
+00098:
+00099: PACKAGE_CARDINALITY_SQL = text("""
+00100: WITH package_counts AS (
+00101:     SELECT
+00102:         product_id,
+
+--- SOURCE LINES 126-140 ---
+00126:         AVG(p.package_count)::numeric,
+00127:         3
+00128:     ) AS average_packages_per_product_with_packages
+00129:
+00130: FROM public.products pr
+00131: LEFT JOIN package_counts p
+00132:     ON p.product_id = pr.product_id;
+00133: """)
+00134:
+00135:
+00136: INGREDIENT_PROFILE_SQL = text("""
+00137: SELECT
+00138:     COUNT(*) AS ingredient_rows,
+00139:
+00140:     COUNT(DISTINCT ingredient_id) AS distinct_ingredient_ids,
+
+--- SOURCE LINES 186-258 ---
+00186:         AVG(i.ingredient_count)::numeric,
+00187:         3
+00188:     ) AS average_ingredients_per_product_with_ingredients
+00189:
+00190: FROM public.products p
+00191: LEFT JOIN ingredient_counts i
+00192:     ON i.product_id = p.product_id;
+00193: """)
+00194:
+00195:
+00196: LABEL_PROFILE_SQL = text("""
+00197: SELECT
+00198:     COUNT(*) AS label_rows,
+00199:
+00200:     COUNT(DISTINCT set_id) AS distinct_set_ids,
+00201:
+00202:     COUNT(document_id) AS populated_document_ids,
+00203:
+00204:     COUNT(DISTINCT document_id)
+00205:         AS distinct_document_ids,
+00206:
+00207:     COUNT(manufacturer) AS populated_manufacturer_rows,
+00208:
+00209:     COUNT(DISTINCT manufacturer)
+00210:         AS distinct_manufacturer_values,
+00211:
+00212:     COUNT(*) FILTER (
+00213:         WHERE manufacturer IS NULL
+00214:     ) AS null_manufacturer_rows,
+00215:
+00216:     COUNT(published_date) AS populated_published_dates,
+00217:
+00218:     COUNT(DISTINCT category) AS distinct_categories
+00219:
+00220: FROM public.dailymed_labels;
+00221: """)
+00222:
+00223:
+00224: LABEL_LINK_PROFILE_SQL = text("""
+00225: SELECT
+00226:     COUNT(*) AS relationship_rows,
+00227:
+00228:     COUNT(DISTINCT set_id) AS distinct_label_ids,
+00229:
+00230:     COUNT(DISTINCT product_id) AS distinct_product_ids,
+00231:
+00232:     COUNT(ndc) AS populated_ndc_rows,
+00233:
+00234:     COUNT(*) FILTER (
+00235:         WHERE ndc IS NULL
+00236:     ) AS null_ndc_rows,
+00237:
+00238:     COUNT(DISTINCT ndc) AS distinct_ndc_values
+00239:
+00240: FROM public.dailymed_label_products;
+00241: """)
+00242:
+00243:
+00244: PRODUCT_LABEL_CARDINALITY_SQL = text("""
+00245: WITH links_per_product AS (
+00246:     SELECT
+00247:         product_id,
+00248:         COUNT(*) AS label_count
+00249:     FROM public.dailymed_label_products
+00250:     GROUP BY product_id
+00251: )
+00252:
+00253: SELECT
+00254:     COUNT(*) AS total_products,
+00255:
+00256:     COUNT(*) FILTER (
+00257:         WHERE COALESCE(l.label_count, 0) = 0
+00258:     ) AS products_without_linked_labels,
+
+--- SOURCE LINES 266-291 ---
+00266:     ) AS products_with_multiple_labels,
+00267:
+00268:     MAX(l.label_count) AS maximum_labels_per_product
+00269:
+00270: FROM public.products p
+00271: LEFT JOIN links_per_product l
+00272:     ON l.product_id = p.product_id;
+00273: """)
+00274:
+00275:
+00276: LABEL_PRODUCT_CARDINALITY_SQL = text("""
+00277: WITH products_per_label AS (
+00278:     SELECT
+00279:         set_id,
+00280:         COUNT(*) AS product_count
+00281:     FROM public.dailymed_label_products
+00282:     GROUP BY set_id
+00283: )
+00284:
+00285: SELECT
+00286:     COUNT(*) AS total_labels,
+00287:
+00288:     COUNT(*) FILTER (
+00289:         WHERE COALESCE(l.product_count, 0) = 0
+00290:     ) AS labels_without_linked_products,
+00291:
+
+--- SOURCE LINES 297-329 ---
+00297:         WHERE l.product_count > 1
+00298:     ) AS labels_with_multiple_products,
+00299:
+00300:     MAX(l.product_count) AS maximum_products_per_label
+00301:
+00302: FROM public.dailymed_labels d
+00303: LEFT JOIN products_per_label l
+00304:     ON l.set_id = d.set_id;
+00305: """)
+00306:
+00307:
+00308: NDC_FORMAT_SQL = text("""
+00309: WITH ndc_values AS (
+00310:
+00311:     SELECT
+00312:         'products.ndc' AS source_field,
+00313:         ndc AS ndc_value
+00314:     FROM public.products
+00315:
+00316:     UNION ALL
+00317:
+00318:     SELECT
+00319:         'product_packages.package_ndc',
+00320:         package_ndc
+00321:     FROM public.product_packages
+00322: )
+00323:
+00324: SELECT
+00325:     source_field,
+00326:
+00327:     CASE
+00328:         WHEN ndc_value IS NULL THEN 'NULL'
+00329:         WHEN ndc_value ~ '^[0-9]+$' THEN 'DIGITS_ONLY'
+
+--- SOURCE LINES 357-373 ---
+00357:     FROM public.products
+00358:
+00359:     UNION ALL
+00360:
+00361:     SELECT
+00362:         'dailymed_labels',
+00363:         manufacturer
+00364:     FROM public.dailymed_labels
+00365: )
+00366:
+00367: SELECT
+00368:     source_table,
+00369:
+00370:     COUNT(*) AS total_rows,
+00371:
+00372:     COUNT(manufacturer) AS populated_rows,
+00373:
+
+--- SOURCE LINES 401-421 ---
+00401:     COUNT(DISTINCT product_id) AS distinct_product_ids,
+00402:
+00403:     COUNT(DISTINCT ndc_assertion_id)
+00404:         AS distinct_ndc_assertion_ids,
+00405:
+00406:     COUNT(DISTINCT fda_ndc_normalized)
+00407:         AS distinct_fda_ndcs,
+00408:
+00409:     COUNT(DISTINCT rxnorm_ndc_normalized)
+00410:         AS distinct_rxnorm_ndcs,
+00411:
+00412:     COUNT(DISTINCT rxnorm_rxcui)
+00413:         AS distinct_rxcuis,
+00414:
+00415:     COUNT(DISTINCT match_status)
+00416:         AS distinct_match_statuses,
+00417:
+00418:     COUNT(DISTINCT evidence_source)
+00419:         AS distinct_evidence_sources,
+00420:
+00421:     COUNT(DISTINCT match_method)
+
+====================================================================================================
+NOTEBOOK: notebooks/eda/10_cross_dataset_analysis.ipynb
+====================================================================================================
+
+------------------------------------------------------------------------------------------
+CELL 31 | TYPE: code | TOTAL LINES: 72
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 14
+
+--- SOURCE LINES 1-55 ---
+00001: # ============================================================
+00002: # 4.3.8 SUMMARIZE PRODUCT DAILYMED RELATIONSHIP
+00003: # ============================================================
+00004:
+00005: # Recalculate unmatched label links
+00006: label_set_ids = dailymed_labels_df["set_id"].dropna().unique()
+00007: linked_label_set_ids = dailymed_label_products_df["set_id"].dropna().unique()
+00008:
+00009: unmatched_label_links = np.setdiff1d(
+00010:     linked_label_set_ids,
+00011:     label_set_ids
+00012: )
+00013:
+00014: unmatched_label_links_df = dailymed_label_products_df[
+00015:     dailymed_label_products_df["set_id"].isin(unmatched_label_links)
+00016: ].copy()
+00017:
+00018: # Separate missing product IDs from unmatched product IDs
+00019: product_ids = products_df["product_id"].dropna().unique()
+00020:
+00021: missing_product_id_links_df = dailymed_label_products_df[
+00022:     dailymed_label_products_df["product_id"].isna()
+00023: ].copy()
+00024:
+00025: unmatched_product_links_df = dailymed_label_products_df[
+00026:     dailymed_label_products_df["product_id"].notna()
+00027:     & ~dailymed_label_products_df["product_id"].isin(product_ids)
+00028: ].copy()
+00029:
+00030: # Build relationship summary
+00031: dailymed_relationship_summary_df = pd.DataFrame([
+00032:     {
+00033:         "metric": "Total products",
+00034:         "value": len(product_ids)
+00035:     },
+00036:     {
+00037:         "metric": "Products linked to DailyMed",
+00038:         "value": len(products_with_dailymed_labels)
+00039:     },
+00040:     {
+00041:         "metric": "Products without DailyMed links",
+00042:         "value": len(products_without_dailymed_labels)
+00043:     },
+00044:     {
+00045:         "metric": "Total DailyMed labels",
+00046:         "value": len(label_set_ids)
+00047:     },
+00048:     {
+00049:         "metric": "Labels with product links",
+00050:         "value": len(labels_with_product_links)
+00051:     },
+00052:     {
+00053:         "metric": "Labels without product links",
+00054:         "value": len(labels_without_product_links)
+00055:     },
+
+====================================================================================================
+NOTEBOOK: notebooks\quality\00_advanced_data_quality_part1_reconciliation.ipynb.ipynb
+====================================================================================================
+
+------------------------------------------------------------------------------------------
+CELL 133 | TYPE: code | TOTAL LINES: 441
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 50
+
+--- SOURCE LINES 1-11 ---
+00001: from pathlib import Path
+00002: from zipfile import ZipFile
+00003: from io import BytesIO
+00004: from collections import defaultdict
+00005: import xml.etree.ElementTree as ET
+00006: import pandas as pd
+00007: import sqlalchemy as sa
+00008:
+00009: # ============================================================
+00010: # DAILYMED FINAL RECONCILIATION — SELF-CONTAINED
+00011: # DM-003 / DM-004 / DM-005 / DM-006 / DM-007
+
+--- SOURCE LINES 15-29 ---
+00015: root = Path(r"E:\Projects\pharmacy-management-system")
+00016: archive_path = root / "data/raw/dailymed/dm_spl_daily_update_12112026.zip"
+00017: tables_dir = root / "reports/quality/tables"
+00018:
+00019: def digits(value):
+00020:     return "".join(ch for ch in str(value or "") if ch.isdigit())
+00021:
+00022: def local_name(tag):
+00023:     return tag.split("}")[-1] if "}" in tag else tag
+00024:
+00025: def table_df(query):
+00026:     with engine.connect() as connection:
+00027:         return pd.read_sql(sa.text(query), connection)
+00028:
+00029: # ------------------------------------------------------------
+
+--- SOURCE LINES 33-104 ---
+00033: print("=" * 85)
+00034: print("1. DATABASE DATA LOAD")
+00035: print("=" * 85)
+00036:
+00037: orphan_df = table_df("""
+00038:     SELECT l.set_id, l.document_id, l.title, l.manufacturer,
+00039:            l.category, l.source_filename
+00040:     FROM dailymed_labels l
+00041:     WHERE NOT EXISTS (
+00042:         SELECT 1
+00043:         FROM dailymed_label_products lp
+00044:         WHERE lp.set_id = l.set_id
+00045:     )
+00046:     ORDER BY l.set_id
+00047: """)
+00048:
+00049: multi_df = table_df("""
+00050:     SELECT set_id,
+00051:            COUNT(DISTINCT product_id) AS product_count,
+00052:            COUNT(DISTINCT ndc) AS ndc_count
+00053:     FROM dailymed_label_products
+00054:     GROUP BY set_id
+00055:     HAVING COUNT(DISTINCT product_id) > 1
+00056:     ORDER BY product_count DESC, set_id
+00057: """)
+00058:
+00059: multi_ndc_df = table_df("""
+00060:     SELECT ndc,
+00061:            COUNT(DISTINCT set_id) AS label_count,
+00062:            COUNT(DISTINCT product_id) AS product_count
+00063:     FROM dailymed_label_products
+00064:     WHERE ndc IS NOT NULL
+00065:     GROUP BY ndc
+00066:     HAVING COUNT(DISTINCT set_id) > 1
+00067:     ORDER BY ndc
+00068: """)
+00069:
+00070: links_df = table_df("""
+00071:     SELECT lp.set_id,
+00072:            lp.ndc AS label_ndc,
+00073:            lp.product_id,
+00074:            p.ndc AS fda_product_ndc,
+00075:            p.product_name,
+00076:            p.manufacturer
+00077:     FROM dailymed_label_products lp
+00078:     JOIN products p ON p.product_id = lp.product_id
+00079: """)
+00080:
+00081: products_df = table_df("""
+00082:     SELECT product_id, ndc
+00083:     FROM products
+00084: """)
+00085:
+00086: packages_df = table_df("""
+00087:     SELECT package_id, product_id, package_ndc
+00088:     FROM product_packages
+00089: """)
+00090:
+00091: missing_title_df = table_df("""
+00092:     SELECT set_id, document_id, manufacturer, source_filename
+00093:     FROM dailymed_labels
+00094:     WHERE title IS NULL OR TRIM(title) = ''
+00095:     ORDER BY set_id
+00096: """)
+00097:
+00098: print("Orphan labels:", len(orphan_df))
+00099: print("Multi-product labels:", len(multi_df))
+00100: print("NDCs linked to multiple labels:", len(multi_ndc_df))
+00101: print("Label-product rows:", len(links_df))
+00102: print("FDA products:", len(products_df))
+00103: print("FDA packages:", len(packages_df))
+00104: print("Missing-title labels:", len(missing_title_df))
+
+--- SOURCE LINES 137-157 ---
+00137: if not multi_ndc_df.empty:
+00138:     multi_ndc_details = links_df[
+00139:         links_df["label_ndc"].astype(str).isin(
+00140:             multi_ndc_df["ndc"].astype(str)
+00141:         )
+00142:     ].merge(
+00143:         table_df("""
+00144:             SELECT set_id, document_id, title, manufacturer,
+00145:                    published_date, source_filename
+00146:             FROM dailymed_labels
+00147:         """),
+00148:         on="set_id",
+00149:         how="left"
+00150:     )
+00151:
+00152:     print("\nAssociated label records:")
+00153:     print(multi_ndc_details.to_string(index=False))
+00154:
+00155: # ------------------------------------------------------------
+00156: # 4. BUILD PRODUCT AND PACKAGE NDC INDEXES
+00157: # ------------------------------------------------------------
+
+--- SOURCE LINES 168-182 ---
+00168:
+00169: package_index = defaultdict(list)
+00170: packages_by_product = defaultdict(set)
+00171:
+00172: for row in packages_df.itertuples(index=False):
+00173:     key = digits(row.package_ndc)
+00174:     if key:
+00175:         package_index[key].append(row.product_id)
+00176:         packages_by_product[row.product_id].add(key)
+00177:
+00178: print("Unique product NDC keys:", len(product_index))
+00179: print("Unique package NDC keys:", len(package_index))
+00180:
+00181: # ------------------------------------------------------------
+00182: # 5. DM-007 — 426 LINK ROW PRODUCT/PACKAGE COMPARISON
+
+--- SOURCE LINES 189-217 ---
+00189:
+00190: comparison_rows = []
+00191:
+00192: for row in links_df.itertuples(index=False):
+00193:     label_ndc = digits(row.label_ndc)
+00194:     product_ndc = digits(row.fda_product_ndc)
+00195:
+00196:     product_match = bool(
+00197:         label_ndc and product_ndc and label_ndc == product_ndc
+00198:     )
+00199:     package_match = (
+00200:         label_ndc in packages_by_product.get(row.product_id, set())
+00201:         if label_ndc else False
+00202:     )
+00203:
+00204:     comparison_rows.append({
+00205:         "set_id": row.set_id,
+00206:         "label_ndc": row.label_ndc,
+00207:         "product_id": row.product_id,
+00208:         "fda_product_ndc": row.fda_product_ndc,
+00209:         "product_match": product_match,
+00210:         "package_match": package_match,
+00211:         "unmatched": not (product_match or package_match)
+00212:     })
+00213:
+00214: comparison_df = pd.DataFrame(comparison_rows)
+00215:
+00216: print("Rows compared:", len(comparison_df))
+00217: print("Exact product NDC:", int(comparison_df["product_match"].sum()))
+
+--- SOURCE LINES 232-288 ---
+00232: print("\n" + "=" * 85)
+00233: print("6. DM-003 — SOURCE XML NDC AUDIT")
+00234: print("=" * 85)
+00235:
+00236: orphan_ids = set(
+00237:     orphan_df["set_id"].dropna().astype(str).str.lower()
+00238: )
+00239:
+00240: NDC_CODE_SYSTEM = "2.16.840.1.113883.6.69"
+00241:
+00242: source_by_set_id = {}
+00243: nested_zip_errors = 0
+00244: xml_errors = 0
+00245: inner_xml_count = 0
+00246:
+00247: with ZipFile(archive_path, "r") as outer:
+00248:     nested_zips = [
+00249:         name for name in outer.namelist()
+00250:         if name.lower().endswith(".zip")
+00251:         and not name.endswith("/")
+00252:     ]
+00253:
+00254:     for nested_name in nested_zips:
+00255:         try:
+00256:             with ZipFile(BytesIO(outer.read(nested_name)), "r") as inner:
+00257:                 for xml_name in inner.namelist():
+00258:                     if not xml_name.lower().endswith(".xml"):
+00259:                         continue
+00260:
+00261:                     inner_xml_count += 1
+00262:
+00263:                     try:
+00264:                         xml_root = ET.fromstring(inner.read(xml_name))
+00265:
+00266:                         set_id_element = next(
+00267:                             (
+00268:                                 child for child in list(xml_root)
+00269:                                 if local_name(child.tag) == "setId"
+00270:                             ),
+00271:                             None
+00272:                         )
+00273:
+00274:                         set_id = (
+00275:                             set_id_element.attrib.get("root", "")
+00276:                             .strip().lower()
+00277:                             if set_id_element is not None else ""
+00278:                         )
+00279:
+00280:                         if set_id not in orphan_ids:
+00281:                             continue
+00282:
+00283:                         ndcs = sorted({
+00284:                             element.attrib.get("code", "").strip()
+00285:                             for element in xml_root.iter()
+00286:                             if (
+00287:                                 local_name(element.tag) == "code"
+00288:                                 and element.attrib.get("codeSystem")
+
+------------------------------------------------------------------------------------------
+CELL 168 | TYPE: code | TOTAL LINES: 174
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 26
+
+--- SOURCE LINES 14-108 ---
+00014: # 1. Reconcile every DailyMed relationship against its linked FDA product.
+00015: audit = pd.read_sql_query(
+00016:     text("""
+00017:         SELECT
+00018:             dlp.label_product_id,
+00019:             dlp.set_id,
+00020:             dlp.product_id,
+00021:             dlp.ndc AS dailymed_ndc,
+00022:             p.ndc AS fda_product_ndc,
+00023:             p.product_name,
+00024:             p.manufacturer,
+00025:             dl.published_date
+00026:         FROM public.dailymed_label_products dlp
+00027:         LEFT JOIN public.products p
+00028:             ON dlp.product_id = p.product_id
+00029:         LEFT JOIN public.dailymed_labels dl
+00030:             ON dlp.set_id = dl.set_id
+00031:         ORDER BY dlp.set_id, dlp.label_product_id
+00032:     """),
+00033:     engine
+00034: )
+00035:
+00036: def normalized_ndc(value):
+00037:     if pd.isna(value):
+00038:         return None
+00039:     digits = "".join(ch for ch in str(value).strip() if ch.isdigit())
+00040:     return digits or None
+00041:
+00042: audit["dailymed_ndc_clean"] = (
+00043:     audit["dailymed_ndc"].astype("string").str.strip()
+00044: )
+00045: audit["fda_product_ndc_clean"] = (
+00046:     audit["fda_product_ndc"].astype("string").str.strip()
+00047: )
+00048:
+00049: audit["dailymed_ndc_digits"] = audit["dailymed_ndc"].map(normalized_ndc)
+00050: audit["fda_product_ndc_digits"] = audit["fda_product_ndc"].map(normalized_ndc)
+00051:
+00052: audit["exact_match"] = (
+00053:     audit["dailymed_ndc_clean"].notna()
+00054:     & audit["fda_product_ndc_clean"].notna()
+00055:     & audit["dailymed_ndc_clean"].eq(audit["fda_product_ndc_clean"])
+00056: )
+00057:
+00058: audit["normalized_match"] = (
+00059:     audit["dailymed_ndc_digits"].notna()
+00060:     & audit["fda_product_ndc_digits"].notna()
+00061:     & audit["dailymed_ndc_digits"].eq(audit["fda_product_ndc_digits"])
+00062: )
+00063:
+00064: audit["status"] = "NDC_MISMATCH"
+00065: audit.loc[audit["fda_product_ndc"].isna(), "status"] = "PRODUCT_NOT_FOUND"
+00066: audit.loc[
+00067:     audit["fda_product_ndc"].notna()
+00068:     & audit["dailymed_ndc"].isna(),
+00069:     "status"
+00070: ] = "DAILYMED_NDC_MISSING"
+00071: audit.loc[audit["normalized_match"], "status"] = "NORMALIZED_MATCH"
+00072: audit.loc[audit["exact_match"], "status"] = "EXACT_MATCH"
+00073:
+00074: # 2. Reconstruct linked/unlinked label populations.
+00075: all_labels = pd.read_sql_query(
+00076:     text("SELECT set_id FROM public.dailymed_labels"),
+00077:     engine
+00078: )
+00079:
+00080: linked_label_ids = set(audit["set_id"].dropna().unique())
+00081: all_label_ids = set(all_labels["set_id"].dropna().unique())
+00082: unlinked_label_ids = sorted(all_label_ids - linked_label_ids)
+00083:
+00084: label_rollup = (
+00085:     audit.groupby("set_id", dropna=False)
+00086:     .agg(
+00087:         relationship_rows=("label_product_id", "count"),
+00088:         distinct_ndcs=("dailymed_ndc", "nunique"),
+00089:         distinct_products=("product_id", "nunique"),
+00090:         all_relationships_normalized_match=("normalized_match", "all")
+00091:     )
+00092:     .reset_index()
+00093: )
+00094:
+00095: # 3. Summary metrics.
+00096: metrics = [
+00097:     ("DailyMed relationship rows", len(audit)),
+00098:     ("Distinct DailyMed NDCs", audit["dailymed_ndc"].nunique()),
+00099:     ("Distinct linked DailyMed labels", audit["set_id"].nunique()),
+00100:     ("Database labels", len(all_labels)),
+00101:     ("Labels without product links", len(unlinked_label_ids)),
+00102:     ("Exact-match relationship rows", int(audit["exact_match"].sum())),
+00103:     ("Normalized-match relationship rows", int(audit["normalized_match"].sum())),
+00104:     ("Relationship rows with NDC mismatch", int((audit["status"] == "NDC_MISMATCH").sum())),
+00105:     ("Relationship rows with missing FDA product", int((audit["status"] == "PRODUCT_NOT_FOUND").sum())),
+00106:     ("Relationship rows with missing DailyMed NDC", int((audit["status"] == "DAILYMED_NDC_MISSING").sum())),
+00107:     ("Historical label-level matched count", 229),
+00108:     ("Historical label-level review count", 68),
+
+--- SOURCE LINES 121-135 ---
+00121: display(
+00122:     audit.groupby("status")
+00123:     .agg(
+00124:         relationship_rows=("label_product_id", "count"),
+00125:         distinct_ndcs=("dailymed_ndc", "nunique"),
+00126:         distinct_labels=("set_id", "nunique")
+00127:     )
+00128:     .reset_index()
+00129: )
+00130:
+00131: print("\nDM-007 — EXCEPTIONS")
+00132: exceptions = audit[audit["status"] != "EXACT_MATCH"].copy()
+00133: display(exceptions)
+00134:
+00135: print("\nDM-007 — LABEL POPULATION")
+
+--- SOURCE LINES 156-170 ---
+00156:
+00157: audit.to_csv(evidence_files["relationship_audit"], index=False, encoding="utf-8-sig")
+00158: label_rollup.to_csv(evidence_files["label_rollup"], index=False, encoding="utf-8-sig")
+00159: summary.to_csv(evidence_files["summary"], index=False, encoding="utf-8-sig")
+00160:
+00161: pd.DataFrame({"unlinked_set_id": unlinked_label_ids}).to_csv(
+00162:     evidence_files["unlinked_labels"],
+00163:     index=False,
+00164:     encoding="utf-8-sig"
+00165: )
+00166:
+00167: print("\nEVIDENCE FILES CREATED")
+00168: for name, path in evidence_files.items():
+00169:     print(f"{name}: {path}")
+00170:
+
+------------------------------------------------------------------------------------------
+CELL 78 | TYPE: code | TOTAL LINES: 919
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 29
+
+--- SOURCE LINES 85-111 ---
+00085: # 1. SODA DATA SOURCE CONFIGURATION
+00086: # ============================================================
+00087:
+00088: datasource_name = "pharmacyos"
+00089:
+00090: datasource_file = run_dir / "pharmacyos_datasource.yml"
+00091:
+00092: datasource_yaml = """type: postgres
+00093: name: pharmacyos
+00094: connection:
+00095:   host: ${env.DB_HOST}
+00096:   port: ${env.DB_PORT}
+00097:   user: ${env.DB_USER}
+00098:   password: ${env.DB_PASSWORD}
+00099:   database: ${env.DB_NAME}
+00100: """
+00101:
+00102: datasource_file.write_text(datasource_yaml, encoding="utf-8")
+00103:
+00104: soda_exe = root / ".venv-soda" / "Scripts" / "soda.exe"
+00105: soda_command = str(soda_exe) if soda_exe.exists() else shutil.which("soda")
+00106:
+00107: soda_env = os.environ.copy()
+00108:
+00109: def run_cli(args, log_file):
+00110:     try:
+00111:         result = subprocess.run(
+
+--- SOURCE LINES 127-141 ---
+00127: datasource_status = "NOT_RUN"
+00128: if soda_command and all(connection_values.values()):
+00129:     rc, output = run_cli(
+00130:         [
+00131:             soda_command, "data-source", "test",
+00132:             "--data-source", str(datasource_file)
+00133:         ],
+00134:         log_dir / "datasource_test.log"
+00135:     )
+00136:     datasource_status = "PASS" if rc == 0 else f"ERROR_{rc}"
+00137: else:
+00138:     (log_dir / "datasource_test.log").write_text(
+00139:         "Soda executable or database connection variables unavailable.",
+00140:         encoding="utf-8"
+00141:     )
+
+--- SOURCE LINES 147-193 ---
+00147: # ============================================================
+00148:
+00149: required_columns = {
+00150:     "products": ["ndc", "product_name"],
+00151:     "drug_ingredients": ["product_id", "ingredient_name", "strength"],
+00152:     "product_packages": ["product_id", "package_ndc"],
+00153:     "dailymed_labels": ["set_id", "document_id", "title"],
+00154:     "dailymed_label_products": [
+00155:         "label_product_id", "set_id", "product_id", "ndc"
+00156:     ],
+00157:     "nppes_providers": ["provider_id", "npi", "entity_type"],
+00158:     "nppes_provider_taxonomies": ["taxonomy_id", "npi"],
+00159: }
+00160:
+00161: # Additional business uniqueness rules
+00162: business_unique_keys = {
+00163:     "products": [["ndc"]],
+00164:     "drug_ingredients": [
+00165:         ["product_id", "ingredient_name", "strength"]
+00166:     ],
+00167:     "product_packages": [["package_ndc"]],
+00168:     "dailymed_label_products": [
+00169:         ["set_id", "product_id", "ndc"]
+00170:     ],
+00171:     "nppes_providers": [["npi"]],
+00172: }
+00173:
+00174: # Actual foreign-key reference checks
+00175: reference_rules = {
+00176:     "drug_ingredients": {
+00177:         "product_id": ("products", "product_id")
+00178:     },
+00179:     "product_packages": {
+00180:         "product_id": ("products", "product_id")
+00181:     },
+00182:     "dailymed_label_products": {
+00183:         "product_id": ("products", "product_id"),
+00184:         "set_id": ("dailymed_labels", "set_id"),
+00185:     },
+00186:     "nppes_provider_taxonomies": {
+00187:         "npi": ("nppes_providers", "npi")
+00188:     },
+00189: }
+00190:
+00191: def yq(value):
+00192:     return json.dumps(str(value), ensure_ascii=False)
+00193:
+
+--- SOURCE LINES 210-224 ---
+00210:
+00211:     missing_expected = [c for c in required if c not in actual_set]
+00212:     if missing_expected:
+00213:         contract_creation_errors.append({
+00214:             "table": table,
+00215:             "error": "MISSING_EXPECTED_COLUMNS: " + ", ".join(missing_expected)
+00216:         })
+00217:         continue
+00218:
+00219:     pk = inspector.get_pk_constraint(
+00220:         table, schema=schema_name
+00221:     ).get("constrained_columns") or []
+00222:
+00223:     checks_by_column = {c: [] for c in actual_columns}
+00224:     dataset_checks = [
+
+--- SOURCE LINES 228-255 ---
+00228:         "  - row_count:"
+00229:     ]
+00230:
+00231:     # Required fields: missing checks
+00232:     for col in required:
+00233:         if table == "dailymed_labels" and col == "title":
+00234:             checks_by_column[col].append(
+00235:                 "      - missing:\n"
+00236:                 "          threshold:\n"
+00237:                 "            must_be_less_than: 20"
+00238:             )
+00239:         else:
+00240:             checks_by_column[col].append("      - missing:")
+00241:
+00242:     # Primary key uniqueness
+00243:     if len(pk) == 1:
+00244:         checks_by_column[pk[0]].append("      - duplicate:")
+00245:     elif len(pk) > 1:
+00246:         cols = ", ".join(yq(c) for c in pk)
+00247:         dataset_checks.append(
+00248:             "  - duplicate:\n"
+00249:             f"      columns: [{cols}]"
+00250:         )
+00251:
+00252:     # Additional business uniqueness
+00253:     for key_columns in business_unique_keys.get(table, []):
+00254:         key_columns = [c for c in key_columns if c in actual_set]
+00255:
+
+--- SOURCE LINES 259-273 ---
+00259:         if len(key_columns) == 1:
+00260:             col = key_columns[0]
+00261:             if "      - duplicate:" not in checks_by_column[col]:
+00262:                 checks_by_column[col].append("      - duplicate:")
+00263:         else:
+00264:             cols = ", ".join(yq(c) for c in key_columns)
+00265:             dataset_checks.append(
+00266:                 "  - duplicate:\n"
+00267:                 f"      columns: [{cols}]"
+00268:             )
+00269:
+00270:     # Foreign-key reference checks
+00271:     for col, (parent_table, parent_col) in reference_rules.get(table, {}).items():
+00272:         if col in actual_set and parent_table in available_tables:
+00273:             checks_by_column[col].append(
+
+--- SOURCE LINES 275-308 ---
+00275:                 "          valid_reference_data:\n"
+00276:                 f"            dataset: {yq(datasource_name + '/' + db_name + '/' + schema_name + '/' + parent_table)}\n"
+00277:                 f"            column: {yq(parent_col)}"
+00278:             )
+00279:
+00280:     dataset_id = (
+00281:         datasource_name + "/" + db_name + "/" + schema_name + "/" + table
+00282:     )
+00283:
+00284:     lines = [
+00285:         f"dataset: {yq(dataset_id)}",
+00286:         "",
+00287:         "checks:"
+00288:     ]
+00289:     lines.extend(dataset_checks)
+00290:     lines.extend(["", "columns:"])
+00291:
+00292:     for col in actual_columns:
+00293:         lines.append(f"  - name: {yq(col)}")
+00294:         if checks_by_column[col]:
+00295:             lines.append("    checks:")
+00296:             lines.extend(checks_by_column[col])
+00297:
+00298:     contract_path = contract_dir / f"{table}.yml"
+00299:     contract_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+00300:     contract_paths.append((table, contract_path))
+00301:
+00302: print("Contracts created:", len(contract_paths))
+00303: print("Contract creation errors:", len(contract_creation_errors))
+00304:
+00305: # ============================================================
+00306: # 3. CONTRACT TEST + SODA VERIFICATION
+00307: # ============================================================
+00308:
+
+--- SOURCE LINES 336-350 ---
+00336:         continue
+00337:
+00338:     verify_rc, verify_output = run_cli(
+00339:         [
+00340:             soda_command, "contract", "verify",
+00341:             "--data-source", str(datasource_file),
+00342:             "--contract", str(contract_path)
+00343:         ],
+00344:         log_dir / f"{table}_contract_verify.log"
+00345:     )
+00346:
+00347:     verify_status = (
+00348:         "PASS" if verify_rc == 0
+00349:         else "CHECKS_FAILED" if verify_rc == 1
+00350:         else f"ERROR_{verify_rc}"
+
+--- SOURCE LINES 442-456 ---
+00442:         ).scalar_one())
+00443:
+00444:         if row_count == 0:
+00445:             continue
+00446:
+00447:         group_cols = ", ".join(qi(c) for c in pk)
+00448:         dup_count = int(conn.execute(text(f"""
+00449:             SELECT COALESCE(SUM(n - 1), 0)
+00450:             FROM (
+00451:                 SELECT COUNT(*) AS n
+00452:                 FROM {qt(table)}
+00453:                 GROUP BY {group_cols}
+00454:                 HAVING COUNT(*) > 1
+00455:             ) d
+00456:         """)).scalar_one())
+
+--- SOURCE LINES 458-466 ---
+00458:     unique_total_rows += row_count
+00459:     duplicate_rows += dup_count
+00460:
+00461:     unique_rows_detail.append({
+00462:         "table": table,
+00463:         "primary_key": ", ".join(pk),
+00464:         "rows": row_count,
+00465:         "duplicate_rows": dup_count,
+00466:         "status": "PASS" if dup_count == 0 else "REVIEW"
+
+------------------------------------------------------------------------------------------
+CELL 73 | TYPE: code | TOTAL LINES: 227
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 27
+
+--- SOURCE LINES 1-13 ---
+00001:
+00002: from pathlib import Path
+00003: from datetime import datetime
+00004: import zipfile, gzip, io, re
+00005: import xml.etree.ElementTree as ET
+00006: import pandas as pd
+00007: from sqlalchemy import text
+00008:
+00009: root = Path.cwd().resolve()
+00010: if root.name.lower() == "quality" and root.parent.name.lower() == "notebooks":
+00011:     root = root.parent.parent
+00012:
+00013: daily_root = root / "data" / "raw" / "dailymed"
+
+--- SOURCE LINES 18-58 ---
+00018:     return tag.split("}")[-1].split(":")[-1]
+00019:
+00020: def norm(value):
+00021:     if pd.isna(value):
+00022:         return ""
+00023:     return " ".join(str(value).strip().casefold().split())
+00024:
+00025: def ndc_norm(value):
+00026:     return re.sub(r"\D", "", str(value or ""))
+00027:
+00028: # Veritabanı kayıtları
+00029: with engine.connect() as conn:
+00030:     labels = pd.read_sql(text("""
+00031:         SELECT set_id, document_id, title, manufacturer, category
+00032:         FROM dailymed_labels
+00033:     """), conn)
+00034:
+00035:     links = pd.read_sql(text("""
+00036:         SELECT lp.set_id,
+00037:                COALESCE(NULLIF(lp.ndc, ''), p.ndc) AS ndc
+00038:         FROM dailymed_label_products lp
+00039:         LEFT JOIN products p ON p.product_id = lp.product_id
+00040:     """), conn)
+00041:
+00042:     unlinked = pd.read_sql(text("""
+00043:         SELECT l.set_id, l.title, l.manufacturer, l.category
+00044:         FROM dailymed_labels l
+00045:         LEFT JOIN dailymed_label_products lp ON lp.set_id = l.set_id
+00046:         WHERE lp.set_id IS NULL
+00047:     """), conn)
+00048:
+00049: wanted = set(labels["set_id"].dropna().astype(str))
+00050: source_index = {}
+00051: xml_count = 0
+00052: parse_errors = 0
+00053: archive_name = "Not found"
+00054:
+00055: def parse_spl(raw):
+00056:     doc = ET.fromstring(raw)
+00057:     sid = ""
+00058:     title = ""
+
+--- SOURCE LINES 64-83 ---
+00064:
+00065:         if tag == "setId" and not sid:
+00066:             sid = el.attrib.get("root", "") or el.attrib.get("extension", "")
+00067:
+00068:         if tag == "title" and not title:
+00069:             title = " ".join("".join(el.itertext()).split())
+00070:
+00071:         if tag in {"representedOrganization", "manufacturerOrganization"}:
+00072:             for child in el.iter():
+00073:                 if local(child.tag) == "name":
+00074:                     text_value = " ".join("".join(child.itertext()).split())
+00075:                     if text_value and not manufacturer:
+00076:                         manufacturer = text_value
+00077:
+00078:         if tag == "code":
+00079:             system = el.attrib.get("codeSystem", "")
+00080:             system_name = el.attrib.get("codeSystemName", "")
+00081:             value = el.attrib.get("code", "")
+00082:             if value and (
+00083:                 system.endswith(".6.69")
+
+--- SOURCE LINES 87-123 ---
+00087:
+00088:     return sid, title, manufacturer, {x for x in ndcs if x}
+00089:
+00090: # Kaynak arşivlerini bul
+00091: files = [p for p in daily_root.rglob("*") if p.is_file()] if daily_root.exists() else []
+00092: archives = [p for p in files if zipfile.is_zipfile(p)]
+00093: xml_files = [p for p in files if p.name.lower().endswith(".xml")]
+00094:
+00095: if archives:
+00096:     archive = max(archives, key=lambda p: p.stat().st_size)
+00097:     archive_name = str(archive.relative_to(root))
+00098:
+00099:     with zipfile.ZipFile(archive) as zf:
+00100:         members = [
+00101:             n for n in zf.namelist()
+00102:             if n.lower().endswith(".xml")
+00103:         ]
+00104:         for member in members:
+00105:             try:
+00106:                 with zf.open(member) as f:
+00107:                     sid, title, manufacturer, ndcs = parse_spl(f.read())
+00108:                 xml_count += 1
+00109:                 if sid in wanted:
+00110:                     source_index[sid] = {
+00111:                         "source_title": title,
+00112:                         "source_manufacturer": manufacturer,
+00113:                         "source_ndcs": ndcs,
+00114:                         "source_file": member
+00115:                     }
+00116:                 if len(source_index) == len(wanted):
+00117:                     break
+00118:             except Exception:
+00119:                 parse_errors += 1
+00120:
+00121: elif xml_files:
+00122:     archive_name = "XML files under " + str(daily_root.relative_to(root))
+00123:     for path in xml_files:
+
+--- SOURCE LINES 128-173 ---
+00128:             if sid in wanted:
+00129:                 source_index[sid] = {
+00130:                     "source_title": title,
+00131:                     "source_manufacturer": manufacturer,
+00132:                     "source_ndcs": ndcs,
+00133:                     "source_file": str(path.relative_to(root))
+00134:                 }
+00135:             if len(source_index) == len(wanted):
+00136:                 break
+00137:         except Exception:
+00138:             parse_errors += 1
+00139:
+00140: # DB bağlantılarını set_id bazında grupla
+00141: db_ndcs = {}
+00142: for _, row in links.iterrows():
+00143:     if pd.notna(row["ndc"]):
+00144:         db_ndcs.setdefault(str(row["set_id"]), set()).add(
+00145:             ndc_norm(row["ndc"])
+00146:         )
+00147:
+00148: results = []
+00149: for _, row in labels.iterrows():
+00150:     sid = str(row["set_id"])
+00151:     src = source_index.get(sid)
+00152:
+00153:     if not src:
+00154:         title_status = "NOT_FOUND_IN_ARCHIVE"
+00155:         ndc_status = "NOT_COMPARABLE"
+00156:         source_title = ""
+00157:         source_manufacturer = ""
+00158:         source_ndc_set = set()
+00159:         source_file = ""
+00160:     else:
+00161:         source_title = src["source_title"]
+00162:         source_manufacturer = src["source_manufacturer"]
+00163:         source_ndc_set = src["source_ndcs"]
+00164:         source_file = src["source_file"]
+00165:
+00166:         if not source_title:
+00167:             title_status = "SOURCE_TITLE_MISSING"
+00168:         elif not norm(row["title"]):
+00169:             title_status = "DATABASE_TITLE_MISSING"
+00170:         elif norm(row["title"]) == norm(source_title):
+00171:             title_status = "MATCH"
+00172:         else:
+00173:             title_status = "DIFFERENT"
+
+--- SOURCE LINES 179-202 ---
+00179:             ndc_status = "MATCH"
+00180:         else:
+00181:             ndc_status = "DIFFERENT"
+00182:
+00183:     results.append({
+00184:         "set_id": sid,
+00185:         "database_title": row["title"],
+00186:         "source_title": source_title,
+00187:         "title_status": title_status,
+00188:         "database_manufacturer": row["manufacturer"],
+00189:         "source_manufacturer": source_manufacturer,
+00190:         "database_ndcs": ";".join(sorted(db_ndcs.get(sid, set()))),
+00191:         "source_ndcs": ";".join(sorted(source_ndc_set)),
+00192:         "ndc_status": ndc_status,
+00193:         "source_file": source_file
+00194:     })
+00195:
+00196: details = pd.DataFrame(results)
+00197:
+00198: summary = pd.DataFrame([{
+00199:     "database_labels": len(labels),
+00200:     "source_xml_documents_scanned": xml_count,
+00201:     "database_labels_found_in_archive": len(source_index),
+00202:     "labels_not_found_in_archive": len(labels) - len(source_index),
+
+------------------------------------------------------------------------------------------
+CELL 72 | TYPE: code | TOTAL LINES: 162
+------------------------------------------------------------------------------------------
+Toplam anahtar eşleşme sayısı: 17
+
+--- SOURCE LINES 19-82 ---
+00019:
+00020: print("PROJECT ROOT:", root)
+00021:
+00022: # 2. Kaynak dosyalarını doğru konumda ara
+00023: data_root = root / "data"
+00024: source_files = []
+00025:
+00026: if data_root.exists():
+00027:     for p in data_root.rglob("*"):
+00028:         if p.is_file() and any(
+00029:             x in str(p).lower() for x in ["dailymed", "daily_med", "nppes"]
+00030:         ):
+00031:             source_files.append({
+00032:                 "source": "DailyMed" if "daily" in str(p).lower() else "NPPES",
+00033:                 "file": str(p.relative_to(root)),
+00034:                 "size_mb": round(p.stat().st_size / (1024 * 1024), 2)
+00035:             })
+00036:
+00037: source_df = pd.DataFrame(source_files)
+00038:
+00039: # 3. DailyMed ilişkisel kontrolleri
+00040: with engine.connect() as conn:
+00041:     dailymed_metrics = conn.execute(text("""
+00042:         SELECT
+00043:             (SELECT COUNT(*) FROM dailymed_labels) AS labels,
+00044:             (SELECT COUNT(*) FROM dailymed_label_products) AS label_products,
+00045:             (SELECT COUNT(*) FROM dailymed_labels WHERE title IS NULL) AS missing_titles,
+00046:             (
+00047:                 SELECT COUNT(*)
+00048:                 FROM dailymed_labels l
+00049:                 LEFT JOIN dailymed_label_products lp ON lp.set_id = l.set_id
+00050:                 WHERE lp.set_id IS NULL
+00051:             ) AS labels_without_products,
+00052:             (
+00053:                 SELECT COUNT(*) FROM (
+00054:                     SELECT set_id, product_id, ndc
+00055:                     FROM dailymed_label_products
+00056:                     GROUP BY set_id, product_id, ndc
+00057:                     HAVING COUNT(*) > 1
+00058:                 ) d
+00059:             ) AS duplicate_label_product_groups,
+00060:             (
+00061:                 SELECT COUNT(*)
+00062:                 FROM dailymed_label_products lp
+00063:                 JOIN products p ON p.product_id = lp.product_id
+00064:                 WHERE lp.ndc IS NOT NULL
+00065:                   AND regexp_replace(lp.ndc, '[^0-9]', '', 'g')
+00066:                       <> regexp_replace(p.ndc, '[^0-9]', '', 'g')
+00067:             ) AS ndc_product_mismatches
+00068:     """)).mappings().one()
+00069:
+00070:     missing_titles = pd.read_sql(
+00071:         text("""
+00072:             SELECT set_id, document_id, manufacturer
+00073:             FROM dailymed_labels
+00074:             WHERE title IS NULL
+00075:         """),
+00076:         conn
+00077:     )
+00078:
+00079:     providers = pd.read_sql(
+00080:         text("SELECT npi, entity_type FROM nppes_providers"),
+00081:         conn
+00082:     )
+
+--- SOURCE LINES 138-152 ---
+00138:
+00139: daily_df.to_csv(report_dir / f"dailymed_integrity_{stamp}.csv", index=False)
+00140: missing_titles.to_csv(report_dir / f"dailymed_missing_titles_{stamp}.csv", index=False)
+00141: nppes_df.to_csv(report_dir / f"nppes_integrity_{stamp}.csv", index=False)
+00142: entity_distribution.to_csv(report_dir / f"nppes_entity_types_{stamp}.csv", index=False)
+00143: source_df.to_csv(report_dir / f"source_file_inventory_{stamp}.csv", index=False)
+00144:
+00145: print("\n=== DAILYMED ===")
+00146: display(daily_df)
+00147:
+00148: print("\n=== NPPES ===")
+00149: display(nppes_df)
+00150:
+00151: print("\n=== NPPES ENTITY TYPES ===")
+00152: display(entity_distribution)

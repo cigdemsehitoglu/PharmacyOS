@@ -1,0 +1,5 @@
+section,check,status
+Coverage,coverage_matrix_created,PASS
+Coverage,all_seven_source_columns_present,PASS
+Coverage,left_merge_preserves_relationships,PASS
+Coverage,relationship_merge_key_present,PASS

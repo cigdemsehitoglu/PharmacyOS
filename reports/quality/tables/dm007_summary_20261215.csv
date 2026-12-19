@@ -1,0 +1,16 @@
+metric,count
+DailyMed relationship rows,426
+Distinct DailyMed NDCs,424
+Distinct linked DailyMed labels,297
+Database labels,303
+Labels without product links,6
+Exact-match relationship rows,426
+Normalized-match relationship rows,426
+Relationship rows with NDC mismatch,0
+Relationship rows with missing FDA product,0
+Relationship rows with missing DailyMed NDC,0
+Historical label-level matched count,229
+Historical label-level review count,68
+Historical comparison population,297
+Current linked-label population,297
+Historical total equals current linked-label population,1

@@ -1,0 +1,4 @@
+category,directory,directory_exists,file_count,total_size_kb,empty_files,file_types
+reports,e:\Projects\pharmacy-management-system\reports\eda,True,397,198998.87,2,".csv, .json, .md, .png, .txt, .xlsx, [no extension]"
+figures,e:\Projects\pharmacy-management-system\reports\eda\figures,True,100,14096.03,1,".png, [no extension]"
+tables,e:\Projects\pharmacy-management-system\reports\eda\tables,True,251,157050.85,1,".csv, .txt, .xlsx, [no extension]"

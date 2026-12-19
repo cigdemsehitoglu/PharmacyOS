@@ -1,0 +1,6 @@
+relationship,present,status
+Product - Ingredient,True,PASS
+Product - Package,True,PASS
+Product - DailyMed Label,True,PASS
+Provider - Taxonomy,True,PASS
+NPPES Provider - FDA Product,True,PASS

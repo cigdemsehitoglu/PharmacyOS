@@ -1,0 +1,11 @@
+metric,value
+total_products,136485
+distinct_dosage_forms,142
+products_with_dosage_form,136485
+products_without_dosage_form,0
+dosage_form_completeness_percentage,100.0
+top_dosage_form,TABLET
+top_dosage_form_product_count,18783
+duplicate_product_ids,0
+duplicate_full_rows,0
+potential_text_variations,0

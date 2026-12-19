@@ -1,0 +1,4 @@
+postal_code_review_category,provider_count
+US ZIP format exception,99693
+US ZIP format valid,13042
+Non-US postal code format,18

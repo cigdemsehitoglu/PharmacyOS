@@ -1,0 +1,7 @@
+validation,result
+Total extracted rows,136485
+Distinct product identifiers,136485
+Missing product identifiers,0
+Duplicated product identifiers,0
+Completely duplicated rows,0
+Missing route values,22668

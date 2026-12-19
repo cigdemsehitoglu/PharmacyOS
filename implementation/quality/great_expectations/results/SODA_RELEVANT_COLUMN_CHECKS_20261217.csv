@@ -1,0 +1,16 @@
+relation,column,check,config
+dailymed_label_products,label_product_id,missing,None
+dailymed_label_products,label_product_id,duplicate,None
+dailymed_label_products,set_id,missing,None
+dailymed_label_products,set_id,invalid,"{'valid_reference_data': {'dataset': 'pharmacyos/pharmacyos/public/dailymed_labels', 'column': 'set_id'}}"
+dailymed_label_products,product_id,missing,None
+dailymed_label_products,product_id,invalid,"{'valid_reference_data': {'dataset': 'pharmacyos/pharmacyos/public/products', 'column': 'product_id'}}"
+dailymed_label_products,ndc,missing,None
+dailymed_labels,title,missing,{'threshold': {'must_be_less_than': 20}}
+nppes_providers,npi,missing,None
+nppes_providers,npi,duplicate,None
+nppes_provider_taxonomies,npi,missing,None
+nppes_provider_taxonomies,npi,invalid,"{'valid_reference_data': {'dataset': 'pharmacyos/pharmacyos/public/nppes_providers', 'column': 'npi'}}"
+product_packages,product_id,missing,None
+product_packages,product_id,invalid,"{'valid_reference_data': {'dataset': 'pharmacyos/pharmacyos/public/products', 'column': 'product_id'}}"
+products,product_id,duplicate,None

@@ -1,0 +1,121 @@
+# PharmacyOS Framework Overlap Audit
+
+## Scope
+
+- Policy controls reviewed: 62
+- Soda files discovered: 1
+- Soda check declarations parsed: 0
+- Existing GX suite files: 2
+- Existing GX expectations parsed: 3
+- GX source runtime check identifiers detected: 8
+- dbt test inventory records: 242
+
+## Soda check declarations
+
+No Soda YAML check declarations were parsed. Inspect the discovered files and format manually.
+
+## Existing Great Expectations suites
+
+- `pharmacyos_readonly_connection_suite` — `expect_column_values_to_be_in_set`
+- `pharmacyos_readonly_connection_suite` — `expect_column_values_to_be_in_set`
+- `pharmacyos_source_quality_v1_suite` — `expect_column_values_to_be_in_set`
+
+## Existing GX source runtime check identifiers
+
+- `DAILYMED_LABEL_PRODUCT_NULL_KEYS`
+- `DAILYMED_MISSING_TITLES`
+- `NPPES_NPI_DUPLICATES`
+- `NPPES_NPI_NULL_KEYS`
+- `RXCLASS_MISSING_SAMPLE_SCOPE`
+- `RXCLASS_MISSING_VERSION_STATUS`
+- `RXNORM_CONCEPT_NULL_KEYS`
+- `RXNORM_CROSSWALK_MISSING_NORMALIZED_NDC`
+
+## dbt test candidates
+
+These are lexical candidates only. Keyword matching does not establish that a dbt test duplicates a Soda or GX check.
+
+- `FDA` — test_name=unique_dailymed_label_products_dailymed_label_products_set_id_product_id_key | unique_id=test.pharmacyos_dwh.unique_dailymed_label_products_dailymed_label_products_set_id_product_id_key
+- `FDA` — test_name=unique_drug_ingredients_drug_ingredients_product_id_ingredient_name_strength_key | unique_id=test.pharmacyos_dwh.unique_drug_ingredients_drug_ingredients_product_id_ingredient_name_strength_key
+- `FDA` — test_name=unique_rxnorm_fda_package_crosswalk_uq_rxnorm_fda_package_assertion | unique_id=test.pharmacyos_dwh.unique_rxnorm_fda_package_crosswalk_uq_rxnorm_fda_package_assertion
+- `FDA` — test_name=unique_stock_lots_stock_lots_product_id_lot_number_key | unique_id=test.pharmacyos_dwh.unique_stock_lots_stock_lots_product_id_lot_number_key
+- `FDA` — test_name=not_null_int_product_package_package_id | unique_id=test.pharmacyos_dwh.not_null_int_product_package_package_id.0509e49c8c
+- `FDA` — test_name=unique_int_product_package_package_id | unique_id=test.pharmacyos_dwh.unique_int_product_package_package_id.a4d55c95ee
+- `FDA` — test_name=not_null_int_product_package_product_id | unique_id=test.pharmacyos_dwh.not_null_int_product_package_product_id.14410920ad
+- `FDA` — test_name=relationships_int_product_package_product_id__product_id__ref_stg_public__products_ | unique_id=test.pharmacyos_dwh.relationships_int_product_package_product_id__product_id__ref_stg_public__products_.8d5a4b01e7
+- `FDA` — test_name=not_null_int_dailymed_label_product_label_product_id | unique_id=test.pharmacyos_dwh.not_null_int_dailymed_label_product_label_product_id.4110e61ea1
+- `FDA` — test_name=unique_int_dailymed_label_product_label_product_id | unique_id=test.pharmacyos_dwh.unique_int_dailymed_label_product_label_product_id.d5c28a37b4
+- `FDA` — test_name=not_null_int_dailymed_label_product_set_id | unique_id=test.pharmacyos_dwh.not_null_int_dailymed_label_product_set_id.687ba51401
+- `FDA` — test_name=relationships_int_dailymed_label_product_set_id__set_id__ref_stg_public__dailymed_labels_ | unique_id=test.pharmacyos_dwh.relationships_int_dailymed_label_product_set_id__set_id__ref_stg_public__dailymed_labels_.7658bebb85
+- `FDA` — test_name=not_null_int_dailymed_label_product_product_id | unique_id=test.pharmacyos_dwh.not_null_int_dailymed_label_product_product_id.57924b97ec
+- `FDA` — test_name=relationships_int_dailymed_label_product_product_id__product_id__ref_stg_public__products_ | unique_id=test.pharmacyos_dwh.relationships_int_dailymed_label_product_product_id__product_id__ref_stg_public__products_.0650552bb9
+- `FDA` — test_name=not_null_int_rxnorm_package_match_crosswalk_id | unique_id=test.pharmacyos_dwh.not_null_int_rxnorm_package_match_crosswalk_id.9d19b19897
+- `DAILYMED` — test_name=unique_dailymed_label_products_dailymed_label_products_set_id_product_id_key | unique_id=test.pharmacyos_dwh.unique_dailymed_label_products_dailymed_label_products_set_id_product_id_key
+- `DAILYMED` — test_name=not_null_int_dailymed_label_product_label_product_id | unique_id=test.pharmacyos_dwh.not_null_int_dailymed_label_product_label_product_id.4110e61ea1
+- `DAILYMED` — test_name=unique_int_dailymed_label_product_label_product_id | unique_id=test.pharmacyos_dwh.unique_int_dailymed_label_product_label_product_id.d5c28a37b4
+- `DAILYMED` — test_name=not_null_int_dailymed_label_product_set_id | unique_id=test.pharmacyos_dwh.not_null_int_dailymed_label_product_set_id.687ba51401
+- `DAILYMED` — test_name=relationships_int_dailymed_label_product_set_id__set_id__ref_stg_public__dailymed_labels_ | unique_id=test.pharmacyos_dwh.relationships_int_dailymed_label_product_set_id__set_id__ref_stg_public__dailymed_labels_.7658bebb85
+- `DAILYMED` — test_name=not_null_int_dailymed_label_product_product_id | unique_id=test.pharmacyos_dwh.not_null_int_dailymed_label_product_product_id.57924b97ec
+- `DAILYMED` — test_name=relationships_int_dailymed_label_product_product_id__product_id__ref_stg_public__products_ | unique_id=test.pharmacyos_dwh.relationships_int_dailymed_label_product_product_id__product_id__ref_stg_public__products_.0650552bb9
+- `DAILYMED` — test_name=not_null_stg_public__dailymed_label_products_label_product_id | unique_id=test.pharmacyos_dwh.not_null_stg_public__dailymed_label_products_label_product_id.f88b12f64f
+- `DAILYMED` — test_name=unique_stg_public__dailymed_label_products_label_product_id | unique_id=test.pharmacyos_dwh.unique_stg_public__dailymed_label_products_label_product_id.485f409a68
+- `DAILYMED` — test_name=not_null_stg_public__dailymed_label_products_set_id | unique_id=test.pharmacyos_dwh.not_null_stg_public__dailymed_label_products_set_id.4389a38224
+- `DAILYMED` — test_name=relationships_stg_public__dailymed_label_products_set_id__set_id___ref_stg_public__dailymed_labels_ | unique_id=test.pharmacyos_dwh.relationships_stg_public__dailymed_label_products_set_id__set_id___ref_stg_public__dailymed_labels_.bb60ba1a08
+- `DAILYMED` — test_name=not_null_stg_public__dailymed_label_products_product_id | unique_id=test.pharmacyos_dwh.not_null_stg_public__dailymed_label_products_product_id.c54f410911
+- `DAILYMED` — test_name=relationships_stg_public__dailymed_label_products_product_id__product_id___ref_stg_public__products_ | unique_id=test.pharmacyos_dwh.relationships_stg_public__dailymed_label_products_product_id__product_id___ref_stg_public__products_.b65393c822
+- `DAILYMED` — test_name=not_null_stg_public__dailymed_labels_set_id | unique_id=test.pharmacyos_dwh.not_null_stg_public__dailymed_labels_set_id.9016884fbb
+- `DAILYMED` — test_name=unique_stg_public__dailymed_labels_set_id | unique_id=test.pharmacyos_dwh.unique_stg_public__dailymed_labels_set_id.dbb9068d56
+- `RXNORM` — test_name=unique_rxclass_memberships_rxclass_memberships_query_rxcui_member_rxcui_class_type_cla_key | unique_id=test.pharmacyos_dwh.unique_rxclass_memberships_rxclass_memberships_query_rxcui_member_rxcui_class_type_cla_key
+- `RXNORM` — test_name=unique_rxnorm_fda_package_crosswalk_uq_rxnorm_fda_package_assertion | unique_id=test.pharmacyos_dwh.unique_rxnorm_fda_package_crosswalk_uq_rxnorm_fda_package_assertion
+- `RXNORM` — test_name=not_null_int_rxnorm_package_match_crosswalk_id | unique_id=test.pharmacyos_dwh.not_null_int_rxnorm_package_match_crosswalk_id.9d19b19897
+- `RXNORM` — test_name=unique_int_rxnorm_package_match_crosswalk_id | unique_id=test.pharmacyos_dwh.unique_int_rxnorm_package_match_crosswalk_id.e7daa38fdd
+- `RXNORM` — test_name=not_null_int_rxnorm_package_match_package_id | unique_id=test.pharmacyos_dwh.not_null_int_rxnorm_package_match_package_id.4d2bd26f6a
+- `RXNORM` — test_name=relationships_int_rxnorm_package_match_package_id__package_id__ref_stg_public__product_packages_ | unique_id=test.pharmacyos_dwh.relationships_int_rxnorm_package_match_package_id__package_id__ref_stg_public__product_packages_.14dd8deb9e
+- `RXNORM` — test_name=not_null_int_rxnorm_package_match_product_id | unique_id=test.pharmacyos_dwh.not_null_int_rxnorm_package_match_product_id.55ae381197
+- `RXNORM` — test_name=relationships_int_rxnorm_package_match_product_id__product_id__ref_stg_public__products_ | unique_id=test.pharmacyos_dwh.relationships_int_rxnorm_package_match_product_id__product_id__ref_stg_public__products_.023384b20e
+- `RXNORM` — test_name=not_null_stg_public__rxclass_memberships_query_rxcui | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_memberships_query_rxcui.e72e7316c5
+- `RXNORM` — test_name=not_null_stg_public__rxclass_memberships_member_rxcui | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_memberships_member_rxcui.bdcb144505
+- `RXNORM` — test_name=not_null_stg_public__rxnorm_atoms_rxaui | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxnorm_atoms_rxaui.7bf8b19a78
+- `RXNORM` — test_name=unique_stg_public__rxnorm_atoms_rxaui | unique_id=test.pharmacyos_dwh.unique_stg_public__rxnorm_atoms_rxaui.879ac89c3d
+- `RXNORM` — test_name=not_null_stg_public__rxnorm_atoms_rxcui | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxnorm_atoms_rxcui.fe2e094544
+- `RXNORM` — test_name=relationships_stg_public__rxnorm_atoms_rxcui__rxcui___ref_stg_public__rxnorm_concepts_ | unique_id=test.pharmacyos_dwh.relationships_stg_public__rxnorm_atoms_rxcui__rxcui___ref_stg_public__rxnorm_concepts_.722475e99f
+- `RXNORM` — test_name=not_null_stg_public__rxnorm_atoms_source_release_date | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxnorm_atoms_source_release_date.f664bef37f
+- `RXCLASS` — test_name=unique_rxclass_classes_rxclass_classes_pkey | unique_id=test.pharmacyos_dwh.unique_rxclass_classes_rxclass_classes_pkey
+- `RXCLASS` — test_name=unique_rxclass_memberships_rxclass_memberships_query_rxcui_member_rxcui_class_type_cla_key | unique_id=test.pharmacyos_dwh.unique_rxclass_memberships_rxclass_memberships_query_rxcui_member_rxcui_class_type_cla_key
+- `RXCLASS` — test_name=not_null_int_rxclass_membership_membership_id | unique_id=test.pharmacyos_dwh.not_null_int_rxclass_membership_membership_id.429bd08223
+- `RXCLASS` — test_name=unique_int_rxclass_membership_membership_id | unique_id=test.pharmacyos_dwh.unique_int_rxclass_membership_membership_id.de44ecc273
+- `RXCLASS` — test_name=not_null_int_rxclass_membership_class_type | unique_id=test.pharmacyos_dwh.not_null_int_rxclass_membership_class_type.b221150e5f
+- `RXCLASS` — test_name=not_null_int_rxclass_membership_class_id | unique_id=test.pharmacyos_dwh.not_null_int_rxclass_membership_class_id.c8704e511e
+- `RXCLASS` — test_name=not_null_stg_public__rxclass_classes_class_type | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_classes_class_type.b4bfe3fcd9
+- `RXCLASS` — test_name=not_null_stg_public__rxclass_classes_class_id | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_classes_class_id.b9e328ef83
+- `RXCLASS` — test_name=not_null_stg_public__rxclass_classes_source_endpoint | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_classes_source_endpoint.72658d6ffd
+- `RXCLASS` — test_name=not_null_stg_public__rxclass_classes_retrieved_at | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_classes_retrieved_at.c738edbb43
+- `RXCLASS` — test_name=not_null_stg_public__rxclass_memberships_membership_id | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_memberships_membership_id.94b3e59015
+- `RXCLASS` — test_name=unique_stg_public__rxclass_memberships_membership_id | unique_id=test.pharmacyos_dwh.unique_stg_public__rxclass_memberships_membership_id.743a25c0dd
+- `RXCLASS` — test_name=not_null_stg_public__rxclass_memberships_query_rxcui | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_memberships_query_rxcui.e72e7316c5
+- `RXCLASS` — test_name=not_null_stg_public__rxclass_memberships_member_rxcui | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_memberships_member_rxcui.bdcb144505
+- `RXCLASS` — test_name=not_null_stg_public__rxclass_memberships_class_type | unique_id=test.pharmacyos_dwh.not_null_stg_public__rxclass_memberships_class_type.20be30ffcc
+- `NPPES` — test_name=unique_nppes_provider_taxonomies_nppes_provider_taxonomies_npi_taxonomy_code_key | unique_id=test.pharmacyos_dwh.unique_nppes_provider_taxonomies_nppes_provider_taxonomies_npi_taxonomy_code_key
+- `NPPES` — test_name=not_null_stg_public__nppes_provider_taxonomies_taxonomy_id | unique_id=test.pharmacyos_dwh.not_null_stg_public__nppes_provider_taxonomies_taxonomy_id.4bc4179666
+- `NPPES` — test_name=unique_stg_public__nppes_provider_taxonomies_taxonomy_id | unique_id=test.pharmacyos_dwh.unique_stg_public__nppes_provider_taxonomies_taxonomy_id.37e7cb5d4c
+- `NPPES` — test_name=not_null_stg_public__nppes_provider_taxonomies_npi | unique_id=test.pharmacyos_dwh.not_null_stg_public__nppes_provider_taxonomies_npi.7f38baef81
+- `NPPES` — test_name=relationships_stg_public__nppes_provider_taxonomies_npi__npi___ref_stg_public__nppes_providers_ | unique_id=test.pharmacyos_dwh.relationships_stg_public__nppes_provider_taxonomies_npi__npi___ref_stg_public__nppes_providers_.60a5633a60
+- `NPPES` — test_name=not_null_stg_public__nppes_provider_taxonomies_taxonomy_code | unique_id=test.pharmacyos_dwh.not_null_stg_public__nppes_provider_taxonomies_taxonomy_code.758ab60095
+- `NPPES` — test_name=not_null_stg_public__nppes_provider_taxonomies_is_primary_taxonomy | unique_id=test.pharmacyos_dwh.not_null_stg_public__nppes_provider_taxonomies_is_primary_taxonomy.fd7c1c76df
+- `NPPES` — test_name=not_null_stg_public__nppes_provider_taxonomies_created_at | unique_id=test.pharmacyos_dwh.not_null_stg_public__nppes_provider_taxonomies_created_at.7574d07084
+- `NPPES` — test_name=not_null_stg_public__nppes_providers_provider_id | unique_id=test.pharmacyos_dwh.not_null_stg_public__nppes_providers_provider_id.1edb8e4c37
+- `NPPES` — test_name=unique_stg_public__nppes_providers_provider_id | unique_id=test.pharmacyos_dwh.unique_stg_public__nppes_providers_provider_id.d08b83bc5f
+- `NPPES` — test_name=not_null_stg_public__nppes_providers_npi | unique_id=test.pharmacyos_dwh.not_null_stg_public__nppes_providers_npi.ef8c2dc0c1
+- `NPPES` — test_name=unique_stg_public__nppes_providers_npi | unique_id=test.pharmacyos_dwh.unique_stg_public__nppes_providers_npi.c41f5874a2
+- `NPPES` — test_name=not_null_stg_public__nppes_providers_created_at | unique_id=test.pharmacyos_dwh.not_null_stg_public__nppes_providers_created_at.d723c54488
+- `NPPES` — test_name=not_null_stg_public__nppes_providers_updated_at | unique_id=test.pharmacyos_dwh.not_null_stg_public__nppes_providers_updated_at.cbfbbb34cc
+- `NPPES` — test_name=unique_bridge_provider_taxonomy_npi_taxonomy_code | unique_id=test.pharmacyos_dwh.unique_bridge_provider_taxonomy_npi_taxonomy_code
+
+## Interpretation and limitations
+
+- This inventory is evidence gathering, not final ownership approval.
+- Soda checks must be compared by metric definition, asset, and grain.
+- GX source runtime uses a general status expectation; its SQL checks must be considered separately.
+- dbt lexical matches are candidates, not confirmed duplicates.
+- No existing check, suite, or test was modified.
+- No database changes were performed.

@@ -1,0 +1,66 @@
+{
+  "success": true,
+  "results": [
+    {
+      "success": true,
+      "expectation_config": {
+        "type": "expect_column_values_to_be_in_set",
+        "kwargs": {
+          "batch_id": "pharmacyos_postgres-pharmacyos_source_quality_v1",
+          "column": "check_status",
+          "value_set": [
+            "PASS",
+            "REVIEW"
+          ]
+        },
+        "meta": {},
+        "id": "6d8924fc-f157-4402-ae50-2004cbcfc20e",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 11,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "partial_unexpected_list": [],
+        "missing_count": 0,
+        "missing_percent": 0.0,
+        "unexpected_percent_total": 0.0,
+        "unexpected_percent_nonmissing": 0.0,
+        "partial_unexpected_counts": []
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    }
+  ],
+  "suite_name": "pharmacyos_source_quality_v1_suite",
+  "suite_parameters": {},
+  "statistics": {
+    "evaluated_expectations": 1,
+    "successful_expectations": 1,
+    "unsuccessful_expectations": 0,
+    "success_percent": 100.0
+  },
+  "meta": {
+    "great_expectations_version": "1.25.0",
+    "batch_spec": {
+      "data_asset_name": "pharmacyos_source_quality_v1",
+      "query": "\nSELECT\n    check_name,\n    failure_status,\n    observed_value,\n    check_status\nFROM (\n    WITH checks AS (\n    SELECT\n        'PRODUCT_ID_NULL' AS check_name,\n        'FAIL' AS failure_status,\n        COUNT(*)::bigint AS observed_value,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END AS check_status\n    FROM public.products\n    WHERE product_id IS NULL\n\n    UNION ALL\n\n    SELECT\n        'PRODUCT_ID_DUPLICATES',\n        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM (\n        SELECT product_id\n        FROM public.products\n        GROUP BY product_id\n        HAVING COUNT(*) > 1\n    ) duplicates\n\n    UNION ALL\n\n    SELECT\n        'PACKAGE_PRODUCT_ORPHANS',\n        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM public.product_packages pp\n    LEFT JOIN public.products p\n        ON p.product_id = pp.product_id\n    WHERE p.product_id IS NULL\n\n    UNION ALL\n\n    SELECT\n        'DAILYMED_MISSING_TITLES',\n        'REVIEW',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'REVIEW'\n        END\n    FROM public.dailymed_labels\n    WHERE title IS NULL OR BTRIM(title) = ''\n\n    UNION ALL\n\n    SELECT\n        'DAILYMED_LABEL_PRODUCT_NULL_KEYS',\n        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM public.dailymed_label_products\n    WHERE label_product_id IS NULL\n       OR set_id IS NULL\n       OR product_id IS NULL\n\n    UNION ALL\n\n    SELECT\n        'NPPES_NPI_NULL_KEYS',\n        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM public.nppes_providers\n    WHERE npi IS NULL OR BTRIM(npi) = ''\n\n    UNION ALL\n\n    SELECT\n        'NPPES_NPI_DUPLICATES',\n        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM (\n        SELECT npi\n        FROM public.nppes_providers\n        GROUP BY npi\n        HAVING COUNT(*) > 1\n    ) duplicates\n\n    UNION ALL\n\n    SELECT\n        'RXNORM_CONCEPT_NULL_KEYS',\n        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM public.rxnorm_concepts\n    WHERE rxcui IS NULL OR BTRIM(rxcui) = ''\n\n    UNION ALL\n\n    SELECT\n        'RXNORM_CROSSWALK_MISSING_NORMALIZED_NDC',\n        'REVIEW',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'REVIEW'\n        END\n    FROM public.rxnorm_ndc_crosswalk\n    WHERE ndc_normalized IS NULL\n\n    UNION ALL\n\n    SELECT\n        'RXCLASS_MISSING_SAMPLE_SCOPE',\n        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM public.rxclass_memberships\n    WHERE sample_scope IS NULL\n       OR BTRIM(sample_scope) = ''\n\n    UNION ALL\n\n    SELECT\n        'RXCLASS_MISSING_VERSION_STATUS',\n        'FAIL',\n        COUNT(*)::bigint,\n        CASE\n            WHEN COUNT(*) = 0 THEN 'PASS'\n            ELSE 'FAIL'\n        END\n    FROM public.rxclass_memberships\n    WHERE version_status IS NULL\n       OR BTRIM(version_status) = ''\n)\n\n    SELECT\n        check_name,\n        failure_status,\n        observed_value,\n        check_status\n    FROM checks\n) AS source_quality_checks\nORDER BY check_name\n",
+      "temp_table_schema_name": null,
+      "batch_identifiers": {}
+    },
+    "batch_markers": {
+      "ge_load_time": "20261217T205035.857905Z"
+    },
+    "active_batch_definition": {
+      "datasource_name": "pharmacyos_postgres",
+      "data_connector_name": "fluent",
+      "data_asset_name": "pharmacyos_source_quality_v1",
+      "batch_identifiers": {}
+    }
+  },
+  "id": null
+}

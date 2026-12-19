@@ -1,0 +1,6 @@
+metric,value
+total_package_records,257248.0
+distinct_package_ids,257248.0
+distinct_package_ndcs,257248.0
+distinct_linked_products,136090.0
+package_records_per_product,1.8903

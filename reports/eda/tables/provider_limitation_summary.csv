@@ -1,0 +1,4 @@
+impact_level,limitation_count,limitation_areas,percentage
+High,5,Cross-Dataset Relationships; Dataset Coverage; Entity Type Representation; Licensure and Operational Status; Provider Names,45.45
+Medium,6,Database Timestamps; Geographic Classification; Postal Code Validation; Primary Taxonomy; Provider Date History; Taxonomy Coverage,54.55
+Low,0,,0.0

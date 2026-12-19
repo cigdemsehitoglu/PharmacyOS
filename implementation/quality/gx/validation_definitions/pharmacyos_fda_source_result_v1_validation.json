@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "ab8ec34e-eb55-4303-8bcc-99a9f356e5a2",
+      "name": "gx_source_quality_results_fda"
+    },
+    "batch_definition": {
+      "id": "8b9d3f77-51fa-4ef5-91c2-a6b924aa240f",
+      "name": "fda_whole_dataframe"
+    },
+    "datasource": {
+      "id": "20435ed9-8160-4eb3-b67a-cba1f7cf370e",
+      "name": "pharmacyos_gx_source_results_pandas"
+    }
+  },
+  "id": "87300603-8e04-4eb8-ad7b-3828219f15bc",
+  "name": "pharmacyos_fda_source_result_v1_validation",
+  "suite": {
+    "id": "5051237e-85f1-42eb-bcf1-3143b16f0030",
+    "name": "pharmacyos_fda_source_result_v1_suite"
+  }
+}

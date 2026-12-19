@@ -1,0 +1,110 @@
+table,column,data_type,nullable_definition,total_rows,null_count,null_percentage,status
+dailymed_label_products,label_product_id,bigint,NO,426,0,0.0,COMPLETE
+dailymed_label_products,set_id,character varying,NO,426,0,0.0,COMPLETE
+dailymed_label_products,product_id,bigint,NO,426,0,0.0,COMPLETE
+dailymed_label_products,ndc,character varying,YES,426,0,0.0,COMPLETE
+dailymed_labels,set_id,character varying,NO,303,0,0.0,COMPLETE
+dailymed_labels,document_id,character varying,YES,303,0,0.0,COMPLETE
+dailymed_labels,title,text,YES,303,19,6.27,HAS_NULLS
+dailymed_labels,published_date,date,YES,303,0,0.0,COMPLETE
+dailymed_labels,manufacturer,text,YES,303,0,0.0,COMPLETE
+dailymed_labels,category,character varying,YES,303,0,0.0,COMPLETE
+dailymed_labels,source_filename,text,YES,303,0,0.0,COMPLETE
+dailymed_labels,loaded_at,timestamp with time zone,NO,303,0,0.0,COMPLETE
+drug_ingredients,ingredient_id,bigint,NO,218460,0,0.0,COMPLETE
+drug_ingredients,product_id,bigint,NO,218460,0,0.0,COMPLETE
+drug_ingredients,ingredient_name,text,NO,218460,0,0.0,COMPLETE
+drug_ingredients,strength,text,YES,218460,0,0.0,COMPLETE
+inventory_movements,movement_id,bigint,NO,0,0,,NO_DATA
+inventory_movements,product_id,bigint,NO,0,0,,NO_DATA
+inventory_movements,lot_id,bigint,YES,0,0,,NO_DATA
+inventory_movements,sale_id,bigint,YES,0,0,,NO_DATA
+inventory_movements,movement_type,character varying,NO,0,0,,NO_DATA
+inventory_movements,quantity_change,integer,NO,0,0,,NO_DATA
+inventory_movements,movement_date,timestamp with time zone,NO,0,0,,NO_DATA
+inventory_movements,notes,text,YES,0,0,,NO_DATA
+inventory_movements,created_at,timestamp with time zone,NO,0,0,,NO_DATA
+nppes_provider_taxonomies,taxonomy_id,bigint,NO,187237,0,0.0,COMPLETE
+nppes_provider_taxonomies,npi,character varying,NO,187237,0,0.0,COMPLETE
+nppes_provider_taxonomies,taxonomy_code,character varying,NO,187237,0,0.0,COMPLETE
+nppes_provider_taxonomies,is_primary_taxonomy,boolean,NO,187237,0,0.0,COMPLETE
+nppes_provider_taxonomies,created_at,timestamp with time zone,NO,187237,0,0.0,COMPLETE
+nppes_providers,provider_id,bigint,NO,112753,0,0.0,COMPLETE
+nppes_providers,npi,character varying,NO,112753,0,0.0,COMPLETE
+nppes_providers,entity_type,text,YES,112753,0,0.0,COMPLETE
+nppes_providers,organization_name,text,YES,112753,0,0.0,COMPLETE
+nppes_providers,last_name,text,YES,112753,112753,100.0,HAS_NULLS
+nppes_providers,first_name,text,YES,112753,112753,100.0,HAS_NULLS
+nppes_providers,middle_name,text,YES,112753,112753,100.0,HAS_NULLS
+nppes_providers,credential,text,YES,112753,112753,100.0,HAS_NULLS
+nppes_providers,address_line_1,text,YES,112753,0,0.0,COMPLETE
+nppes_providers,address_line_2,text,YES,112753,102109,90.56,HAS_NULLS
+nppes_providers,city,text,YES,112753,0,0.0,COMPLETE
+nppes_providers,state,text,YES,112753,0,0.0,COMPLETE
+nppes_providers,postal_code,character varying,YES,112753,0,0.0,COMPLETE
+nppes_providers,country_code,text,YES,112753,0,0.0,COMPLETE
+nppes_providers,telephone,character varying,YES,112753,4,0.0,HAS_NULLS
+nppes_providers,taxonomy_code,character varying,YES,112753,0,0.0,COMPLETE
+nppes_providers,is_primary_taxonomy,boolean,YES,112753,0,0.0,COMPLETE
+nppes_providers,deactivation_date,date,YES,112753,112582,99.85,HAS_NULLS
+nppes_providers,reactivation_date,date,YES,112753,112582,99.85,HAS_NULLS
+nppes_providers,last_update_date,date,YES,112753,0,0.0,COMPLETE
+nppes_providers,created_at,timestamp with time zone,NO,112753,0,0.0,COMPLETE
+nppes_providers,updated_at,timestamp with time zone,NO,112753,0,0.0,COMPLETE
+product_packages,package_id,bigint,NO,257248,0,0.0,COMPLETE
+product_packages,product_id,bigint,NO,257248,0,0.0,COMPLETE
+product_packages,package_ndc,character varying,YES,257248,0,0.0,COMPLETE
+product_packages,description,text,YES,257248,0,0.0,COMPLETE
+product_packages,marketing_start_date,date,YES,257248,0,0.0,COMPLETE
+product_packages,sample,boolean,YES,257248,37199,14.46,HAS_NULLS
+products,product_id,bigint,NO,136485,0,0.0,COMPLETE
+products,ndc,character varying,YES,136485,0,0.0,COMPLETE
+products,product_name,text,NO,136485,0,0.0,COMPLETE
+products,brand_name,text,YES,136485,20752,15.2,HAS_NULLS
+products,generic_name,text,YES,136485,3,0.0,HAS_NULLS
+products,dosage_form,text,YES,136485,0,0.0,COMPLETE
+products,strength,text,YES,136485,136485,100.0,HAS_NULLS
+products,manufacturer,text,YES,136485,0,0.0,COMPLETE
+products,product_type,text,YES,136485,0,0.0,COMPLETE
+products,route,text,YES,136485,22668,16.61,HAS_NULLS
+products,marketing_category,text,YES,136485,0,0.0,COMPLETE
+products,application_number,text,YES,136485,36478,26.73,HAS_NULLS
+products,spl_id,character varying,YES,136485,0,0.0,COMPLETE
+products,marketing_start_date,date,YES,136485,0,0.0,COMPLETE
+products,marketing_end_date,date,YES,136485,132534,97.11,HAS_NULLS
+products,listing_expiration_date,date,YES,136485,3955,2.9,HAS_NULLS
+products,finished,boolean,YES,136485,0,0.0,COMPLETE
+products,is_active,boolean,NO,136485,0,0.0,COMPLETE
+products,created_at,timestamp with time zone,NO,136485,0,0.0,COMPLETE
+sale_items,sale_item_id,bigint,NO,0,0,,NO_DATA
+sale_items,sale_id,bigint,NO,0,0,,NO_DATA
+sale_items,product_id,bigint,NO,0,0,,NO_DATA
+sale_items,lot_id,bigint,YES,0,0,,NO_DATA
+sale_items,quantity,integer,NO,0,0,,NO_DATA
+sale_items,unit_price,numeric,NO,0,0,,NO_DATA
+sale_items,line_total,numeric,YES,0,0,,NO_DATA
+sales,sale_id,bigint,NO,0,0,,NO_DATA
+sales,sale_number,character varying,NO,0,0,,NO_DATA
+sales,sold_at,timestamp with time zone,NO,0,0,,NO_DATA
+sales,sale_status,character varying,NO,0,0,,NO_DATA
+sales,payment_method,character varying,YES,0,0,,NO_DATA
+sales,total_amount,numeric,NO,0,0,,NO_DATA
+sales,created_at,timestamp with time zone,NO,0,0,,NO_DATA
+stock_lots,lot_id,bigint,NO,0,0,,NO_DATA
+stock_lots,product_id,bigint,NO,0,0,,NO_DATA
+stock_lots,supplier_id,bigint,YES,0,0,,NO_DATA
+stock_lots,lot_number,character varying,NO,0,0,,NO_DATA
+stock_lots,quantity_received,integer,NO,0,0,,NO_DATA
+stock_lots,quantity_on_hand,integer,NO,0,0,,NO_DATA
+stock_lots,unit_cost,numeric,NO,0,0,,NO_DATA
+stock_lots,received_date,date,NO,0,0,,NO_DATA
+stock_lots,expiration_date,date,YES,0,0,,NO_DATA
+stock_lots,created_at,timestamp with time zone,NO,0,0,,NO_DATA
+suppliers,supplier_id,bigint,NO,0,0,,NO_DATA
+suppliers,supplier_name,character varying,NO,0,0,,NO_DATA
+suppliers,contact_name,character varying,YES,0,0,,NO_DATA
+suppliers,email,character varying,YES,0,0,,NO_DATA
+suppliers,phone,character varying,YES,0,0,,NO_DATA
+suppliers,address,text,YES,0,0,,NO_DATA
+suppliers,is_active,boolean,NO,0,0,,NO_DATA
+suppliers,created_at,timestamp with time zone,NO,0,0,,NO_DATA

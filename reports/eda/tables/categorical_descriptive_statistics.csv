@@ -1,0 +1,18 @@
+,count,unique,top,freq
+ndc,136485,136485,38779-0301,1
+product_name,136485,49809,Ibuprofen,629
+brand_name,115733,44009,Ibuprofen,569
+generic_name,136482,24602,Zinc Oxide,1404
+dosage_form,136485,142,TABLET,18783
+strength,0,0,,
+manufacturer,136485,9902,"Hahnemann Laboratories, INC.",4403
+product_type,136485,11,HUMAN OTC DRUG,56656
+route,113817,194,ORAL,65751
+marketing_category,136485,16,ANDA,50548
+application_number,100007,13153,M020,8516
+spl_id,136485,106943,36ac4a35-6d79-a249-e063-6294a90a0b70,399
+marketing_start_date,136485,9131,1983-03-03,1763
+marketing_end_date,3951,628,2026-12-31,435
+listing_expiration_date,132530,5,2027-12-31,98917
+finished,136485,2,True,115741
+is_active,136485,1,True,136485

@@ -1,0 +1,19 @@
+issue_category,issue,issue_count,severity
+Structural Integrity,Empty provider dataset,0,No issue
+Structural Integrity,Empty taxonomy dataset,0,No issue
+Structural Integrity,Duplicate provider rows,0,No issue
+Structural Integrity,Duplicate taxonomy rows,0,No issue
+Structural Integrity,Null provider IDs,0,No issue
+Structural Integrity,Duplicate provider IDs,0,No issue
+Structural Integrity,Null taxonomy IDs,0,No issue
+Structural Integrity,Duplicate taxonomy IDs,0,No issue
+Identifier Integrity,Duplicate provider NPI records,0,No issue
+Identifier Integrity,Invalid taxonomy NPI formats,0,No issue
+Taxonomy Integrity,Invalid taxonomy code lengths,0,No issue
+Attribute Consistency,Invalid entity type values,0,No issue
+Attribute Consistency,Provider name-field consistency exceptions,0,No issue
+Attribute Consistency,Postal codes outside US ZIP format,0,No issue
+Attribute Consistency,Invalid populated telephone values,0,No issue
+Attribute Consistency,Unparsed populated source date values,0,No issue
+Postal Code Normalization,US postal codes normalized successfully,112735,Validated
+Postal Code Normalization,Remaining US postal code format exceptions,0,No issue

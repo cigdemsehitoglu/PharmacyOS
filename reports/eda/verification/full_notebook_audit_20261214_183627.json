@@ -1,0 +1,1124 @@
+{
+  "timestamp": "20261214_183627",
+  "notebooks_found": 22,
+  "missing_expected_notebooks": [],
+  "summary": [
+    {
+      "notebook": "00_eda_overview-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 13,
+      "code_cells": 1,
+      "markdown_cells": 12,
+      "executed_cells": 0,
+      "unexecuted_cells": 1,
+      "saved_errors": 0,
+      "syntax_errors": 0,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "01_product_portfolio-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 29,
+      "code_cells": 29,
+      "markdown_cells": 0,
+      "executed_cells": 28,
+      "unexecuted_cells": 1,
+      "saved_errors": 2,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "02_active_ingredients-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 25,
+      "code_cells": 25,
+      "markdown_cells": 0,
+      "executed_cells": 22,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "03_dosage_forms-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 24,
+      "code_cells": 24,
+      "markdown_cells": 0,
+      "executed_cells": 22,
+      "unexecuted_cells": 2,
+      "saved_errors": 1,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "04_routes-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 105,
+      "code_cells": 105,
+      "markdown_cells": 0,
+      "executed_cells": 100,
+      "unexecuted_cells": 5,
+      "saved_errors": 0,
+      "syntax_errors": 3,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "05_manufacturers-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 110,
+      "code_cells": 110,
+      "markdown_cells": 0,
+      "executed_cells": 107,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 1,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "06_dailymed_labels-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 211,
+      "code_cells": 211,
+      "markdown_cells": 0,
+      "executed_cells": 208,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "07_product_packages-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 172,
+      "code_cells": 172,
+      "markdown_cells": 0,
+      "executed_cells": 169,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "08_strength_analysis-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 114,
+      "code_cells": 114,
+      "markdown_cells": 0,
+      "executed_cells": 111,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "09_nppes_providers-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 247,
+      "code_cells": 247,
+      "markdown_cells": 0,
+      "executed_cells": 243,
+      "unexecuted_cells": 4,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "10_cross_dataset_analysis-checkpoint.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 39,
+      "code_cells": 39,
+      "markdown_cells": 0,
+      "executed_cells": 34,
+      "unexecuted_cells": 5,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "00_eda_overview.ipynb",
+      "role": "GUIDE",
+      "total_cells": 13,
+      "code_cells": 1,
+      "markdown_cells": 12,
+      "executed_cells": 0,
+      "unexecuted_cells": 1,
+      "saved_errors": 0,
+      "syntax_errors": 0,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "01_product_portfolio.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 29,
+      "code_cells": 27,
+      "markdown_cells": 2,
+      "executed_cells": 26,
+      "unexecuted_cells": 1,
+      "saved_errors": 0,
+      "syntax_errors": 0,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "02_active_ingredients.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 25,
+      "code_cells": 25,
+      "markdown_cells": 0,
+      "executed_cells": 22,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "03_dosage_forms.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 24,
+      "code_cells": 23,
+      "markdown_cells": 1,
+      "executed_cells": 21,
+      "unexecuted_cells": 2,
+      "saved_errors": 0,
+      "syntax_errors": 1,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "04_routes.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 105,
+      "code_cells": 105,
+      "markdown_cells": 0,
+      "executed_cells": 100,
+      "unexecuted_cells": 5,
+      "saved_errors": 0,
+      "syntax_errors": 3,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "05_manufacturers.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 110,
+      "code_cells": 110,
+      "markdown_cells": 0,
+      "executed_cells": 107,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 1,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "06_dailymed_labels.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 211,
+      "code_cells": 211,
+      "markdown_cells": 0,
+      "executed_cells": 208,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "07_product_packages.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 172,
+      "code_cells": 172,
+      "markdown_cells": 0,
+      "executed_cells": 169,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "08_strength_analysis.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 114,
+      "code_cells": 114,
+      "markdown_cells": 0,
+      "executed_cells": 111,
+      "unexecuted_cells": 3,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "09_nppes_providers.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 247,
+      "code_cells": 247,
+      "markdown_cells": 0,
+      "executed_cells": 243,
+      "unexecuted_cells": 4,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 0,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "python3"
+    },
+    {
+      "notebook": "10_cross_dataset_analysis.ipynb",
+      "role": "ANALYTICAL",
+      "total_cells": 213,
+      "code_cells": 213,
+      "markdown_cells": 0,
+      "executed_cells": 207,
+      "unexecuted_cells": 6,
+      "saved_errors": 0,
+      "syntax_errors": 2,
+      "syntax_checks_skipped": 1,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "unfinished_markers": 0,
+      "kernel": "pharmacyos"
+    }
+  ],
+  "issues": [
+    {
+      "notebook": "00_eda_overview-checkpoint.ipynb",
+      "cell_index": 11,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "01_product_portfolio-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "SAVED_EXECUTION_ERROR",
+      "severity": "ERROR",
+      "detail": "SyntaxError: invalid decimal literal (3406284512.py, line 2)"
+    },
+    {
+      "notebook": "01_product_portfolio-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "01_product_portfolio-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "SAVED_EXECUTION_ERROR",
+      "severity": "ERROR",
+      "detail": "SyntaxError: invalid syntax (1079371239.py, line 2)"
+    },
+    {
+      "notebook": "01_product_portfolio-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid syntax"
+    },
+    {
+      "notebook": "01_product_portfolio-checkpoint.ipynb",
+      "cell_index": 28,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "02_active_ingredients-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "02_active_ingredients-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 3: invalid decimal literal"
+    },
+    {
+      "notebook": "02_active_ingredients-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "02_active_ingredients-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 26: invalid character '→' (U+2192)"
+    },
+    {
+      "notebook": "02_active_ingredients-checkpoint.ipynb",
+      "cell_index": 24,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "03_dosage_forms-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "03_dosage_forms-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "03_dosage_forms-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "SAVED_EXECUTION_ERROR",
+      "severity": "ERROR",
+      "detail": "SyntaxError: invalid decimal literal (350469287.py, line 9)"
+    },
+    {
+      "notebook": "03_dosage_forms-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 9: invalid decimal literal"
+    },
+    {
+      "notebook": "03_dosage_forms-checkpoint.ipynb",
+      "cell_index": 23,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "04_routes-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 7: invalid decimal literal"
+    },
+    {
+      "notebook": "04_routes-checkpoint.ipynb",
+      "cell_index": 36,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes-checkpoint.ipynb",
+      "cell_index": 36,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: invalid syntax"
+    },
+    {
+      "notebook": "04_routes-checkpoint.ipynb",
+      "cell_index": 57,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes-checkpoint.ipynb",
+      "cell_index": 104,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "05_manufacturers-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "05_manufacturers-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "05_manufacturers-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "05_manufacturers-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers"
+    },
+    {
+      "notebook": "05_manufacturers-checkpoint.ipynb",
+      "cell_index": 109,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "06_dailymed_labels-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "06_dailymed_labels-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "06_dailymed_labels-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "06_dailymed_labels-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: invalid character '—' (U+2014)"
+    },
+    {
+      "notebook": "06_dailymed_labels-checkpoint.ipynb",
+      "cell_index": 210,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "07_product_packages-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "07_product_packages-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "07_product_packages-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "07_product_packages-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 19: invalid character '—' (U+2014)"
+    },
+    {
+      "notebook": "07_product_packages-checkpoint.ipynb",
+      "cell_index": 171,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "08_strength_analysis-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "08_strength_analysis-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "08_strength_analysis-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "08_strength_analysis-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: invalid syntax"
+    },
+    {
+      "notebook": "08_strength_analysis-checkpoint.ipynb",
+      "cell_index": 113,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "09_nppes_providers-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "09_nppes_providers-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "09_nppes_providers-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "09_nppes_providers-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: invalid syntax"
+    },
+    {
+      "notebook": "09_nppes_providers-checkpoint.ipynb",
+      "cell_index": 238,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "09_nppes_providers-checkpoint.ipynb",
+      "cell_index": 246,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis-checkpoint.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "10_cross_dataset_analysis-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis-checkpoint.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 12: unterminated string literal (detected at line 12)"
+    },
+    {
+      "notebook": "10_cross_dataset_analysis-checkpoint.ipynb",
+      "cell_index": 31,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis-checkpoint.ipynb",
+      "cell_index": 37,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis-checkpoint.ipynb",
+      "cell_index": 38,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "00_eda_overview.ipynb",
+      "cell_index": 11,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "01_product_portfolio.ipynb",
+      "cell_index": 28,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "02_active_ingredients.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "02_active_ingredients.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 3: invalid decimal literal"
+    },
+    {
+      "notebook": "02_active_ingredients.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "02_active_ingredients.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 26: invalid character '→' (U+2192)"
+    },
+    {
+      "notebook": "02_active_ingredients.ipynb",
+      "cell_index": 24,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "03_dosage_forms.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "03_dosage_forms.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "03_dosage_forms.ipynb",
+      "cell_index": 23,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "04_routes.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 7: invalid decimal literal"
+    },
+    {
+      "notebook": "04_routes.ipynb",
+      "cell_index": 36,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes.ipynb",
+      "cell_index": 36,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: invalid syntax"
+    },
+    {
+      "notebook": "04_routes.ipynb",
+      "cell_index": 57,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "04_routes.ipynb",
+      "cell_index": 104,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "05_manufacturers.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "05_manufacturers.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "05_manufacturers.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "05_manufacturers.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers"
+    },
+    {
+      "notebook": "05_manufacturers.ipynb",
+      "cell_index": 109,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "06_dailymed_labels.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "06_dailymed_labels.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "06_dailymed_labels.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "06_dailymed_labels.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: invalid character '—' (U+2014)"
+    },
+    {
+      "notebook": "06_dailymed_labels.ipynb",
+      "cell_index": 210,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "07_product_packages.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "07_product_packages.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "07_product_packages.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "07_product_packages.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 19: invalid character '—' (U+2014)"
+    },
+    {
+      "notebook": "07_product_packages.ipynb",
+      "cell_index": 171,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "08_strength_analysis.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "08_strength_analysis.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "08_strength_analysis.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "08_strength_analysis.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: invalid syntax"
+    },
+    {
+      "notebook": "08_strength_analysis.ipynb",
+      "cell_index": 113,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "09_nppes_providers.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "09_nppes_providers.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "09_nppes_providers.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "09_nppes_providers.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 1: invalid syntax"
+    },
+    {
+      "notebook": "09_nppes_providers.ipynb",
+      "cell_index": 238,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "09_nppes_providers.ipynb",
+      "cell_index": 246,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis.ipynb",
+      "cell_index": 0,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis.ipynb",
+      "cell_index": 0,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 2: invalid decimal literal"
+    },
+    {
+      "notebook": "10_cross_dataset_analysis.ipynb",
+      "cell_index": 1,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis.ipynb",
+      "cell_index": 1,
+      "category": "PYTHON_SYNTAX_ERROR",
+      "severity": "ERROR",
+      "detail": "Line 12: unterminated string literal (detected at line 12)"
+    },
+    {
+      "notebook": "10_cross_dataset_analysis.ipynb",
+      "cell_index": 2,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis.ipynb",
+      "cell_index": 31,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis.ipynb",
+      "cell_index": 37,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    },
+    {
+      "notebook": "10_cross_dataset_analysis.ipynb",
+      "cell_index": 63,
+      "category": "UNEXECUTED_CELL",
+      "severity": "INFO",
+      "detail": "Code cell has no execution count."
+    }
+  ]
+}

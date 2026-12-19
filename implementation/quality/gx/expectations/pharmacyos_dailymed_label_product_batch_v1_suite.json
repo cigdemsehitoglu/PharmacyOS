@@ -1,0 +1,56 @@
+{
+  "expectations": [
+    {
+      "description": "The batch summary query must return exactly one summary row.",
+      "id": "a1e6809c-e378-4f00-ab6c-bede88bf36fd",
+      "kwargs": {
+        "value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_equal"
+    },
+    {
+      "description": "row_count_delta must equal zero under the batch integrity invariant.",
+      "id": "320af0fc-48a5-4ab0-bbfc-54a3326e8c45",
+      "kwargs": {
+        "column": "row_count_delta",
+        "max_value": 0.0,
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "description": "model_null_key_count must equal zero under the batch integrity invariant.",
+      "id": "7602bd1d-ffa2-47d9-ae7f-e21f3807f771",
+      "kwargs": {
+        "column": "model_null_key_count",
+        "max_value": 0.0,
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "description": "model_duplicate_key_groups must equal zero under the batch integrity invariant.",
+      "id": "ace053b1-234f-4eb1-b03b-3044ee83370f",
+      "kwargs": {
+        "column": "model_duplicate_key_groups",
+        "max_value": 0.0,
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "66f31691-026a-4c41-b0ac-d2efa8262c44",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "pharmacyos_dailymed_label_product_batch_v1_suite",
+  "notes": null
+}

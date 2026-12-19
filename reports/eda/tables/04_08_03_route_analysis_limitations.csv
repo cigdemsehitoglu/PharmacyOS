@@ -1,0 +1,8 @@
+limitation,description
+Missing route values,A proportion of product records does not contain route information. Missing values should not automatically be classified as data errors.
+Product type differences,"Some product types, including bulk ingredients and products for further processing, have substantially different route coverage patterns. Their missing values require contextual review."
+Dosage form interpretation,"Dosage form and route are related but distinct attributes. Unusual combinations are review candidates, not confirmed errors."
+Manufacturer comparison,Manufacturer-level results depend on source naming consistency. Different manufacturer names may refer to related or distinct entities.
+Active status field,"The is_active field contains only one observed status category in the current dataset, preventing an active-versus-inactive comparison."
+Source coverage,The analysis reflects route information available in the extracted FDA NDC-based product records and does not establish complete clinical or regulatory coverage.
+Clinical interpretation,"Recorded route values and their frequency do not establish clinical appropriateness, approved indications, or prescribing suitability."

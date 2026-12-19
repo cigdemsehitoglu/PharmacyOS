@@ -1,0 +1,12 @@
+limitation_area,limitation,analytical_impact,impact_level
+Cross-Dataset Relationships,No validated provider-to-FDA-product relationship has been established.,"Provider records should not be interpreted as manufacturers, distributors, or owners of specific drug products without additional evidence.",High
+Dataset Coverage,"The analysis covers only the 112,753 provider records available in the current database extract.",Results should not be interpreted as a complete representation of all NPI records.,High
+Entity Type Representation,All records in the current extract are classified as Organization Provider.,Comparisons between individual and organization providers are not supported by this extract.,High
+Licensure and Operational Status,An NPI record or taxonomy association does not by itself establish current professional licensure or active pharmacy operations.,The dataset cannot independently verify current licensure or operating status.,High
+Provider Names,"First name, last name, middle name, and credential fields contain no populated values.",Individual name and credential analyses cannot be conducted.,High
+Database Timestamps,created_at and updated_at represent database-level timestamps rather than verified NPPES source dates.,These fields should not be used as substitutes for original provider registration dates.,Medium
+Geographic Classification,"The state field contains standard state codes, territory and military codes, and non-standard values.",Geographic comparisons depend on normalization and classification rules.,Medium
+Postal Code Validation,"Postal code validation checks format, not whether a postal code corresponds to a real or deliverable address.",Passing format validation does not establish address accuracy.,Medium
+Primary Taxonomy,"2,705 providers have no primary taxonomy association.",Primary taxonomy comparisons require caution for providers without a primary designation.,Medium
+Provider Date History,Enumeration date is not available as a source column; deactivation and reactivation dates have very low coverage.,Provider registration history and status transitions cannot be comprehensively reconstructed.,Medium
+Taxonomy Coverage,The current taxonomy dataset contains 12 distinct taxonomy codes.,Findings describe the taxonomy codes present in this extract and should not be generalized to all taxonomy classifications.,Medium

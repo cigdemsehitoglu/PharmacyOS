@@ -1,0 +1,12 @@
+notebook,file_exists,file_size_kb,total_cells,code_cells,markdown_cells,executed_code_cells,unexecuted_code_cells,kernel_metadata,last_modified
+00_eda_overview.ipynb,True,21.52,13,1,12,0,1,python3,2026-12-13 21:44:02
+01_product_portfolio.ipynb,True,460.55,29,29,0,28,1,python3,2026-12-14 13:33:48
+02_active_ingredients.ipynb,True,325.38,25,25,0,22,3,python3,2026-12-13 22:29:25
+03_dosage_forms.ipynb,True,414.5,24,24,0,22,2,python3,2026-12-13 22:36:53
+04_routes.ipynb,True,1585.3,105,105,0,100,5,python3,2026-12-13 23:27:53
+05_manufacturers.ipynb,True,1935.96,110,110,0,107,3,python3,2026-12-14 13:13:43
+06_dailymed_labels.ipynb,True,2076.82,211,211,0,208,3,python3,2026-12-14 13:32:07
+07_product_packages.ipynb,True,1950.92,172,172,0,169,3,python3,2026-12-14 14:07:16
+08_strength_analysis.ipynb,True,938.48,114,114,0,111,3,python3,2026-12-14 14:36:22
+09_nppes_providers.ipynb,True,1698.22,247,247,0,243,4,python3,2026-12-14 15:51:13
+10_cross_dataset_analysis.ipynb,True,1415.15,213,213,0,208,5,pharmacyos,2026-12-14 17:36:39

@@ -1,0 +1,198 @@
+{
+    "timestamp": "20261214_184342",
+    "notebook_count": 10,
+    "summary": [
+        {
+            "notebook": "01_product_portfolio.ipynb",
+            "total_cells": 29,
+            "code_cells": 27,
+            "markdown_cells": 2,
+            "executed_code_cells": 26,
+            "unexecuted_nonempty_code_cells": 0,
+            "empty_code_cells": 1,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        },
+        {
+            "notebook": "02_active_ingredients.ipynb",
+            "total_cells": 25,
+            "code_cells": 23,
+            "markdown_cells": 2,
+            "executed_code_cells": 22,
+            "unexecuted_nonempty_code_cells": 0,
+            "empty_code_cells": 1,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        },
+        {
+            "notebook": "03_dosage_forms.ipynb",
+            "total_cells": 24,
+            "code_cells": 22,
+            "markdown_cells": 2,
+            "executed_code_cells": 21,
+            "unexecuted_nonempty_code_cells": 0,
+            "empty_code_cells": 1,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        },
+        {
+            "notebook": "04_routes.ipynb",
+            "total_cells": 105,
+            "code_cells": 102,
+            "markdown_cells": 3,
+            "executed_code_cells": 100,
+            "unexecuted_nonempty_code_cells": 1,
+            "empty_code_cells": 1,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        },
+        {
+            "notebook": "05_manufacturers.ipynb",
+            "total_cells": 110,
+            "code_cells": 108,
+            "markdown_cells": 2,
+            "executed_code_cells": 107,
+            "unexecuted_nonempty_code_cells": 0,
+            "empty_code_cells": 1,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        },
+        {
+            "notebook": "06_dailymed_labels.ipynb",
+            "total_cells": 211,
+            "code_cells": 209,
+            "markdown_cells": 2,
+            "executed_code_cells": 208,
+            "unexecuted_nonempty_code_cells": 0,
+            "empty_code_cells": 1,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        },
+        {
+            "notebook": "07_product_packages.ipynb",
+            "total_cells": 172,
+            "code_cells": 170,
+            "markdown_cells": 2,
+            "executed_code_cells": 169,
+            "unexecuted_nonempty_code_cells": 0,
+            "empty_code_cells": 1,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        },
+        {
+            "notebook": "08_strength_analysis.ipynb",
+            "total_cells": 114,
+            "code_cells": 112,
+            "markdown_cells": 2,
+            "executed_code_cells": 111,
+            "unexecuted_nonempty_code_cells": 0,
+            "empty_code_cells": 1,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        },
+        {
+            "notebook": "09_nppes_providers.ipynb",
+            "total_cells": 247,
+            "code_cells": 245,
+            "markdown_cells": 2,
+            "executed_code_cells": 243,
+            "unexecuted_nonempty_code_cells": 0,
+            "empty_code_cells": 2,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        },
+        {
+            "notebook": "10_cross_dataset_analysis.ipynb",
+            "total_cells": 213,
+            "code_cells": 211,
+            "markdown_cells": 2,
+            "executed_code_cells": 207,
+            "unexecuted_nonempty_code_cells": 4,
+            "empty_code_cells": 0,
+            "saved_errors": 0,
+            "syntax_candidates": 0,
+            "missing_cell_ids": 0,
+            "duplicate_cell_ids": 0
+        }
+    ],
+    "issues": [
+        {
+            "notebook": "01_product_portfolio.ipynb",
+            "cell": 28,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        },
+        {
+            "notebook": "02_active_ingredients.ipynb",
+            "cell": 24,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        },
+        {
+            "notebook": "03_dosage_forms.ipynb",
+            "cell": 23,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        },
+        {
+            "notebook": "04_routes.ipynb",
+            "cell": 104,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        },
+        {
+            "notebook": "05_manufacturers.ipynb",
+            "cell": 109,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        },
+        {
+            "notebook": "06_dailymed_labels.ipynb",
+            "cell": 210,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        },
+        {
+            "notebook": "07_product_packages.ipynb",
+            "cell": 171,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        },
+        {
+            "notebook": "08_strength_analysis.ipynb",
+            "cell": 113,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        },
+        {
+            "notebook": "09_nppes_providers.ipynb",
+            "cell": 238,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        },
+        {
+            "notebook": "09_nppes_providers.ipynb",
+            "cell": 246,
+            "issue": "EMPTY_CODE_CELL",
+            "details": "Empty code placeholder"
+        }
+    ]
+}

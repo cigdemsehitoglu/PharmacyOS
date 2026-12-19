@@ -1,0 +1,31 @@
+section,check,status
+Notebook Integrity,01_product_portfolio.ipynb,PASS
+Notebook Integrity,02_active_ingredients.ipynb,PASS
+Notebook Integrity,03_dosage_forms.ipynb,PASS
+Notebook Integrity,04_routes.ipynb,PASS
+Notebook Integrity,05_manufacturers.ipynb,PASS
+Notebook Integrity,06_dailymed_labels.ipynb,PASS
+Notebook Integrity,07_product_packages.ipynb,PASS
+Notebook Integrity,08_strength_analysis.ipynb,PASS
+Notebook Integrity,09_nppes_providers.ipynb,PASS
+Notebook Integrity,10_cross_dataset_analysis.ipynb,PASS
+Relationships,Product - Ingredient,PASS
+Relationships,Product - Package,PASS
+Relationships,Product - DailyMed Label,PASS
+Relationships,Provider - Taxonomy,PASS
+Relationships,NPPES Provider - FDA Product,PASS
+Relationships,NPPES-FDA Not Established,PASS
+DailyMed,cell_31_present,PASS
+DailyMed,unmatched_label_links,PASS
+DailyMed,unmatched_product_links,PASS
+DailyMed,missing_product_ids_separated,PASS
+Routes,cell_57_present,PASS
+Routes,raw_route_preserved,PASS
+Routes,normalized_route,PASS
+Routes,uppercase,PASS
+Routes,strip_whitespace,PASS
+Routes,naming_variations,PASS
+Coverage,coverage_matrix_created,PASS
+Coverage,all_seven_source_columns_present,PASS
+Coverage,left_merge_preserves_relationships,PASS
+Coverage,relationship_merge_key_present,PASS

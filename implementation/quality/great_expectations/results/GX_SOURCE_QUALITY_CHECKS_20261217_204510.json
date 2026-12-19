@@ -1,0 +1,76 @@
+{
+  "check_count": 11,
+  "status_counts": {
+    "PASS": 10,
+    "REVIEW": 1,
+    "FAIL": 0
+  },
+  "checks": [
+    {
+      "check_name": "DAILYMED_LABEL_PRODUCT_NULL_KEYS",
+      "failure_status": "FAIL",
+      "observed_value": 0,
+      "check_status": "PASS"
+    },
+    {
+      "check_name": "DAILYMED_MISSING_TITLES",
+      "failure_status": "REVIEW",
+      "observed_value": 19,
+      "check_status": "REVIEW"
+    },
+    {
+      "check_name": "NPPES_NPI_DUPLICATES",
+      "failure_status": "FAIL",
+      "observed_value": 0,
+      "check_status": "PASS"
+    },
+    {
+      "check_name": "NPPES_NPI_NULL_KEYS",
+      "failure_status": "FAIL",
+      "observed_value": 0,
+      "check_status": "PASS"
+    },
+    {
+      "check_name": "PACKAGE_PRODUCT_ORPHANS",
+      "failure_status": "FAIL",
+      "observed_value": 0,
+      "check_status": "PASS"
+    },
+    {
+      "check_name": "PRODUCT_ID_DUPLICATES",
+      "failure_status": "FAIL",
+      "observed_value": 0,
+      "check_status": "PASS"
+    },
+    {
+      "check_name": "PRODUCT_ID_NULL",
+      "failure_status": "FAIL",
+      "observed_value": 0,
+      "check_status": "PASS"
+    },
+    {
+      "check_name": "RXCLASS_MISSING_SAMPLE_SCOPE",
+      "failure_status": "FAIL",
+      "observed_value": 0,
+      "check_status": "PASS"
+    },
+    {
+      "check_name": "RXCLASS_MISSING_VERSION_STATUS",
+      "failure_status": "FAIL",
+      "observed_value": 0,
+      "check_status": "PASS"
+    },
+    {
+      "check_name": "RXNORM_CONCEPT_NULL_KEYS",
+      "failure_status": "FAIL",
+      "observed_value": 0,
+      "check_status": "PASS"
+    },
+    {
+      "check_name": "RXNORM_CROSSWALK_MISSING_NORMALIZED_NDC",
+      "failure_status": "REVIEW",
+      "observed_value": 0,
+      "check_status": "PASS"
+    }
+  ]
+}

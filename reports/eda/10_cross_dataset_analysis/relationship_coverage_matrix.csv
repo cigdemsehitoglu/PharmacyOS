@@ -1,0 +1,5 @@
+relationship_name,total_parent_records,matched_records,unmatched_records,coverage_percent,unmatched_percent,coverage_status
+Provider–Taxonomy,112753,112753,0,100.0,0.0,Complete Coverage
+Product–Package,136485,136090,395,99.7106,0.2894,Partial Coverage
+Product–Ingredient,136485,133919,2566,98.1199,1.8801,Partial Coverage
+Product–DailyMed Label,136485,424,136061,0.3107,99.6893,Partial Coverage

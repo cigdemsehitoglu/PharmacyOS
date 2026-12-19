@@ -1,0 +1,10 @@
+metric,value
+Total products,136485.0
+Products with recorded route,113817.0
+Distinct recorded routes,194.0
+Products in top 5 routes,101799.0
+Products in top 10 routes,107661.0
+Top 5 share of all products (%),74.59
+Top 10 share of all products (%),78.88
+Top 5 share of products with route (%),89.44
+Top 10 share of products with route (%),94.59

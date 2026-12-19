@@ -1,0 +1,8 @@
+relation,contract_file,column_definition_count,table_check_count,column_check_count,total_check_count,dbt_related_test_count,potential_same_rule_count,distinct_schema_contract_count,source_volume_contract_count,no_direct_dbt_match_count,test_log_status,verify_log_status,ownership_decision
+dailymed_label_products,config\soda\generated\20261214_211820\contracts\dailymed_label_products.yml,4,3,7,10,7,4,1,1,4,REVIEW,REVIEW,PENDING_MANUAL_REVIEW
+dailymed_labels,config\soda\generated\20261214_211820\contracts\dailymed_labels.yml,8,2,4,6,5,2,1,1,2,REVIEW,REVIEW,PENDING_MANUAL_REVIEW
+drug_ingredients,config\soda\generated\20261214_211820\contracts\drug_ingredients.yml,4,3,5,8,6,3,1,1,3,REVIEW,REVIEW,PENDING_MANUAL_REVIEW
+nppes_provider_taxonomies,config\soda\generated\20261214_211820\contracts\nppes_provider_taxonomies.yml,5,2,4,6,8,3,1,1,1,REVIEW,REVIEW,PENDING_MANUAL_REVIEW
+nppes_providers,config\soda\generated\20261214_211820\contracts\nppes_providers.yml,22,2,5,7,7,4,1,1,1,REVIEW,REVIEW,PENDING_MANUAL_REVIEW
+product_packages,config\soda\generated\20261214_211820\contracts\product_packages.yml,6,2,5,7,7,3,1,1,2,REVIEW,REVIEW,PENDING_MANUAL_REVIEW
+products,config\soda\generated\20261214_211820\contracts\products.yml,19,2,4,6,22,3,1,1,1,REVIEW,REVIEW,PENDING_MANUAL_REVIEW

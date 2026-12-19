@@ -1,0 +1,9 @@
+figure_name,file_path,exists,file_size_bytes,non_empty
+10_cross_dataset_cardinality.png,E:\Projects\pharmacy-management-system\reports\eda\figures\10_cross_dataset_cardinality.png,True,123603,True
+10_cross_dataset_dailymed_coverage.png,E:\Projects\pharmacy-management-system\reports\eda\figures\10_cross_dataset_dailymed_coverage.png,True,65106,True
+10_cross_dataset_ingredient_coverage.png,E:\Projects\pharmacy-management-system\reports\eda\figures\10_cross_dataset_ingredient_coverage.png,True,63700,True
+10_cross_dataset_integrated_availability.png,E:\Projects\pharmacy-management-system\reports\eda\figures\10_cross_dataset_integrated_availability.png,True,74802,True
+10_cross_dataset_package_coverage.png,E:\Projects\pharmacy-management-system\reports\eda\figures\10_cross_dataset_package_coverage.png,True,65460,True
+10_cross_dataset_provider_taxonomy.png,E:\Projects\pharmacy-management-system\reports\eda\figures\10_cross_dataset_provider_taxonomy.png,True,160315,True
+10_cross_dataset_relationship_coverage.png,E:\Projects\pharmacy-management-system\reports\eda\figures\10_cross_dataset_relationship_coverage.png,True,86246,True
+10_cross_dataset_taxonomy_count_distribution.png,E:\Projects\pharmacy-management-system\reports\eda\figures\10_cross_dataset_taxonomy_count_distribution.png,True,70588,True

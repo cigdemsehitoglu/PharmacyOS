@@ -1,0 +1,125 @@
+schema_name,model_name,column_name,ordinal_position,data_type,udt_name,is_nullable
+core,dim_drug_product,product_id,1,bigint,int8,YES
+core,dim_drug_product,ndc,2,character varying,varchar,YES
+core,dim_drug_product,product_name,3,text,text,YES
+core,dim_drug_product,brand_name,4,text,text,YES
+core,dim_drug_product,generic_name,5,text,text,YES
+core,dim_drug_product,dosage_form,6,text,text,YES
+core,dim_drug_product,strength,7,text,text,YES
+core,dim_drug_product,manufacturer,8,text,text,YES
+core,dim_drug_product,product_type,9,text,text,YES
+core,dim_drug_product,route,10,text,text,YES
+core,dim_drug_product,marketing_category,11,text,text,YES
+core,dim_drug_product,application_number,12,text,text,YES
+core,dim_drug_product,spl_id,13,character varying,varchar,YES
+core,dim_drug_product,marketing_start_date,14,date,date,YES
+core,dim_drug_product,marketing_end_date,15,date,date,YES
+core,dim_drug_product,listing_expiration_date,16,date,date,YES
+core,dim_drug_product,finished,17,boolean,bool,YES
+core,dim_drug_product,is_active,18,boolean,bool,YES
+core,dim_drug_product,created_at,19,timestamp with time zone,timestamptz,YES
+core,dim_drug_package,package_id,1,bigint,int8,YES
+core,dim_drug_package,product_id,2,bigint,int8,YES
+core,dim_drug_package,package_ndc,3,character varying,varchar,YES
+core,dim_drug_package,package_description,4,text,text,YES
+core,dim_drug_package,package_marketing_start_date,5,date,date,YES
+core,dim_drug_package,sample,6,boolean,bool,YES
+core,dim_drug_package,product_match_status,7,text,text,YES
+core,dim_spl_label,set_id,1,character varying,varchar,YES
+core,dim_spl_label,document_id,2,character varying,varchar,YES
+core,dim_spl_label,title,3,text,text,YES
+core,dim_spl_label,published_date,4,date,date,YES
+core,dim_spl_label,manufacturer,5,text,text,YES
+core,dim_spl_label,category,6,character varying,varchar,YES
+core,dim_spl_label,source_filename,7,text,text,YES
+core,dim_spl_label,loaded_at,8,timestamp with time zone,timestamptz,YES
+core,dim_rxnorm_concept,rxcui,1,character varying,varchar,YES
+core,dim_rxnorm_concept,source_release_date,2,date,date,YES
+core,dim_rxnorm_concept,release_label,3,text,text,YES
+core,dim_rxnorm_concept,declared_atom_count,4,integer,int4,YES
+core,dim_rxnorm_concept,observed_atom_count,5,bigint,int8,YES
+core,dim_rxnorm_concept,preferred_atom_row_count,6,bigint,int8,YES
+core,dim_rxnorm_concept,atom_source_vocabulary_count,7,integer,int4,YES
+core,dim_rxnorm_concept,atom_term_type_count,8,integer,int4,YES
+core,dim_rxnorm_concept,atom_source_vocabularies,9,text,text,YES
+core,dim_rxnorm_concept,atom_term_types,10,text,text,YES
+core,dim_rxnorm_concept,preferred_atom_term_candidate_count,11,integer,int4,YES
+core,dim_rxnorm_concept,preferred_atom_term_candidates,12,ARRAY,_text,YES
+core,dim_rxnorm_concept,atom_release_date_min,13,date,date,YES
+core,dim_rxnorm_concept,atom_release_date_max,14,date,date,YES
+core,dim_rxnorm_concept,atom_latest_loaded_at,15,timestamp with time zone,timestamptz,YES
+core,dim_rxnorm_concept,observed_attribute_count,16,bigint,int8,YES
+core,dim_rxnorm_concept,attribute_source_vocabulary_count,17,integer,int4,YES
+core,dim_rxnorm_concept,attribute_name_count,18,integer,int4,YES
+core,dim_rxnorm_concept,attribute_source_vocabularies,19,text,text,YES
+core,dim_rxnorm_concept,attribute_names,20,text,text,YES
+core,dim_rxnorm_concept,attribute_release_date_min,21,date,date,YES
+core,dim_rxnorm_concept,attribute_release_date_max,22,date,date,YES
+core,dim_rxnorm_concept,attribute_latest_loaded_at,23,timestamp with time zone,timestamptz,YES
+core,dim_rxnorm_concept,concept_loaded_at,24,timestamp with time zone,timestamptz,YES
+core,dim_healthcare_provider,provider_id,1,bigint,int8,YES
+core,dim_healthcare_provider,npi,2,character varying,varchar,YES
+core,dim_healthcare_provider,entity_type,3,text,text,YES
+core,dim_healthcare_provider,organization_name,4,text,text,YES
+core,dim_healthcare_provider,last_name,5,text,text,YES
+core,dim_healthcare_provider,first_name,6,text,text,YES
+core,dim_healthcare_provider,middle_name,7,text,text,YES
+core,dim_healthcare_provider,credential,8,text,text,YES
+core,dim_healthcare_provider,address_line_1,9,text,text,YES
+core,dim_healthcare_provider,address_line_2,10,text,text,YES
+core,dim_healthcare_provider,city,11,text,text,YES
+core,dim_healthcare_provider,state,12,text,text,YES
+core,dim_healthcare_provider,postal_code,13,character varying,varchar,YES
+core,dim_healthcare_provider,country_code,14,text,text,YES
+core,dim_healthcare_provider,telephone,15,character varying,varchar,YES
+core,dim_healthcare_provider,taxonomy_code,16,character varying,varchar,YES
+core,dim_healthcare_provider,is_primary_taxonomy,17,boolean,bool,YES
+core,dim_healthcare_provider,deactivation_date,18,date,date,YES
+core,dim_healthcare_provider,reactivation_date,19,date,date,YES
+core,dim_healthcare_provider,last_update_date,20,date,date,YES
+core,dim_healthcare_provider,created_at,21,timestamp with time zone,timestamptz,YES
+core,dim_healthcare_provider,updated_at,22,timestamp with time zone,timestamptz,YES
+core,bridge_product_label,label_product_id,1,bigint,int8,YES
+core,bridge_product_label,set_id,2,character varying,varchar,YES
+core,bridge_product_label,product_id,3,bigint,int8,YES
+core,bridge_product_label,relationship_ndc,4,character varying,varchar,YES
+core,bridge_product_label,product_ndc,5,character varying,varchar,YES
+core,bridge_product_label,document_id,6,character varying,varchar,YES
+core,bridge_product_label,product_spl_id,7,character varying,varchar,YES
+core,bridge_product_label,label_title,8,text,text,YES
+core,bridge_product_label,published_date,9,date,date,YES
+core,bridge_product_label,label_manufacturer,10,text,text,YES
+core,bridge_product_label,product_manufacturer,11,text,text,YES
+core,bridge_product_label,label_category,12,character varying,varchar,YES
+core,bridge_product_label,source_filename,13,text,text,YES
+core,bridge_product_label,label_loaded_at,14,timestamp with time zone,timestamptz,YES
+core,bridge_product_label,label_match_status,15,text,text,YES
+core,bridge_product_label,product_match_status,16,text,text,YES
+core,bridge_product_label,ndc_match_status,17,text,text,YES
+core,bridge_product_label,document_id_product_spl_id_status,18,text,text,YES
+core,bridge_package_rxnorm,crosswalk_id,1,bigint,int8,YES
+core,bridge_package_rxnorm,package_id,2,bigint,int8,YES
+core,bridge_package_rxnorm,product_id,3,bigint,int8,YES
+core,bridge_package_rxnorm,ndc_assertion_id,4,bigint,int8,YES
+core,bridge_package_rxnorm,rxcui,5,character varying,varchar,YES
+core,bridge_package_rxnorm,fda_package_ndc_raw,6,text,text,YES
+core,bridge_package_rxnorm,fda_ndc_normalized,7,character varying,varchar,YES
+core,bridge_package_rxnorm,rxnorm_ndc_raw,8,text,text,YES
+core,bridge_package_rxnorm,rxnorm_ndc_normalized,9,character varying,varchar,YES
+core,bridge_package_rxnorm,evidence_source,10,text,text,YES
+core,bridge_package_rxnorm,match_method,11,text,text,YES
+core,bridge_package_rxnorm,match_status,12,text,text,YES
+core,bridge_package_rxnorm,source_release_date,13,date,date,YES
+core,bridge_package_rxnorm,loaded_at,14,timestamp with time zone,timestamptz,YES
+core,bridge_package_rxnorm,package_match_status,15,text,text,YES
+core,bridge_package_rxnorm,product_match_status,16,text,text,YES
+core,bridge_package_rxnorm,package_ndc_evidence_status,17,text,text,YES
+core,bridge_provider_taxonomy,taxonomy_id,1,bigint,int8,YES
+core,bridge_provider_taxonomy,provider_id,2,bigint,int8,YES
+core,bridge_provider_taxonomy,npi,3,character varying,varchar,YES
+core,bridge_provider_taxonomy,taxonomy_code,4,character varying,varchar,YES
+core,bridge_provider_taxonomy,is_primary_taxonomy,5,boolean,bool,YES
+core,bridge_provider_taxonomy,taxonomy_association_primary_status,6,text,text,YES
+core,bridge_provider_taxonomy,provider_record_taxonomy_code,7,character varying,varchar,YES
+core,bridge_provider_taxonomy,provider_record_primary_taxonomy_flag,8,boolean,bool,YES
+core,bridge_provider_taxonomy,association_created_at,9,timestamp with time zone,timestamptz,YES

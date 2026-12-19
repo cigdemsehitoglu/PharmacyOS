@@ -1,0 +1,11 @@
+observation_area,observation,analytical_implication
+Provider Portfolio Size,"The dataset contains 112,753 provider records and 112,753 unique NPIs.",The provider-level dataset contains one record per unique NPI.
+Entity Type,"All 112,753 records are classified as Organization Provider.",The current dataset does not support a comparison between individual and organization providers.
+Geographic Distribution,"California (CA) is the largest represented state or region, with 9,955 provider records.",Provider records are geographically concentrated in selected regions.
+Taxonomy Distribution,"Taxonomy code 3336C0003X accounts for 89,661 associations (47.89%).",The taxonomy portfolio is concentrated in a limited number of taxonomy classifications.
+Primary Taxonomy,"2,705 providers (2.40%) have no primary taxonomy association.",These records should be reviewed separately; the absence of a primary indicator is not automatically evidence of an invalid provider.
+Multiple Taxonomy Associations,"60,856 providers have more than one taxonomy association.",Provider-level and taxonomy-association-level records must be analyzed separately.
+Name Attribute Completeness,"First name, last name, middle name, and credential fields contain no populated values.",Individual-level name and credential analysis cannot be performed using the current extract.
+Provider Status Dates,Deactivation and reactivation dates each have 0.15% completeness.,Provider status history cannot be comprehensively evaluated from these date fields.
+Address Completeness,Address line 2 has 9.44% completeness.,Secondary address details are sparsely populated; this does not necessarily indicate an invalid address.
+Postal Code Quality,"All 112,735 populated US postal codes passed format validation after ZIP+4 normalization.",The apparent postal code exceptions were caused by nine-digit ZIP+4 values stored without a hyphen.

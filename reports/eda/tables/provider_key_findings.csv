@@ -1,0 +1,14 @@
+category,finding,result,interpretation
+Provider Portfolio,Total provider records,"112,753",Total number of provider-level records.
+Provider Portfolio,Unique provider NPIs,"112,753",Number of distinct provider identifiers.
+Provider Portfolio,Taxonomy association records,"187,237",Total provider-taxonomy association records.
+Entity Type,Largest entity type group,Organization Provider,"112,753 providers in the largest entity type group."
+Geographic Profile,Largest state or region,CA,"9,955 provider records."
+Taxonomy Profile,Most frequent taxonomy code,3336C0003X,"89,661 associations (47.89%)."
+Primary Taxonomy,Providers without a primary taxonomy,"2,705",2.40% of providers; requires review rather than automatic rejection.
+Taxonomy Relationships,Providers with multiple taxonomy associations,"60,856",Providers associated with more than one taxonomy record.
+Attribute Completeness,Lowest completeness: credential,0.00%,"0 populated records out of 112,753."
+Attribute Completeness,Lowest completeness: middle_name,0.00%,"0 populated records out of 112,753."
+Attribute Completeness,Lowest completeness: first_name,0.00%,"0 populated records out of 112,753."
+Attribute Completeness,Lowest completeness: last_name,0.00%,"0 populated records out of 112,753."
+Attribute Completeness,Lowest completeness: enumeration_date_parsed,0.00%,"0 populated records out of 112,753."

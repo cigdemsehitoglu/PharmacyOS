@@ -1,0 +1,8 @@
+metric,value
+Total extracted products,136485
+Products assigned to manufacturers,136485
+Distinct manufacturer names,9902
+Products without manufacturer values,0
+Single-product manufacturers,3841
+Ingredient records,218460
+Package records,257248

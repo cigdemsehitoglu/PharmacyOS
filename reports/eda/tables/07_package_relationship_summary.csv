@@ -1,0 +1,6 @@
+metric,value
+products_with_package_records,136090.0
+products_with_multiple_packages,48883.0
+products_with_single_package,87207.0
+maximum_packages_per_product,63.0
+average_packages_per_product,1.8903

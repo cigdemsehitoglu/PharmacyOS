@@ -1,0 +1,3 @@
+source_table,total_records,records_with_strength,records_without_strength,strength_coverage_percentage,missing_strength_percentage
+products,136485,0,136485,0.0,100.0
+drug_ingredients,218460,218444,16,99.9926760047606,0.007323995239403094

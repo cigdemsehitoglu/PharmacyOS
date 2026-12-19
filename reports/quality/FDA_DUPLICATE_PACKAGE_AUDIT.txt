@@ -1,0 +1,135 @@
+PHARMACYOS — FDA DUPLICATE PACKAGE AUDIT
+======================================================================
+Source: FDA NDC archive
+Inspection: Read-only
+
+----------------------------------------------------------------------
+PACKAGE NDC: 72043-2500-1
+OCCURRENCES: 2
+
+VARIANT 1
+{
+  "product_ndc": "72043-2500",
+  "package_ndc": "72043-2500-1",
+  "description": "48 g in 1 BOTTLE (72043-2500-1)",
+  "marketing_start_date": "20180110",
+  "marketing_end_date": null,
+  "sample": false
+}
+
+VARIANT 2
+{
+  "product_ndc": "72043-2500",
+  "package_ndc": "72043-2500-1",
+  "description": "48 g in 1 BOTTLE (72043-2500-1)",
+  "marketing_start_date": "20250501",
+  "marketing_end_date": null,
+  "sample": false
+}
+
+FIELD DIFFERENCES:
+{
+  "marketing_start_date": [
+    "20180110",
+    "20250501"
+  ]
+}
+
+
+----------------------------------------------------------------------
+PACKAGE NDC: 72603-133-25
+OCCURRENCES: 2
+
+VARIANT 1
+{
+  "product_ndc": "72603-133",
+  "package_ndc": "72603-133-25",
+  "description": "25 VIAL in 1 CARTON (72603-133-25)  / 2 mL in 1 VIAL (72603-133-01)",
+  "marketing_start_date": "20230201",
+  "marketing_end_date": null,
+  "sample": false
+}
+
+VARIANT 2
+{
+  "product_ndc": "72603-133",
+  "package_ndc": "72603-133-25",
+  "description": "25 VIAL in 1 CARTON (72603-133-25)  / 2 mL in 1 VIAL (72603-133-01)",
+  "marketing_start_date": "20250715",
+  "marketing_end_date": null,
+  "sample": false
+}
+
+FIELD DIFFERENCES:
+{
+  "marketing_start_date": [
+    "20230201",
+    "20250715"
+  ]
+}
+
+
+----------------------------------------------------------------------
+PACKAGE NDC: 72603-251-25
+OCCURRENCES: 2
+
+VARIANT 1
+{
+  "product_ndc": "72603-251",
+  "package_ndc": "72603-251-25",
+  "description": "25 VIAL in 1 CARTON (72603-251-25)  / 4 mL in 1 VIAL (72603-251-01)",
+  "marketing_start_date": "20230201",
+  "marketing_end_date": null,
+  "sample": false
+}
+
+VARIANT 2
+{
+  "product_ndc": "72603-251",
+  "package_ndc": "72603-251-25",
+  "description": "25 VIAL in 1 CARTON (72603-251-25)  / 4 mL in 1 VIAL (72603-251-01)",
+  "marketing_start_date": "20250715",
+  "marketing_end_date": null,
+  "sample": false
+}
+
+FIELD DIFFERENCES:
+{
+  "marketing_start_date": [
+    "20230201",
+    "20250715"
+  ]
+}
+
+
+----------------------------------------------------------------------
+PACKAGE NDC: 72603-474-25
+OCCURRENCES: 2
+
+VARIANT 1
+{
+  "product_ndc": "72603-474",
+  "package_ndc": "72603-474-25",
+  "description": "25 VIAL in 1 CARTON (72603-474-25)  / 10 mL in 1 VIAL (72603-474-01)",
+  "marketing_start_date": "20230201",
+  "marketing_end_date": null,
+  "sample": false
+}
+
+VARIANT 2
+{
+  "product_ndc": "72603-474",
+  "package_ndc": "72603-474-25",
+  "description": "25 VIAL in 1 CARTON (72603-474-25)  / 10 mL in 1 VIAL (72603-474-01)",
+  "marketing_start_date": "20250715",
+  "marketing_end_date": null,
+  "sample": false
+}
+
+FIELD DIFFERENCES:
+{
+  "marketing_start_date": [
+    "20230201",
+    "20250715"
+  ]
+}

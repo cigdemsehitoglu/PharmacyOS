@@ -1,0 +1,6 @@
+area,limitation,impact
+Source coverage,The analysis covers records available in the project's products table.,Results may not represent the entire pharmaceutical market.
+Missing attributes,Some product attributes may contain null or blank values.,Affected fields may not support complete comparisons.
+Identifiers,Repeated identifiers require source-level interpretation.,Repeated values should not automatically be treated as erroneous records.
+Product classification,Category values retain their original source representation.,Inconsistent labels may affect category-level comparisons.
+Source interpretation,NDC listing does not independently establish FDA approval.,Regulatory approval must not be inferred from NDC presence.

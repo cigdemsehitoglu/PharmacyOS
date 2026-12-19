@@ -1,0 +1,9 @@
+metric,value
+Provider records,112753
+Unique provider NPIs,112753
+Taxonomy association records,187237
+Distinct taxonomy codes,12
+Providers with multiple taxonomy associations,60856
+Providers without a primary taxonomy,2705
+Documented data limitations,11
+High-impact data limitations,5

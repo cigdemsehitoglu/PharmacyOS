@@ -1,0 +1,15 @@
+{
+  "run_timestamp_utc": "20261217_135700",
+  "python_version": "3.12.16",
+  "great_expectations_version": "1.25.0",
+  "pytest_version": "9.2.0",
+  "total": 16,
+  "passed": 16,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "database_connection": "mocked_or_static",
+  "junit_xml": "GX_PYTEST_20261217_135700.xml",
+  "execution_log": "GX_PYTEST_20261217_135700.log"
+}

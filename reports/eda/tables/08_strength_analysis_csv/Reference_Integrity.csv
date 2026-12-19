@@ -1,0 +1,5 @@
+quality_check,issue_count
+Orphan ingredient records,0
+Products without ingredient records,2566
+Source ingredient IDs missing after join,0
+Unexpected joined ingredient IDs,0

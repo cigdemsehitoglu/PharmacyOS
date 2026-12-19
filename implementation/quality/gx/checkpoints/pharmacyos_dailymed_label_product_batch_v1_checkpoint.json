@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "id": "a2e1f736-05b5-416c-9104-e8252cbab549",
+  "name": "pharmacyos_dailymed_label_product_batch_v1_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "407f28d6-9ac6-43ef-af08-04d1790c2b5f",
+      "name": "pharmacyos_dailymed_label_product_batch_v1_validation"
+    }
+  ]
+}

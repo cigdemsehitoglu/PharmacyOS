@@ -1,0 +1,7 @@
+check,status
+cell_57_present,PASS
+raw_route_preserved,PASS
+normalized_route,PASS
+uppercase,PASS
+strip_whitespace,PASS
+naming_variations,PASS

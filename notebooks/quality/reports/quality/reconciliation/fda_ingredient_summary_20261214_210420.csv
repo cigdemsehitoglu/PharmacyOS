@@ -1,0 +1,2 @@
+source_rows,database_rows,source_unique_keys,database_unique_keys,matched,source_only,database_only,source_match_rate_percent,status
+218302,218460,218302,218460,218302,0,158,100.0,REVIEW

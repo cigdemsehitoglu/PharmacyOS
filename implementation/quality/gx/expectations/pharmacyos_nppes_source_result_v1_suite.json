@@ -1,0 +1,84 @@
+{
+  "expectations": [
+    {
+      "id": "841dd2a9-9f76-4e78-965f-7d05ab34d7ae",
+      "kwargs": {
+        "min_value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "11f803dd-7b7b-4bdb-a07f-1f09e047ab17",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "a68d0ed3-d6be-4882-8058-5fc528fcf7c8",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "2cde52cd-e275-419c-9fa2-c3f14fb0b177",
+      "kwargs": {
+        "column": "observed_value"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "136ec606-5b48-49e2-8201-a912f726f44c",
+      "kwargs": {
+        "column": "check_status",
+        "value_set": [
+          "PASS",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "7ef6cae8-0b9a-4d3e-a655-42fed5739337",
+      "kwargs": {
+        "column": "failure_status",
+        "value_set": [
+          "FAIL",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "4476ce35-90ac-4b84-bc6f-e715655c7985",
+      "kwargs": {
+        "column": "source",
+        "value_set": [
+          "NPPES"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "46f1510e-586b-47b3-b5a7-983017eedd8a",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "pharmacyos_nppes_source_result_v1_suite",
+  "notes": null
+}

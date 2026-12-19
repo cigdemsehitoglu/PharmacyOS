@@ -1,0 +1,82 @@
+gx_check,sql_branch_found,sql_predicate_summary
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,True,"0095: SELECT
+0096: 'DAILYMED_LABEL_PRODUCT_NULL_KEYS',
+0098: COUNT(*)::bigint,
+0100: WHEN COUNT(*) = 0 THEN 'PASS'
+0103: FROM public.dailymed_label_products
+0104: WHERE label_product_id IS NULL
+0105: OR set_id IS NULL
+0106: OR product_id IS NULL"
+DAILYMED_MISSING_TITLES,True,"0082: SELECT
+0083: 'DAILYMED_MISSING_TITLES',
+0085: COUNT(*)::bigint,
+0087: WHEN COUNT(*) = 0 THEN 'PASS'
+0090: FROM public.dailymed_labels
+0091: WHERE title IS NULL OR BTRIM(title) = ''"
+NPPES_NPI_DUPLICATES,True,"0123: SELECT
+0124: 'NPPES_NPI_DUPLICATES',
+0126: COUNT(*)::bigint,
+0128: WHEN COUNT(*) = 0 THEN 'PASS'
+0131: FROM (
+0132: SELECT npi
+0133: FROM public.nppes_providers
+0134: GROUP BY npi
+0135: HAVING COUNT(*) > 1"
+NPPES_NPI_NULL_KEYS,True,"0110: SELECT
+0111: 'NPPES_NPI_NULL_KEYS',
+0113: COUNT(*)::bigint,
+0115: WHEN COUNT(*) = 0 THEN 'PASS'
+0118: FROM public.nppes_providers
+0119: WHERE npi IS NULL OR BTRIM(npi) = ''"
+PACKAGE_PRODUCT_ORPHANS,True,"0067: SELECT
+0068: 'PACKAGE_PRODUCT_ORPHANS',
+0070: COUNT(*)::bigint,
+0072: WHEN COUNT(*) = 0 THEN 'PASS'
+0075: FROM public.product_packages pp
+0076: LEFT JOIN public.products p
+0077: ON p.product_id = pp.product_id
+0078: WHERE p.product_id IS NULL"
+PRODUCT_ID_DUPLICATES,True,"0050: SELECT
+0051: 'PRODUCT_ID_DUPLICATES',
+0053: COUNT(*)::bigint,
+0055: WHEN COUNT(*) = 0 THEN 'PASS'
+0058: FROM (
+0059: SELECT product_id
+0060: FROM public.products
+0061: GROUP BY product_id
+0062: HAVING COUNT(*) > 1"
+PRODUCT_ID_NULL,True,"0037: SELECT
+0038: 'PRODUCT_ID_NULL' AS check_name,
+0040: COUNT(*)::bigint AS observed_value,
+0042: WHEN COUNT(*) = 0 THEN 'PASS'
+0045: FROM public.products
+0046: WHERE product_id IS NULL"
+RXCLASS_MISSING_SAMPLE_SCOPE,True,"0166: SELECT
+0167: 'RXCLASS_MISSING_SAMPLE_SCOPE',
+0169: COUNT(*)::bigint,
+0171: WHEN COUNT(*) = 0 THEN 'PASS'
+0174: FROM public.rxclass_memberships
+0175: WHERE sample_scope IS NULL
+0176: OR BTRIM(sample_scope) = ''"
+RXCLASS_MISSING_VERSION_STATUS,True,"0180: SELECT
+0181: 'RXCLASS_MISSING_VERSION_STATUS',
+0183: COUNT(*)::bigint,
+0185: WHEN COUNT(*) = 0 THEN 'PASS'
+0188: FROM public.rxclass_memberships
+0189: WHERE version_status IS NULL
+0190: OR BTRIM(version_status) = ''
+0193: SELECT
+0198: FROM checks
+0200: ORDER BY check_name"
+RXNORM_CONCEPT_NULL_KEYS,True,"0140: SELECT
+0141: 'RXNORM_CONCEPT_NULL_KEYS',
+0143: COUNT(*)::bigint,
+0145: WHEN COUNT(*) = 0 THEN 'PASS'
+0148: FROM public.rxnorm_concepts
+0149: WHERE rxcui IS NULL OR BTRIM(rxcui) = ''"
+RXNORM_CROSSWALK_MISSING_NORMALIZED_NDC,True,"0153: SELECT
+0154: 'RXNORM_CROSSWALK_MISSING_NORMALIZED_NDC',
+0156: COUNT(*)::bigint,
+0158: WHEN COUNT(*) = 0 THEN 'PASS'
+0161: FROM public.rxnorm_ndc_crosswalk
+0162: WHERE ndc_normalized IS NULL"

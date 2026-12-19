@@ -1,0 +1,619 @@
+===============================================================================================
+1. NPPES TRANSFORMATION CONFIGURATION
+===============================================================================================
+CHUNK_SIZE: 50000
+DATE_COLUMNS: ['deactivation_date', 'reactivation_date', 'last_update_date']
+
+PHARMACY TAXONOMY CODE COUNT: 12
+  332800000X
+  333600000X
+  3336C0002X
+  3336C0003X
+  3336C0004X
+  3336H0001X
+  3336I0012X
+  3336L0003X
+  3336M0002X
+  3336M0003X
+  3336N0007X
+  3336S0011X
+
+BASE COLUMN MAPPING
+  NPI -> npi
+  Entity Type Code -> entity_type
+  Provider Organization Name (Legal Business Name) -> organization_name
+  Provider Last Name (Legal Name) -> last_name
+  Provider First Name -> first_name
+  Provider Middle Name -> middle_name
+  Provider Credential Text -> credential
+  Provider First Line Business Practice Location Address -> address_line_1
+  Provider Second Line Business Practice Location Address -> address_line_2
+  Provider Business Practice Location Address City Name -> city
+  Provider Business Practice Location Address State Name -> state
+  Provider Business Practice Location Address Postal Code -> postal_code
+  Provider Business Practice Location Address Country Code (If outside U.S.) -> country_code
+  Provider Business Practice Location Address Telephone Number -> telephone
+  NPI Deactivation Date -> deactivation_date
+  NPI Reactivation Date -> reactivation_date
+  Last Update Date -> last_update_date
+
+===============================================================================================
+2. NPPES DATABASE LOAD RULES
+===============================================================================================
+
+SQL: UPSERT_PROVIDER
+UPSERT_PROVIDER = text("""
+INSERT INTO nppes_providers (
+    npi, entity_type, organization_name,
+    last_name, first_name, middle_name, credential,
+    address_line_1, address_line_2, city, state,
+    postal_code, country_code, telephone,
+    taxonomy_code, is_primary_taxonomy,
+    deactivation_date, reactivation_date, last_update_date
+)
+VALUES (
+    :npi, :entity_type, :organization_name,
+    :last_name, :first_name, :middle_name, :credential,
+    :address_line_1, :address_line_2, :city, :state,
+    :postal_code, :country_code, :telephone,
+    :taxonomy_code, :is_primary_taxonomy,
+    :deactivation_date, :reactivation_date, :last_update_date
+)
+ON CONFLICT (npi)
+DO UPDATE SET
+    entity_type = EXCLUDED.entity_type,
+    organization_name = EXCLUDED.organization_name,
+    last_name = EXCLUDED.last_name,
+    first_name = EXCLUDED.first_name,
+    middle_name = EXCLUDED.middle_name,
+    credential = EXCLUDED.credential,
+    address_line_1 = EXCLUDED.address_line_1,
+    address_line_2 = EXCLUDED.address_line_2,
+    city = EXCLUDED.city,
+    state = EXCLUDED.state,
+    postal_code = EXCLUDED.postal_code,
+    country_code = EXCLUDED.country_code,
+    telephone = EXCLUDED.telephone,
+    taxonomy_code = EXCLUDED.taxonomy_code,
+    is_primary_taxonomy = EXCLUDED.is_primary_taxonomy,
+    deactivation_date = EXCLUDED.deactivation_date,
+    reactivation_date = EXCLUDED.reactivation_date,
+    last_update_date = EXCLUDED.last_update_date,
+    updated_at = CURRENT_TIMESTAMP
+""")
+
+SQL: UPSERT_TAXONOMY
+UPSERT_TAXONOMY = text("""
+INSERT INTO nppes_provider_taxonomies (
+    npi, taxonomy_code, is_primary_taxonomy
+)
+VALUES (
+    :npi, :taxonomy_code, :is_primary_taxonomy
+)
+ON CONFLICT (npi, taxonomy_code)
+DO UPDATE SET
+    is_primary_taxonomy = EXCLUDED.is_primary_taxonomy
+""")
+
+TABLE DDL
+def create_nppes_tables(connection):
+    for statement in CREATE_TABLES:
+        connection.execute(text(statement))
+
+===============================================================================================
+3. POSTGRESQL NPPES CONTROL VALIDATION
+===============================================================================================
+
+PROVIDER TABLE
+  total_rows: 112,753
+  distinct_npis: 112,753
+  duplicate_npi_rows: 0
+  invalid_npis: 0
+  missing_provider_taxonomy: 0
+  primary_provider_rows: 110,450
+  nonprimary_provider_rows: 2,303
+
+TAXONOMY TABLE
+  total_rows: 187,237
+  distinct_npis: 112,753
+  distinct_npi_taxonomy_pairs: 187,237
+  duplicate_npi_taxonomy_rows: 0
+  primary_rows: 110,450
+  nonprimary_rows: 76,787
+
+PHARMACY TAXONOMY SCOPE
+  total_taxonomy_rows: 187,237
+  pharmacy_scope_rows: 187,237
+  outside_pharmacy_scope_rows: 0
+
+PROVIDER TAXONOMY SCOPE
+  total_providers: 112,753
+  provider_codes_in_scope: 112,753
+  provider_codes_outside_scope: 0
+
+PROVIDER ↔ TAXONOMY RELATIONSHIP
+  providers_without_taxonomy_rows: 0
+  provider_primary_flag_mismatches: 0
+  provider_primary_code_without_matching_taxonomy: 0
+NPIs with more than one primary taxonomy row: 0
+
+TABLE CONSTRAINTS
+  nppes_provider_taxonomies | CHECK | None | 2200_16764_1_not_null
+  nppes_provider_taxonomies | CHECK | None | 2200_16764_2_not_null
+  nppes_provider_taxonomies | CHECK | None | 2200_16764_3_not_null
+  nppes_provider_taxonomies | CHECK | None | 2200_16764_4_not_null
+  nppes_provider_taxonomies | CHECK | None | 2200_16764_5_not_null
+  nppes_provider_taxonomies | FOREIGN KEY | npi | nppes_provider_taxonomies_npi_fkey
+  nppes_provider_taxonomies | PRIMARY KEY | taxonomy_id | nppes_provider_taxonomies_pkey
+  nppes_provider_taxonomies | UNIQUE | npi, taxonomy_code | nppes_provider_taxonomies_npi_taxonomy_code_key
+  nppes_providers | CHECK | None | 2200_16752_1_not_null
+  nppes_providers | CHECK | None | 2200_16752_21_not_null
+  nppes_providers | CHECK | None | 2200_16752_22_not_null
+  nppes_providers | CHECK | None | 2200_16752_2_not_null
+  nppes_providers | PRIMARY KEY | provider_id | nppes_providers_pkey
+  nppes_providers | UNIQUE | npi | nppes_providers_npi_key
+
+TAXONOMY CODE DISTRIBUTION
+  3336C0003X | rows=89,661 | providers=89,661 | primary=63,995
+  333600000X | rows=62,686 | providers=62,686 | primary=29,801
+  3336L0003X | rows=12,962 | providers=12,962 | primary=8,908
+  3336C0004X | rows=6,543 | providers=6,543 | primary=1,241
+  3336S0011X | rows=5,121 | providers=5,121 | primary=1,369
+  3336C0002X | rows=3,402 | providers=3,402 | primary=1,641
+  3336H0001X | rows=2,614 | providers=2,614 | primary=1,351
+  3336M0002X | rows=1,792 | providers=1,792 | primary=638
+  3336I0012X | rows=1,485 | providers=1,485 | primary=903
+  332800000X | rows=468 | providers=468 | primary=363
+  3336M0003X | rows=460 | providers=460 | primary=208
+  3336N0007X | rows=43 | providers=43 | primary=32
+
+===============================================================================================
+5. EXISTING NPPES QUALITY EVIDENCE
+===============================================================================================
+
+FILE: reports\quality\DAILYMED_NPPES_DEEP_INSPECTION.txt
+  L2: PHARMACYOS — DAILYMED & NPPES DEEP INSPECTION
+  L115: CMS NPPES — FULL CSV STREAMING PROFILE
+  L117: NPPES archive: NPPES_Data_Dissemination_November_2026_V2.zip
+  L118: NPPES SHA-256: c5a34fba9b2e04bcb87358a1e3f9f4bbfc79b49b71fb37b71f9de43570c18713
+  L119: NPPES ZIP integrity: PASSED
+  L123: PDF: NPPES_Data_Dissemination_CodeValues.pdf | 2,833,301 bytes
+
+FILE: reports\quality\DAILYMED_NPPES_SOURCE_ASSESSMENT.txt
+  L2: PHARMACYOS — DAILYMED & NPPES SOURCE ASSESSMENT
+  L43: NPPES — ARCHIVE VERIFICATION
+  L45: File: NPPES_Data_Dissemination_November_2026_V2.zip
+  L66: NPPES_Data_Dissemination_CodeValues.pdf | 2,833,301 bytes
+  L67: NPPES_Data_Dissemination_Readme_v.2.pdf | 517,521 bytes
+  L104: CMS NPPES — CSV STRUCTURE INSPECTION
+
+FILE: reports\quality\FINAL_DATA_QUALITY_ASSESSMENT.md
+  L15: NPPES data quality is now **PASS**. The 402 primary taxonomy flag inconsistencies were corrected through an ETL transformation fix and controlled NPPES reload.
+  L17: The 2,303 remaining records without a primary taxonomy inside the pharmacy-only taxonomy subset were verified against all 15 source taxonomy slots. Each has exactly one primary `Y`, but that primary taxonomy is outside the pharmacy taxonomy list. Thi
+  L53: | nppes_provider_taxonomies | nppes_providers | 187237 | 0 | PASS |
+  L87: | NP-001 | NPPES | Provider NPI and primary-key integrity | PASS | 112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique. | Retain NPI and primary-key validation evidence. |
+  L88: | NP-002 | NPPES | Taxonomy relationship integrity | PASS | 187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0. |
+  L89: | NP-003 | NPPES | Primary taxonomy flag consistency | PASS | The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0.
+
+FILE: reports\quality\NEXT_PHASE_HANDOFF.md
+  L23: - NPPES: 13/13 PASS
+
+FILE: reports\quality\NPPES_ETL_FUNCTION_REVIEW.txt
+  L4: FILE: src\etl\nppes\extract.py
+  L11: from src.etl.common.config import NPPES_RAW_DIR
+  L15: FUNCTION: validate_nppes_archive
+  L18: def validate_nppes_archive(archive_path: Path) -> Path:
+  L19: """Validate ZIP structure and locate the main NPPES CSV."""
+  L25: f"NPPES archive missing or empty: {archive_path}"
+
+FILE: reports\quality\REMAINING_WORK_ASSESSMENT.md
+  L9: - NPPES ETL duplicate taxonomy handling corrected.
+  L10: - NPPES reloaded through 198 controlled batches.
+  L11: - 402/402 primary flag mismatches resolved.
+  L12: - 2,303 no-primary-in-pharmacy-subset records validated as legitimate non-pharmacy primary cases using all 15 source slots.
+  L13: - NPPES final controls: 13/13 PASS.
+  L31: ### NPPES
+
+FILE: reports\quality\reconciliation\dailymed_corrected_details_20261214_211147.csv
+  L19: bb64eca4-799d-4711-e053-2995a90af403,65923035,65923035;6592303540,65923035,,MATCH,MATCH
+  L46: 26d2897f-46a7-52b2-e063-6394a90aed32,75936644;75936645;75936646;75936669;75936675;75936676;75936677;75936678,75936644;7593664401;7593664402;75936645;7593664501;7593664502;75936646;7593664601;7593664602;75936669;7593666901;7593666902;75936675;75936675
+  L93: 40be9fab-53db-c67a-e063-6394a90a48cb,87161444,87161444;8716144401;8716144402;8716144403,87161444,,MATCH,DATABASE_TITLE_MISSING
+  L169: 261b6b9c-b85e-2fc1-e063-6294a90a258a,70377078,670461230;6704612303;70377078,70377078,670461230;6704612303,REVIEW,MATCH
+  L183: 3bb9363e-b28d-4019-8aae-539233dca214,58151395;58151402,58151395;5815139531;58151402;5815140277,58151395;58151402,,MATCH,MATCH
+  L204: ad34ecc7-ff1f-4ee5-a235-e453873d0313,81565204,81565204;8156520401;8156520402,81565204,,MATCH,MATCH
+
+FILE: reports\quality\reconciliation\dailymed_final_details_20261214_211006.csv
+  L19: bb64eca4-799d-4711-e053-2995a90af403,Gelmicin Hydrocortisone Cream with Aloe 1.41 oz 64035 ZDP,Gelmicin Hydrocortisone Cream with Aloe 1.41 oz 64035 ZDP,MATCH,65923035,65923035;6592303540,DIFFERENT,data\raw\dailymed\dm_spl_daily_update_12112026.zip!o
+  L57: 26d2897f-46a7-52b2-e063-6394a90aed32,,,SOURCE_TITLE_MISSING,75936644;75936645;75936646;75936669;75936675;75936676;75936677;75936678,75936644;7593664401;7593664402;75936645;7593664501;7593664502;75936646;7593664601;7593664602;75936669;7593666901;75936
+  L116: 40be9fab-53db-c67a-e063-6394a90a48cb,,Full Boka Sensitive 3.4oz Label Tube and Box Packaging,DATABASE_TITLE_MISSING,87161444,87161444;8716144401;8716144402;8716144403,DIFFERENT,data\raw\dailymed\dm_spl_daily_update_12112026.zip!otc/20261211_40be9fab-
+  L125: b026a386-5e38-52ed-e053-2a95a90a6b0e,Signature Care Hemorrhoidal Cream + Aloe Max. Strength Pain Relief w/Applicator 2 oz ZDP 78981,Signature Care Hemorrhoidal Cream + Aloe Max. Strength Pain Relief w/Applicator 2 oz ZDP 78981,MATCH,21130981,21130981
+  L226: 81e90279-9889-47bd-974b-334c181f295c,"Oxacillin for Injection, USP Rx only","Oxacillin for Injection, USP Rx only",MATCH,55150127;55150128,55150127;5515012715;55150128;5515012824,DIFFERENT,data\raw\dailymed\dm_spl_daily_update_12112026.zip!prescripti
+  L272: Initial U.S. Approval: 1996","These highlights do not include all the information needed to use ATORVASTATIN CALCIUM TABLETS safely and effectively. See full prescribing information for ATORVASTATIN CALCIUM TABLETS. ATORVASTATIN CALCIUM TABLETS, for
+
+FILE: reports\quality\reconciliation\dailymed_source_details_20261214_210851.csv
+  L19: bb64eca4-799d-4711-e053-2995a90af403,Gelmicin Hydrocortisone Cream with Aloe 1.41 oz 64035 ZDP,,NOT_FOUND_IN_ARCHIVE,United Exchange Corp.,,65923035,,NOT_COMPARABLE,
+  L368: Initial U.S. Approval: 1998",,NOT_FOUND_IN_ARCHIVE,Viatris Specialty LLC,,58151395;58151402,,NOT_COMPARABLE,
+  L787: 266e3e99-9c35-cb88-e063-6394a90a402d,"These highlights do not include all the information needed to use LOSARTAN POTASSIUM TABLETS safely and effectively. See full prescribing information for LOSARTAN POTASSIUM TABLETS.
+
+FILE: reports\quality\reconciliation\fda_batch_duplicate_ndcs_20261214_223006.csv
+  L219: 63323-402,3,3,3,False,True
+  L385: 64025-0010,2,2,2,False,True
+  L686: 64025-0021,2,2,2,False,True
+  L775: 61973-402,2,2,2,False,True
+  L915: 64025-0019,2,2,2,False,True
+  L1236: 65757-402,2,2,2,False,True
+
+FILE: reports\quality\reconciliation\fda_cross_ndc_matches_20261214_221510.csv
+  L361: 63323-402,63323-401,1
+  L363: 65757-403,65757-401; 65757-402,2
+  L399: 65757-402,65757-403,1
+
+FILE: reports\quality\reconciliation\fda_matched_ndcs.csv
+  L27: 00021402
+  L229: 00040259
+  L230: 00040260
+  L231: 00040261
+  L232: 00040298
+  L505: 00230312
+
+FILE: reports\quality\reconciliation\fda_ndc_reconciliation_report.txt
+  L15: NPPES internal identifier and taxonomy checks pass. Soda contracts, validated
+  L24: | 03 | NPPES data quality | PASS_INTERNAL | 112,753 unique and checksum-valid NPIs; no duplicates; all 112,753 providers have taxonomy records; all records entity_type=2. Independent source reconciliation not completed. |
+  L25: | 04 | Cross-dataset reconciliation | PARTIAL | DailyMed product links have zero FK orphans and zero internal NDC mismatches. No direct NPPES-FDA product relationship established. |
+  L36: - Primary keys: 12/12 passed. Foreign keys: 13/13 passed.
+  L47: ## NPPES findings
+  L65: | NPPES | All providers are entity type 2 | INFO | Organization-only dataset; person-name NULLs are expected. |
+
+FILE: reports\quality\reconciliation\fda_product_diagnostic_details_20261214_215028.csv
+  L103: 64025-0021,product_name,TESTOSTERONE CYPIONATE,Testosterone Cypionate,CASE_ONLY
+  L106: 65757-402,product_name,ARISTADA,aripiprazole lauroxil,VALUE_DIFFERENT
+  L518: 65757-402,brand_name,ARISTADA,,NULL_ASYMMETRY
+  L1034: 64025-0021,generic_name,TESTOSTERONE CYPIONATE,Testosterone Cypionate,CASE_ONLY
+  L1178: 64025-0010,manufacturer,"Jiangsu Jiaerke Pharmaceuticals Group Corp., Ltd","Jiangsu Jiaerke Pharmaceuticals Group Corp., Ltd.",VALUE_DIFFERENT
+  L1179: 64025-0019,manufacturer,"Jiangsu Jiaerke Pharmaceuticals Group Corp., Ltd.","Jiangsu Jiaerke Pharmaceuticals Group Corp., Ltd",VALUE_DIFFERENT
+
+FILE: reports\quality\reconciliation\fda_product_field_mismatches.csv
+  L20: 0093-1135,Acitretin,Acitretin,Acitretin,CAPSULE,"Teva Pharmaceuticals USA, Inc.",HUMAN PRESCRIPTION DRUG,ORAL,ANDA,ANDA091455,e5e402a6-23d7-49b2-85e4-4dffc3800be5,2013-07-19,,2027-12-31,true,Acitretin,,Acitretin,CAPSULE,"Teva Pharmaceuticals USA, Inc
+  L21: 0093-1136,Acitretin,Acitretin,Acitretin,CAPSULE,"Teva Pharmaceuticals USA, Inc.",HUMAN PRESCRIPTION DRUG,ORAL,ANDA,ANDA091455,e5e402a6-23d7-49b2-85e4-4dffc3800be5,2013-07-19,,2027-12-31,true,Acitretin,,Acitretin,CAPSULE,"Teva Pharmaceuticals USA, Inc
+  L22: 0093-1138,Acitretin,Acitretin,Acitretin,CAPSULE,"Teva Pharmaceuticals USA, Inc.",HUMAN PRESCRIPTION DRUG,ORAL,ANDA,ANDA202897,e5e402a6-23d7-49b2-85e4-4dffc3800be5,2013-07-19,,2027-12-31,true,Acitretin,,Acitretin,CAPSULE,"Teva Pharmaceuticals USA, Inc
+  L80: 0268-0725,MOSQUITO,MOSQUITO,CULEX PIPIENS,"INJECTION, SOLUTION","ALK-Abello, Inc.",NON-STANDARDIZED ALLERGENIC,PERCUTANEOUS,BLA,BLA103753,e09844fb-fdf3-46b7-9c35-f2a8af1d7770,1965-01-01,,2027-12-31,true,MOSQUITO,MOSQUITO,CULIX PIPIENS,"INJECTION, SOL
+  L85: 0268-1525,SALIX NIGRA POLLEN,SALIX NIGRA POLLEN,Willow Black,"INJECTION, SOLUTION","ALK-Abello, Inc.",NON-STANDARDIZED ALLERGENIC,SUBCUTANEOUS,BLA,BLA103753,e8de1c9f-9907-4852-9d6a-131be29d26bf,1965-01-01,,2027-12-31,true,SALIX NIGRA POLLEN,SALIX NIG
+  L86: 0268-7100,DANDELION,DANDELION,TARAXACUM OFFICINALE POLLEN,"INJECTION, SOLUTION","ALK-Abello, Inc.",NON-STANDARDIZED ALLERGENIC,SUBCUTANEOUS,BLA,BLA103753,4d458dd3-8f4a-4fbc-bdab-1be92ad1a7f4,1965-01-01,,2027-12-31,true,DANDELION,DANDELION,TARAXACUM O
+
+FILE: reports\quality\reconciliation\fda_reciprocal_pairs_20261214_221510.csv
+  L86: 65757-402,65757-403,True,True
+
+FILE: reports\quality\tables\business_key_duplicate_analysis.csv
+  L3: nppes_providers,npi,0,0,PASS
+  L4: nppes_provider_taxonomies,"npi, taxonomy_code",0,0,PASS
+
+FILE: reports\quality\tables\dm007_label_rollup_20261215.csv
+  L57: 266e3e99-9c35-cb88-e063-6394a90a402d,1,1,1,True
+
+FILE: reports\quality\tables\dm007_relationship_validation_20261215.csv
+  L70: 104,266e3e99-9c35-cb88-e063-6394a90a402d,64343,43547-362,43547-362,Losartan Potassium,"Solco Healthcare US, LLC",2026-12-08,43547-362,43547-362,43547362,43547362,True,True,EXACT_MATCH
+  L141: 270,34784acf-15ed-4715-b504-eb30430518e9,40204,61958-1901,61958-1901,Genvoya,"Gilead Sciences, Inc.",2026-12-04,61958-1901,61958-1901,619581901,619581901,True,True,EXACT_MATCH
+  L160: 218,3bb9363e-b28d-4019-8aae-539233dca214,25792,58151-402,58151-402,Revatio,Viatris Specialty LLC,2026-12-09,58151-402,58151-402,58151402,58151402,True,True,EXACT_MATCH
+  L204: 402,56f428c9-8d33-4c91-91d8-1fe194335066,11241,50742-190,50742-190,CYPROHEPTADINE HYDROCHLORIDE,Ingenus Pharmaceuticals LLC,2026-12-09,50742-190,50742-190,50742190,50742190,True,True,EXACT_MATCH
+  L342: 258,bb64eca4-799d-4711-e053-2995a90af403,68564,65923-035,65923-035,Gelmicin Hydrocortisone with Aloe,United Exchange Corp.,2026-12-07,65923-035,65923-035,65923035,65923035,True,True,EXACT_MATCH
+
+FILE: reports\quality\tables\final_open_findings.csv
+  L14: NP-001,NPPES,Provider NPI and primary-key integrity,PASS,"112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique.",Provider identity checks passed.,Retain NPI and primary-key validation evidence.
+  L15: NP-002,NPPES,Taxonomy relationship integrity,PASS,"187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0.",Tested pr
+  L16: NP-003,NPPES,Primary taxonomy flag consistency,PASS,"The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0. The remai
+
+FILE: reports\quality\tables\final_phase_status.csv
+  L7: NPPES Data Quality,PASS,13/13 NPPES controls PASS; primary taxonomy source resolution completed.
+  L9: Cross-Dataset Reconciliation,REVIEW,9 PASS / 3 REVIEW / 0 FAIL. The NPPES primary taxonomy consistency review is resolved. Three DailyMed-related review items remain. Aggregate counts overlap with source-specific findings.
+
+FILE: reports\quality\tables\foreign_key_integrity.csv
+  L8: nppes_provider_taxonomies_npi_fkey,nppes_provider_taxonomies,npi,nppes_providers,npi,187237,0,0,PASS
+
+FILE: reports\quality\tables\nppes_primary_taxonomy_resolution_summary_20261215.csv
+  L2: Previously mismatched provider records,402,RESOLVED
+  L4: Remaining NPIs with primary outside pharmacy subset,2303,SOURCE VERIFIED
+  L5: Remaining NPIs with exactly one Y across 15 slots,2303,PASS
+
+FILE: reports\quality\tables\nppes_primary_taxonomy_source_validation_20261215.csv
+  L23: 1740284298,333600000X,False,4,1,1,332B00000X,0,1,False,N,0,0,Y|N|N|N,VALID_NONPHARMACY_PRIMARY
+  L50: 1124025770,333600000X,False,2,1,1,332B00000X,0,1,False,N,0,0,Y|N,VALID_NONPHARMACY_PRIMARY
+  L63: 1376540294,333600000X,False,3,1,1,332B00000X,0,1,False,N,0,0,Y|N|N,VALID_NONPHARMACY_PRIMARY
+  L224: 1740268614,333600000X,False,7,1,1,332BX2000X,0,1,False,N,0,0,N|N|N|N|Y|N|N,VALID_NONPHARMACY_PRIMARY
+  L276: 1679532303,333600000X,False,14,1,1,261QF0400X,0,1,False,N,0,0,N|N|N|N|N|N|N|N|N|N|Y|N|N|N,VALID_NONPHARMACY_PRIMARY
+  L279: 1366402364,3336C0003X,False,3,1,1,183500000X,0,1,False,N,0,0,Y|N|N,VALID_NONPHARMACY_PRIMARY
+
+FILE: reports\quality\tables\null_column_analysis.csv
+  L27: nppes_provider_taxonomies,taxonomy_id,bigint,NO,187237,0,0.0,COMPLETE
+  L28: nppes_provider_taxonomies,npi,character varying,NO,187237,0,0.0,COMPLETE
+  L29: nppes_provider_taxonomies,taxonomy_code,character varying,NO,187237,0,0.0,COMPLETE
+  L30: nppes_provider_taxonomies,is_primary_taxonomy,boolean,NO,187237,0,0.0,COMPLETE
+  L31: nppes_provider_taxonomies,created_at,timestamp with time zone,NO,187237,0,0.0,COMPLETE
+  L32: nppes_providers,provider_id,bigint,NO,112753,0,0.0,COMPLETE
+
+FILE: reports\quality\tables\null_table_summary.csv
+  L6: nppes_provider_taxonomies,187237,5,0,POPULATED
+  L7: nppes_providers,112753,22,778289,POPULATED
+
+FILE: reports\quality\tables\primary_key_integrity.csv
+  L6: nppes_provider_taxonomies,taxonomy_id,187237,0,0,PASS
+  L7: nppes_providers,provider_id,112753,0,0,PASS
+
+FILE: reports\quality\tables\quality_completeness_details.csv
+  L16: nppes_providers,provider_id,112753,0,100.0
+  L17: nppes_providers,npi,112753,0,100.0
+  L18: nppes_providers,entity_type,112753,0,100.0
+  L19: nppes_provider_taxonomies,taxonomy_id,187237,0,100.0
+  L20: nppes_provider_taxonomies,npi,187237,0,100.0
+
+FILE: reports\quality\tables\quality_consistency_details.csv
+  L8: nppes_provider_taxonomies,nppes_providers,187237,0,PASS,nppes_provider_taxonomies -> nppes_providers
+
+FILE: reports\quality\tables\quality_foreign_key_details.csv
+  L8: nppes_provider_taxonomies,nppes_providers,187237,0,PASS
+
+FILE: reports\quality\tables\quality_uniqueness_details.csv
+  L5: nppes_provider_taxonomies,taxonomy_id,187237,0,PASS
+  L6: nppes_providers,provider_id,112753,0,PASS
+
+FILE: reports\quality\tables\quality_validity_details.csv
+  L32: 31,1740283811,True,True,PASS
+  L40: 39,1740283654,True,True,PASS
+  L56: 55,1437152402,True,True,PASS
+  L66: 65,1053314021,True,True,PASS
+  L67: 66,1124021993,True,True,PASS
+  L143: 142,1124021456,True,True,PASS
+
+FILE: reports\quality\tables\remaining_phase_status.csv
+  L4: NPPES Data Quality,PASS,"13/13 NPPES controls PASS. The 402 primary flag mismatches were resolved. The remaining 2,303 zero-primary pharmacy subset cases were source-verified: each has exactly one primary Y outside the pharmacy taxonomy list. No orph
+  L5: Cross-Dataset Reconciliation,REVIEW,9 PASS / 3 REVIEW / 0 FAIL. The NPPES primary taxonomy consistency review is resolved. Three DailyMed-related review items remain. Aggregate counts overlap with source-specific findings.
+  L8: Quality Reports & Dashboard,COMPLETE,"Updated master findings, NPPES source resolution evidence, CSV reports, Markdown assessments and HTML dashboard generated and read-back verified."
+
+FILE: reports\quality\tables\remaining_work_register.csv
+  L10: NPPES,Internal NPI validation,PASS_INTERNAL,"112,753 valid; 0 invalid",Internal controls passed; raw-source reconciliation remains.
+  L11: NPPES,Raw-source reconciliation,NOT_DONE,Not yet compared field-by-field to source archive,Compare NPI and selected source attributes/taxonomies with November source.
+  L13: Cross-Dataset,NPPES / FDA direct relationship,DOCUMENTED,No direct relationship established,Document as unavailable; do not invent a join.
+
+FILE: reports\quality\tables\soda_contract_execution.csv
+  L7: nppes_providers,PASS,0
+  L8: nppes_provider_taxonomies,PASS,0
+
+FILE: reports\quality\tables\soda_final_execution_20261215_192301.csv
+  L5: nppes_provider_taxonomies.yml,PASS,0,,
+  L6: nppes_providers.yml,PASS,0,,
+
+FILE: reports\quality\tables\soda_final_execution_20261215_192301.txt
+  L231: CONTRACT: nppes_provider_taxonomies.yml
+  L239: Verifying contract ğŸ“œ E:\Projects\pharmacy-management-system\config\soda\generated\20261214_211820\contracts\nppes_provider_taxonomies.yml ğŸ¤�
+  L251: ### Contract results for pharmacyos/pharmacyos/public/nppes_provider_taxonomies
+  L297: CONTRACT: nppes_providers.yml
+  L305: Verifying contract ğŸ“œ E:\Projects\pharmacy-management-system\config\soda\generated\20261214_211820\contracts\nppes_providers.yml ğŸ¤�
+  L317: ### Contract results for pharmacyos/pharmacyos/public/nppes_providers
+
+FILE: reports\quality\tables\source_file_inventory_20261214_210731.csv
+  L3: NPPES,data\raw\nppes\NPPES_Data_Dissemination_November_2026_V2.zip,1078.11
+
+FILE: reports\quality\_backups\20261215_144522_628735\FINAL_DATA_QUALITY_ASSESSMENT.md
+  L32: | NPPES Data Quality | PASS_INTERNAL | NPI checks, taxonomy presence and relational checks passed. |
+  L33: | Cross-Dataset Reconciliation | PARTIAL | Validated relationships checked; no direct NPPES-FDA link established. |
+  L49: | nppes_providers | PASS | 0 |
+  L50: | nppes_provider_taxonomies | PASS | 0 |
+  L64: | NPPES | 112,753 unique and valid NPI records | PASS_INTERNAL | Internal identifier validation; not a licensure check. |
+  L65: | Cross-Dataset | No direct NPPES-FDA product relationship established | INFO | Do not infer unsupported provider-product relations. |
+
+FILE: reports\quality\_backups\20261215_144522_628735\REMAINING_WORK_ASSESSMENT.md
+  L23: | NPPES Data Quality | PASS_INTERNAL / SOURCE REVIEW PENDING |
+  L41: | NPPES | Internal NPI validation | PASS_INTERNAL | 112,753 valid; 0 invalid | Internal controls passed; raw-source reconciliation remains. |
+  L42: | NPPES | Raw-source reconciliation | NOT_DONE | Not yet compared field-by-field to source archive | Compare NPI and selected source attributes/taxonomies with November source. |
+  L44: | Cross-Dataset | NPPES / FDA direct relationship | DOCUMENTED | No direct relationship established | Document as unavailable; do not invent a join. |
+  L62: review, package/product NDC mapping, and NPPES raw-source comparison.
+  L64: NPPES-to-FDA direct linkage is not established and must not be fabricated.
+
+FILE: reports\quality\_backups\ADVANCED_DQ_FINAL_20261215_191414_953629\FINAL_DATA_QUALITY_ASSESSMENT.md
+  L15: NPPES data quality is now **PASS**. The 402 primary taxonomy flag inconsistencies were corrected through an ETL transformation fix and controlled NPPES reload.
+  L17: The 2,303 remaining records without a primary taxonomy inside the pharmacy-only taxonomy subset were verified against all 15 source taxonomy slots. Each has exactly one primary `Y`, but that primary taxonomy is outside the pharmacy taxonomy list. Thi
+  L53: | nppes_provider_taxonomies | nppes_providers | 187237 | 0 | PASS |
+  L87: | NP-001 | NPPES | Provider NPI and primary-key integrity | PASS | 112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique. | Retain NPI and primary-key validation evidence. |
+  L88: | NP-002 | NPPES | Taxonomy relationship integrity | PASS | 187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0. |
+  L89: | NP-003 | NPPES | Primary taxonomy flag consistency | PASS | The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0.
+
+FILE: reports\quality\_backups\ADVANCED_DQ_FINAL_20261215_191414_953629\final_open_findings.csv
+  L14: NP-001,NPPES,Provider NPI and primary-key integrity,PASS,"112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique.",Provider identity checks passed.,Retain NPI and primary-key validation evidence.
+  L15: NP-002,NPPES,Taxonomy relationship integrity,PASS,"187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0.",Tested pr
+  L16: NP-003,NPPES,Primary taxonomy flag consistency,PASS,"The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0. The remai
+
+FILE: reports\quality\_backups\ADVANCED_DQ_FINAL_20261215_191414_953629\REMAINING_WORK_ASSESSMENT.md
+  L9: - NPPES ETL duplicate taxonomy handling corrected.
+  L10: - NPPES reloaded through 198 controlled batches.
+  L11: - 402/402 primary flag mismatches resolved.
+  L12: - 2,303 no-primary-in-pharmacy-subset records validated as legitimate non-pharmacy primary cases using all 15 source slots.
+  L13: - NPPES final controls: 13/13 PASS.
+  L31: ### NPPES
+
+FILE: reports\quality\_backups\DM003_DM007_FINAL_UPDATE_20261215_190106_820018\FINAL_DATA_QUALITY_ASSESSMENT.md
+  L15: NPPES data quality is now **PASS**. The 402 primary taxonomy flag inconsistencies were corrected through an ETL transformation fix and controlled NPPES reload.
+  L17: The 2,303 remaining records without a primary taxonomy inside the pharmacy-only taxonomy subset were verified against all 15 source taxonomy slots. Each has exactly one primary `Y`, but that primary taxonomy is outside the pharmacy taxonomy list. Thi
+  L53: | nppes_provider_taxonomies | nppes_providers | 187237 | 0 | PASS |
+  L87: | NP-001 | NPPES | Provider NPI and primary-key integrity | PASS | 112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique. | Retain NPI and primary-key validation evidence. |
+  L88: | NP-002 | NPPES | Taxonomy relationship integrity | PASS | 187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0. |
+  L89: | NP-003 | NPPES | Primary taxonomy flag consistency | PASS | The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0.
+
+FILE: reports\quality\_backups\DM003_DM007_FINAL_UPDATE_20261215_190106_820018\final_open_findings.csv
+  L14: NP-001,NPPES,Provider NPI and primary-key integrity,PASS,"112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique.",Provider identity checks passed.,Retain NPI and primary-key validation evidence.
+  L15: NP-002,NPPES,Taxonomy relationship integrity,PASS,"187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0.",Tested pr
+  L16: NP-003,NPPES,Primary taxonomy flag consistency,PASS,"The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0. The remai
+
+FILE: reports\quality\_backups\DM003_DM007_FINAL_UPDATE_20261215_190106_820018\REMAINING_WORK_ASSESSMENT.md
+  L9: - NPPES ETL duplicate taxonomy handling corrected.
+  L10: - NPPES reloaded through 198 controlled batches.
+  L11: - 402/402 primary flag mismatches resolved.
+  L12: - 2,303 no-primary-in-pharmacy-subset records validated as legitimate non-pharmacy primary cases using all 15 source slots.
+  L13: - NPPES final controls: 13/13 PASS.
+  L31: ### NPPES
+
+FILE: reports\quality\_backups\FINAL_METRICS_20261215_193058_060608\FINAL_DATA_QUALITY_ASSESSMENT.md
+  L15: NPPES data quality is now **PASS**. The 402 primary taxonomy flag inconsistencies were corrected through an ETL transformation fix and controlled NPPES reload.
+  L17: The 2,303 remaining records without a primary taxonomy inside the pharmacy-only taxonomy subset were verified against all 15 source taxonomy slots. Each has exactly one primary `Y`, but that primary taxonomy is outside the pharmacy taxonomy list. Thi
+  L53: | nppes_provider_taxonomies | nppes_providers | 187237 | 0 | PASS |
+  L87: | NP-001 | NPPES | Provider NPI and primary-key integrity | PASS | 112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique. | Retain NPI and primary-key validation evidence. |
+  L88: | NP-002 | NPPES | Taxonomy relationship integrity | PASS | 187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0. |
+  L89: | NP-003 | NPPES | Primary taxonomy flag consistency | PASS | The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0.
+
+FILE: reports\quality\_backups\FINAL_METRICS_20261215_193058_060608\final_phase_status.csv
+  L4: NPPES Data Quality,PASS,"13/13 NPPES controls PASS. The 402 primary flag mismatches were resolved. The remaining 2,303 zero-primary pharmacy subset cases were source-verified: each has exactly one primary Y outside the pharmacy taxonomy list. No orph
+  L5: Cross-Dataset Reconciliation,REVIEW,9 PASS / 3 REVIEW / 0 FAIL. The NPPES primary taxonomy consistency review is resolved. Three DailyMed-related review items remain. Aggregate counts overlap with source-specific findings.
+  L8: Quality Reports & Dashboard,COMPLETE,"Updated master findings, NPPES source resolution evidence, CSV reports, Markdown assessments and HTML dashboard generated and read-back verified."
+
+FILE: reports\quality\_backups\FINAL_RELEASE_20261215_194921_918988\001_FINAL_DATA_QUALITY_ASSESSMENT.md
+  L15: NPPES data quality is now **PASS**. The 402 primary taxonomy flag inconsistencies were corrected through an ETL transformation fix and controlled NPPES reload.
+  L17: The 2,303 remaining records without a primary taxonomy inside the pharmacy-only taxonomy subset were verified against all 15 source taxonomy slots. Each has exactly one primary `Y`, but that primary taxonomy is outside the pharmacy taxonomy list. Thi
+  L53: | nppes_provider_taxonomies | nppes_providers | 187237 | 0 | PASS |
+  L87: | NP-001 | NPPES | Provider NPI and primary-key integrity | PASS | 112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique. | Retain NPI and primary-key validation evidence. |
+  L88: | NP-002 | NPPES | Taxonomy relationship integrity | PASS | 187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0. |
+  L89: | NP-003 | NPPES | Primary taxonomy flag consistency | PASS | The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0.
+
+FILE: reports\quality\_backups\FINAL_RELEASE_20261215_194921_918988\002_REMAINING_WORK_ASSESSMENT.md
+  L9: - NPPES ETL duplicate taxonomy handling corrected.
+  L10: - NPPES reloaded through 198 controlled batches.
+  L11: - 402/402 primary flag mismatches resolved.
+  L12: - 2,303 no-primary-in-pharmacy-subset records validated as legitimate non-pharmacy primary cases using all 15 source slots.
+  L13: - NPPES final controls: 13/13 PASS.
+  L31: ### NPPES
+
+FILE: reports\quality\_backups\FINAL_RELEASE_20261215_194921_918988\003_final_phase_status.csv
+  L4: NPPES Data Quality,PASS,13/13 NPPES controls PASS; primary taxonomy source resolution completed.
+  L5: Cross-Dataset Reconciliation,REVIEW,9 PASS / 3 REVIEW / 0 FAIL. The NPPES primary taxonomy consistency review is resolved. Three DailyMed-related review items remain. Aggregate counts overlap with source-specific findings.
+
+FILE: reports\quality\_backups\NPPES_DB_BEFORE_FIX_20261215_153333_228868\backup_manifest.json
+  L4: "nppes_providers": {
+  L30: "backup_file": "E:\\Projects\\pharmacy-management-system\\reports\\quality\\_backups\\NPPES_DB_BEFORE_FIX_20261215_153333_228868\\nppes_providers_before_fix.csv",
+  L36: "nppes_provider_taxonomies": {
+  L45: "backup_file": "E:\\Projects\\pharmacy-management-system\\reports\\quality\\_backups\\NPPES_DB_BEFORE_FIX_20261215_153333_228868\\nppes_provider_taxonomies_before_fix.csv",
+
+FILE: reports\quality\_backups\NPPES_DOCUMENTATION_SAFE_20261215_161549_366628\README.md
+  L14: - **CMS NPPES** — Healthcare provider and organization registry information
+  L136: #### CMS — NPPES NPI Registry
+  L142: The project uses NPPES data to explore healthcare organizations and provider records associated with pharmacy-related taxonomy classifications.
+  L187: PharmacyOS implements separate Extract, Transform, and Load pipelines for FDA, DailyMed, and NPPES.
+  L205: | NPPES | Implemented | Implemented | Implemented |
+  L210: - NPPES CSV datasets are processed using chunk-based extraction.
+
+FILE: reports\quality\_backups\NPPES_DOCUMENTATION_SAFE_20261215_161549_366628\transform.py
+  L3: NPPES ETL - Transform Module
+  L5: Streams the CMS NPPES archive and selects pharmacy organizations.
+  L18: logger = setup_logger("nppes_transformer")
+  L22: PHARMACY_TAXONOMY_CODES = {
+  L65: """Find the main NPPES provider CSV."""
+  L76: raise FileNotFoundError("NPPES provider CSV not found.")
+
+FILE: reports\quality\_backups\NPPES_ETL_DOCUMENTATION_20261215_161313_091134\README.md
+  L14: - **CMS NPPES** — Healthcare provider and organization registry information
+  L136: #### CMS — NPPES NPI Registry
+  L142: The project uses NPPES data to explore healthcare organizations and provider records associated with pharmacy-related taxonomy classifications.
+  L187: PharmacyOS implements separate Extract, Transform, and Load pipelines for FDA, DailyMed, and NPPES.
+  L205: | NPPES | Implemented | Implemented | Implemented |
+  L210: - NPPES CSV datasets are processed using chunk-based extraction.
+
+FILE: reports\quality\_backups\NPPES_ETL_DOCUMENTATION_20261215_161313_091134\transform.py
+  L3: NPPES ETL - Transform Module
+  L5: Streams the CMS NPPES archive and selects pharmacy organizations.
+  L18: logger = setup_logger("nppes_transformer")
+  L22: PHARMACY_TAXONOMY_CODES = {
+  L65: """Find the main NPPES provider CSV."""
+  L76: raise FileNotFoundError("NPPES provider CSV not found.")
+
+FILE: reports\quality\_backups\NPPES_ETL_FIX_20261215_151806_730320\transform.py
+  L3: NPPES ETL - Transform Module
+  L5: Streams the CMS NPPES archive and selects pharmacy organizations.
+  L18: logger = setup_logger("nppes_transformer")
+  L22: PHARMACY_TAXONOMY_CODES = {
+  L65: """Find the main NPPES provider CSV."""
+  L76: raise FileNotFoundError("NPPES provider CSV not found.")
+
+FILE: reports\quality\_backups\NPPES_FINAL_RECONCILIATION_20261215_161046_735136\FINAL_DATA_QUALITY_ASSESSMENT.md
+  L13: Cross-dataset reconciliation is reported separately as **8 PASS / 4 REVIEW / 0 FAIL**. These checks overlap with FDA, DailyMed and NPPES findings and are not added to the master finding totals.
+  L50: | nppes_provider_taxonomies | nppes_providers | 187237 | 0 | PASS |
+  L89: | NP-001 | NPPES | Provider NPI and primary-key integrity | PASS | 112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique. | Retain NPI and primary-key validation evidence. |
+  L90: | NP-002 | NPPES | Taxonomy relationship integrity | PASS | 187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0. |
+  L91: | NP-003 | NPPES | Primary taxonomy flag consistency | REVIEW | 2,705 NPIs have no TRUE primary flag in taxonomy records. Among them, 402 provider records say TRUE while matching taxonomy records say FALSE; 2,303 provider records say FALSE. | Inspect
+  L99: | NPPES Data Quality | REVIEW | 12 PASS / 1 REVIEW / 0 FAIL. 112,753 provider records and 187,237 taxonomy records checked; primary taxonomy flag mapping remains under review. |
+
+FILE: reports\quality\_backups\NPPES_FINAL_RECONCILIATION_20261215_161046_735136\REMAINING_WORK_ASSESSMENT.md
+  L10: - FDA, DailyMed, NPPES and Cross-Dataset evidence consolidated.
+  L28: ### NPPES
+  L29: - Verify the source-to-target mapping of the primary taxonomy flag.
+  L30: - Resolve the 402 provider/taxonomy flag mismatches or document the source behavior.
+
+FILE: reports\quality\_backups\NPPES_FINAL_RECONCILIATION_20261215_161046_735136\tables\final_open_findings.csv
+  L14: NP-001,NPPES,Provider NPI and primary-key integrity,PASS,"112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique.",Provider identity checks passed.,Retain NPI and primary-key validation evidence.
+  L15: NP-002,NPPES,Taxonomy relationship integrity,PASS,"187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0.",Tested pr
+  L16: NP-003,NPPES,Primary taxonomy flag consistency,REVIEW,"2,705 NPIs have no TRUE primary flag in taxonomy records. Among them, 402 provider records say TRUE while matching taxonomy records say FALSE; 2,303 provider records say FALSE.",The source-to-tar
+
+FILE: reports\quality\_backups\NPPES_FINAL_RECONCILIATION_20261215_161046_735136\tables\final_phase_status.csv
+  L4: NPPES Data Quality,REVIEW,"12 PASS / 1 REVIEW / 0 FAIL. 112,753 provider records and 187,237 taxonomy records checked; primary taxonomy flag mapping remains under review."
+
+FILE: reports\quality\_backups\NPPES_FINAL_RECONCILIATION_20261215_161046_735136\tables\remaining_phase_status.csv
+  L4: NPPES Data Quality,REVIEW,"12 PASS / 1 REVIEW / 0 FAIL. 112,753 provider records and 187,237 taxonomy records checked; primary taxonomy flag mapping remains under review."
+
+FILE: reports\quality\_backups\20261215_144522_628735\tables\final_open_findings.csv
+  L10: NPPES,"112,753 unique and valid NPI records",PASS_INTERNAL,Internal identifier validation; not a licensure check.
+  L11: Cross-Dataset,No direct NPPES-FDA product relationship established,INFO,Do not infer unsupported provider-product relations.
+
+FILE: reports\quality\_backups\20261215_144522_628735\tables\final_phase_status.csv
+  L4: NPPES Data Quality,PASS_INTERNAL,"NPI checks, taxonomy presence and relational checks passed."
+  L5: Cross-Dataset Reconciliation,PARTIAL,Validated relationships checked; no direct NPPES-FDA link established.
+
+FILE: reports\quality\_backups\20261215_144522_628735\tables\remaining_phase_status.csv
+  L4: NPPES Data Quality,PASS_INTERNAL / SOURCE REVIEW PENDING
+
+FILE: reports\powerbi\Advanced_Data_Quality\Data\Completeness_Details.csv
+  L16: nppes_providers,provider_id,112753,0,100.0
+  L17: nppes_providers,npi,112753,0,100.0
+  L18: nppes_providers,entity_type,112753,0,100.0
+  L19: nppes_provider_taxonomies,taxonomy_id,187237,0,100.0
+  L20: nppes_provider_taxonomies,npi,187237,0,100.0
+
+FILE: reports\powerbi\Advanced_Data_Quality\Data\Consistency_Details.csv
+  L8: nppes_provider_taxonomies,nppes_providers,187237,0,PASS,nppes_provider_taxonomies -> nppes_providers
+
+FILE: reports\powerbi\Advanced_Data_Quality\Data\Findings.csv
+  L14: NP-001,NPPES,Provider NPI and primary-key integrity,PASS,"112,753/112,753 provider NPIs valid and unique; 112,753/112,753 provider IDs unique.",Provider identity checks passed.,Retain NPI and primary-key validation evidence.
+  L15: NP-002,NPPES,Taxonomy relationship integrity,PASS,"187,237 taxonomy records; invalid NPI=0; duplicate taxonomy pairs=0; orphan taxonomy records=0; providers without taxonomy=0; provider taxonomy code mismatches=0; invalid taxonomy codes=0.",Tested pr
+  L16: NP-003,NPPES,Primary taxonomy flag consistency,PASS,"The 402 provider/taxonomy flag mismatches were resolved by deduplicating repeated pharmacy taxonomy slots and preserving TRUE when any occurrence has a Y switch. Post-reload mismatches=0. The remai
+
+FILE: reports\powerbi\Advanced_Data_Quality\Data\Phase_Status.csv
+  L7: NPPES Data Quality,PASS,13/13 NPPES controls PASS; primary taxonomy source resolution completed.
+  L9: Cross-Dataset Reconciliation,REVIEW,9 PASS / 3 REVIEW / 0 FAIL. The NPPES primary taxonomy consistency review is resolved. Three DailyMed-related review items remain. Aggregate counts overlap with source-specific findings.
+
+FILE: reports\powerbi\Advanced_Data_Quality\Data\Soda_Contracts.csv
+  L5: nppes_provider_taxonomies.yml,PASS,0,,
+  L6: nppes_providers.yml,PASS,0,,
+
+FILE: reports\powerbi\Advanced_Data_Quality\Data\Uniqueness_Details.csv
+  L5: nppes_provider_taxonomies,taxonomy_id,187237,0,PASS
+  L6: nppes_providers,provider_id,112753,0,PASS
+
+FILE: reports\powerbi\Advanced_Data_Quality\Data\Validity_Details.csv
+  L32: 31,1740283811,True,True,PASS
+  L40: 39,1740283654,True,True,PASS
+  L56: 55,1437152402,True,True,PASS
+  L66: 65,1053314021,True,True,PASS
+  L67: 66,1124021993,True,True,PASS
+  L143: 142,1124021456,True,True,PASS
+
+===============================================================================================
+6. FINAL NPPES INTEGRATION CONTROL SUMMARY
+===============================================================================================
+PASS — Provider NPI uniqueness
+PASS — No invalid stored NPIs
+PASS — No duplicate NPI-taxonomy pairs
+PASS — All provider primary codes in pharmacy scope
+PASS — All taxonomy rows in pharmacy scope
+PASS — Every provider has corresponding taxonomy rows
+PASS — Provider primary flags match linked taxonomy rows
+
+Controls passed: 7 / 7
+Evidence files found: 72
+Database transaction: READ ONLY
+ETL executed: NO
+Database modified: NO
+Source code modified: NO

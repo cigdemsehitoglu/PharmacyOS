@@ -1,0 +1,23 @@
+{
+  "expectations": [
+    {
+      "id": "6d8924fc-f157-4402-ae50-2004cbcfc20e",
+      "kwargs": {
+        "column": "check_status",
+        "value_set": [
+          "PASS",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "53962c9a-afc1-4d64-b7c6-c48383dcee6a",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "pharmacyos_source_quality_v1_suite",
+  "notes": null
+}

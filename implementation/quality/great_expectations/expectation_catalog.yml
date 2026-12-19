@@ -1,0 +1,49 @@
+catalog_version: 1
+status: DESIGN_ONLY
+owner: great_expectations
+
+ownership_boundaries:
+  soda: Source-level contracts and source monitoring.
+  dbt: Transformed-model keys, not-null rules, relationships, and SQL model invariants.
+  great_expectations: Batch-level volume drift, distribution monitoring, and cross-source analytical acceptance criteria.
+  pytest: Python transformation and matching logic.
+
+checks:
+  - check_id: GX-BATCH-001
+    suite_name: pharmacyos_batch_volume_monitoring
+    asset: intermediate.int_rxnorm_package_match
+    grain: one row per crosswalk_id
+    purpose: Detect unexpected batch-volume drift between approved runs.
+    expectation_family: table_row_count_between
+    lower_bound: null
+    upper_bound: null
+    threshold_status: PENDING_APPROVED_BASELINE
+    execution_status: NOT_IMPLEMENTED
+
+  - check_id: GX-BATCH-002
+    suite_name: pharmacyos_cross_source_coverage_monitoring
+    asset: intermediate.int_dailymed_label_product
+    grain: one row per label_product_id
+    purpose: Monitor the proportion of source relationships with comparable NDC and SPL identifier evidence.
+    expectation_family: column_proportion_or_metric_range
+    lower_bound: null
+    upper_bound: null
+    threshold_status: PENDING_EVIDENCE_POLICY
+    execution_status: NOT_IMPLEMENTED
+
+  - check_id: GX-BATCH-003
+    suite_name: pharmacyos_rxclass_sample_scope_monitoring
+    asset: intermediate.int_rxclass_membership
+    grain: one row per membership_id
+    purpose: Confirm reports retain the sample-scope designation and do not present the sample as complete RxCUI coverage.
+    expectation_family: batch_metadata_and_distribution
+    lower_bound: null
+    upper_bound: null
+    threshold_status: PENDING_APPROVED_POLICY
+    execution_status: NOT_IMPLEMENTED
+
+notes:
+  - No numeric thresholds are invented in this catalog.
+  - The RxClass source is currently a stratified sample; this check does not imply complete source coverage.
+  - DailyMed exact NDC relationships and document/SPL identifier corroboration are separate evidence dimensions.
+  - Activate checks only after suite design, batch definitions, validation definitions, checkpoints, and result retention are reviewed.

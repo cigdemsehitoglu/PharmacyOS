@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "302045c5-6f7e-4d5f-8ef6-9db263acae6a",
+      "name": "gx_source_quality_results_dailymed"
+    },
+    "batch_definition": {
+      "id": "cced2f79-d2fe-45d4-a0da-24a9512c806e",
+      "name": "dailymed_whole_dataframe"
+    },
+    "datasource": {
+      "id": "20435ed9-8160-4eb3-b67a-cba1f7cf370e",
+      "name": "pharmacyos_gx_source_results_pandas"
+    }
+  },
+  "id": "22711613-f066-494e-ad5e-bf32c4c3f8cb",
+  "name": "pharmacyos_dailymed_source_result_v1_validation",
+  "suite": {
+    "id": "9bd8814f-af86-470d-ad10-6fe05ff41664",
+    "name": "pharmacyos_dailymed_source_result_v1_suite"
+  }
+}

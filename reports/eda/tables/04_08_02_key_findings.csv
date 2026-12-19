@@ -1,0 +1,8 @@
+finding_area,finding
+Route data coverage,"113,817 of 136,485 products have a recorded route (83.39%)."
+Missing route data,"22,668 products have no recorded route (16.61%)."
+Route diversity,The dataset contains 194 distinct recorded route categories.
+Route concentration,The top five routes represent 89.44% of products with recorded route information.
+Product type,"BULK INGREDIENT has the highest number of missing route records: 15,186."
+Dosage form,"POWDER has the highest number of missing route records: 14,640."
+Manufacturer,Aurobindo Pharma Limited has the highest missing route count among manufacturers with at least 30 products: 641.

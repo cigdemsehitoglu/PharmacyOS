@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "id": "e59dab5d-180b-47c2-acbb-c7c3c103d9d4",
+  "name": "pharmacyos_nppes_source_result_v1_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "2c54b432-1f25-4b48-819f-07bd5feec3d6",
+      "name": "pharmacyos_nppes_source_result_v1_validation"
+    }
+  ]
+}

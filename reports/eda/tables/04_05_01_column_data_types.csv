@@ -1,0 +1,14 @@
+column_name,pandas_data_type,missing_values,distinct_values
+product_id,int64,0,136485
+ndc,str,0,136485
+product_name,str,0,49809
+brand_name,str,20752,44009
+generic_name,str,3,24602
+dosage_form,str,0,142
+product_type,str,0,11
+route,str,22668,194
+manufacturer,str,0,9902
+marketing_category,str,0,16
+is_active,bool,0,1
+route_raw,str,22668,194
+route_clean,string,22668,194

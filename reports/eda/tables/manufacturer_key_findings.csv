@@ -1,0 +1,8 @@
+analysis_area,metric,result,unit
+Manufacturer Coverage,Products with manufacturer information,136485,products
+Manufacturer Coverage,Distinct manufacturers,9902,manufacturers
+Portfolio Concentration,Largest manufacturer portfolio,4403,products
+Portfolio Concentration,Single-product manufacturers,3841,manufacturers
+Product Diversity,Manufacturers with at least 30 products,681,manufacturers
+Supporting Records,Ingredient records,218460,records
+Supporting Records,Package records,257248,records

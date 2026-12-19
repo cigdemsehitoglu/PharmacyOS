@@ -1,0 +1,9 @@
+signoff_item,status
+provider_analysis_completed,True
+data_quality_assessment_documented,True
+analytical_conclusions_documented,True
+data_limitations_documented,True
+figure_validation_completed,True
+markdown_report_available,True
+final_quality_control_exported,True
+remaining_deliverable_issues,0

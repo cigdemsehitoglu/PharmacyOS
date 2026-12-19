@@ -1,0 +1,9 @@
+dimension,result,conclusion
+Portfolio Size,"112,753 provider records",One unique provider record per NPI.
+Taxonomy Portfolio,"187,237 associations; 12 distinct codes",Multiple taxonomy associations are common.
+Primary Taxonomy,"2,705 providers without primary designation",These records require contextual review.
+Structural Integrity,No tested structural or identifier issues,The tested database structure is consistent.
+Postal Code Quality,"112,735 US postal codes passed format validation",ZIP+4 values were normalized successfully.
+Attribute Completeness,Name and credential fields are empty,Person-level profiling is limited.
+Operational Verification,Licensure and pharmacy activity not independently verified,NPI data alone cannot establish operational status.
+Cross-Dataset Linkage,No validated provider-to-product relationship,No unsupported FDA product linkage is inferred.

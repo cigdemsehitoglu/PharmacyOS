@@ -1,0 +1,350 @@
+
+======================================================================
+FILE: src\etl\fda\extract.py
+======================================================================
+
+======================================================================
+FILE: src\etl\fda\load.py
+======================================================================
+0036:
+0037:     if isinstance(value, float) and math.isnan(value):
+0038:         return None
+0039:
+0040:     return value
+0041:
+0042:
+0043: def prepare_records(dataframe):
+0044:     """Convert a DataFrame into clean dictionaries."""
+0045:
+0046:     if dataframe is None or dataframe.empty:
+0047:         return []
+0048:
+0049:     return [
+0050:         {
+0051:             key: clean_value(value)
+0052:             for key, value in record.items()
+0053:         }
+0054:         for record in dataframe.to_dict(orient="records")
+0055:     ]
+0056:
+0057:
+0058: def batched(records, batch_size=BATCH_SIZE):
+0059:     """Yield records in batches."""
+0060:
+
+...
+0061:     for start in range(0, len(records), batch_size):
+0062:         yield records[start:start + batch_size]
+0063:
+0064:
+0065: def load_fda_data(transformed_data: dict) -> dict:
+0066:     """
+0067:     Load FDA products, ingredients and packages into PostgreSQL.
+0068:
+0069:     Expected keys:
+0070:         products, ingredients, packages, rejected
+0071:     """
+0072:
+0073:     products_records = prepare_records(transformed_data["products"])
+0074:     ingredients_records = prepare_records(transformed_data["ingredients"])
+0075:     packages_records = prepare_records(transformed_data["packages"])
+0076:     rejected_records = prepare_records(transformed_data["rejected"])
+0077:
+0078:     counts = {
+0079:         "products_loaded": 0,
+0080:         "ingredients_loaded": 0,
+0081:         "packages_loaded": 0,
+0082:         "products_skipped": 0,
+
+...
+0083:         "ingredients_skipped": 0,
+0084:         "packages_skipped": 0,
+0085:         "transform_rejected": len(rejected_records),
+0086:     }
+0087:
+0088:     product_upsert = text("""
+0089:         INSERT INTO products (
+0090:             ndc,
+
+...
+0091:             product_name,
+
+...
+0092:             brand_name,
+
+...
+0093:             generic_name,
+
+...
+0094:             dosage_form,
+0095:             manufacturer,
+0096:             product_type,
+0097:             route,
+0098:             marketing_category,
+0099:             application_number,
+0100:             spl_id,
+0101:             marketing_start_date,
+0102:             marketing_end_date,
+0103:             listing_expiration_date,
+0104:             finished
+0105:         )
+
+...
+0106:         VALUES (
+
+...
+0116:             :application_number,
+0117:             :spl_id,
+0118:             :marketing_start_date,
+0119:             :marketing_end_date,
+0120:             :listing_expiration_date,
+0121:             :finished
+0122:         )
+0123:         ON CONFLICT (ndc) DO UPDATE SET
+0124:             product_name = EXCLUDED.product_name,
+0125:             brand_name = EXCLUDED.brand_name,
+0126:             generic_name = EXCLUDED.generic_name,
+0127:             dosage_form = EXCLUDED.dosage_form,
+0128:             manufacturer = EXCLUDED.manufacturer,
+0129:             product_type = EXCLUDED.product_type,
+0130:             route = EXCLUDED.route,
+0131:             marketing_category = EXCLUDED.marketing_category,
+0132:             application_number = EXCLUDED.application_number,
+0133:             spl_id = EXCLUDED.spl_id,
+0134:             marketing_start_date = EXCLUDED.marketing_start_date,
+0135:             marketing_end_date = EXCLUDED.marketing_end_date,
+0136:             listing_expiration_date = EXCLUDED.listing_expiration_date,
+0137:             finished = EXCLUDED.finished
+0138:     """)
+0139:
+0140:     get_product_ids = text("""
+
+...
+0150:             strength
+0151:         )
+0152:         VALUES (
+0153:             :product_id,
+0154:             :ingredient_name,
+0155:             :strength
+0156:         )
+0157:         ON CONFLICT (product_id, ingredient_name, strength)
+0158:         DO NOTHING
+0159:     """)
+0160:
+0161:     package_upsert = text("""
+0162:         INSERT INTO product_packages (
+0163:             product_id,
+0164:             package_ndc,
+0165:             description,
+0166:             marketing_start_date,
+0167:             sample
+0168:         )
+0169:         VALUES (
+0170:             :product_id,
+0171:             :package_ndc,
+0172:             :description,
+0173:             :marketing_start_date,
+0174:             :sample
+
+...
+0175:         )
+0176:         ON CONFLICT (package_ndc) DO UPDATE SET
+0177:             product_id = EXCLUDED.product_id,
+0178:             description = EXCLUDED.description,
+0179:             marketing_start_date = EXCLUDED.marketing_start_date,
+0180:             sample = EXCLUDED.sample
+0181:     """)
+0182:
+0183:     with engine.begin() as connection:
+0184:
+0185:         # 1. Prepare and load products
+0186:
+0187:         product_rows = []
+0188:
+0189:         for record in products_records:
+0190:             ndc = record.get("product_ndc")
+0191:
+0192:             if not ndc:
+0193:                 counts["products_skipped"] += 1
+
+...
+0194:                 continue
+0195:
+0196:             brand_name = record.get("brand_name")
+0197:             generic_name = record.get("generic_name")
+0198:             manufacturer = record.get("labeler_name")
+0199:
+0200:             product_name = (
+0201:                 brand_name
+0202:                 or generic_name
+0203:                 or manufacturer
+0204:                 or ndc
+0205:             )
+0206:
+
+...
+0221:                 "listing_expiration_date": record.get(
+0222:                     "listing_expiration_date"
+0223:                 ),
+0224:                 "finished": record.get("finished"),
+0225:             })
+0226:
+0227:         for batch in batched(product_rows):
+0228:             connection.execute(product_upsert, batch)
+0229:             counts["products_loaded"] += len(batch)
+0230:
+0231:         # 2. Retrieve product IDs
+0232:
+0233:         all_ndcs = set()
+0234:
+0235:         for records in (
+0236:             products_records,
+0237:             ingredients_records,
+0238:             packages_records,
+0239:         ):
+0240:             for record in records:
+0241:                 ndc = record.get("product_ndc")
+0242:                 if ndc:
+0243:                     all_ndcs.add(ndc)
+0244:
+0245:         product_map = {}
+
+...
+0246:
+0247:         for ndc_batch in batched(list(all_ndcs)):
+0248:             result = connection.execute(
+0249:                 get_product_ids,
+0250:                 {"ndcs": ndc_batch},
+0251:             )
+0252:
+0253:             for row in result:
+
+...
+0254:                 product_map[row.ndc] = row.product_id
+0255:
+0256:         # 3. Prepare and load ingredients
+0257:
+0258:         ingredient_rows = []
+0259:         seen_ingredients = set()
+0260:
+0261:         for record in ingredients_records:
+0262:             ndc = record.get("product_ndc")
+
+...
+0263:             ingredient_name = record.get("ingredient_name")
+0264:             product_id = product_map.get(ndc)
+0265:
+
+...
+0266:             if not product_id or not ingredient_name:
+0267:                 counts["ingredients_skipped"] += 1
+0268:                 continue
+0269:
+0270:             strength = record.get("strength") or ""
+0271:
+
+...
+0272:             key = (product_id, ingredient_name, strength)
+0273:
+0274:             if key in seen_ingredients:
+0275:                 continue
+0276:
+0277:             seen_ingredients.add(key)
+0278:
+0279:             ingredient_rows.append({
+0280:                 "product_id": product_id,
+0281:                 "ingredient_name": ingredient_name,
+
+...
+0282:                 "strength": strength,
+0283:             })
+0284:
+0285:         for batch in batched(ingredient_rows):
+0286:             connection.execute(ingredient_upsert, batch)
+0287:             counts["ingredients_loaded"] += len(batch)
+0288:
+0289:         # 4. Prepare and load packages
+0290:
+0291:         package_rows = []
+0292:         seen_packages = set()
+0293:
+0294:         for record in packages_records:
+0295:             ndc = record.get("product_ndc")
+0296:             package_ndc = record.get("package_ndc")
+0297:             product_id = product_map.get(ndc)
+0298:
+0299:             if not product_id or not package_ndc:
+0300:                 counts["packages_skipped"] += 1
+0301:                 continue
+0302:
+0303:             if package_ndc in seen_packages:
+
+...
+0304:                 continue
+0305:
+0306:             seen_packages.add(package_ndc)
+0307:
+0308:             package_rows.append({
+0309:                 "product_id": product_id,
+0310:                 "package_ndc": package_ndc,
+0311:                 "description": record.get("description"),
+0312:                 "marketing_start_date": record.get(
+0313:                     "marketing_start_date"
+0314:                 ),
+
+...
+0315:                 "sample": record.get("sample"),
+0316:             })
+0317:
+0318:         for batch in batched(package_rows):
+0319:             connection.execute(package_upsert, batch)
+0320:             counts["packages_loaded"] += len(batch)
+0321:
+0322:     logger.info(
+0323:         "FDA load completed: products=%s, ingredients=%s, packages=%s",
+0324:         counts["products_loaded"],
+0325:         counts["ingredients_loaded"],
+0326:         counts["packages_loaded"],
+0327:     )
+0328:
+0329:     logger.info(
+0330:         "FDA skipped: products=%s, ingredients=%s, packages=%s",
+0331:         counts["products_skipped"],
+0332:         counts["ingredients_skipped"],
+0333:         counts["packages_skipped"],
+0334:     )
+0335:
+0336:     logger.info(
+
+...
+
+======================================================================
+FILE: src\etl\fda\transform.py
+======================================================================
+0052:
+0053:     if isinstance(value, str):
+0054:         return value.strip().lower() in {"true", "1", "yes"}
+0055:
+0056:     return bool(value) if value is not None else None
+0057:
+0058:
+0059: def transform_fda_records(records):
+0060:     """
+0061:     Transform raw FDA records into separate product,
+0062:     ingredient and package datasets.
+0063:
+0064:     Records without product_ndc are collected as rejected.
+0065:     """
+0066:
+0067:     products = []
+0068:     ingredients = []
+0069:     packages = []
+0070:     rejected = []
+0071:
+0072:     for record in records:
+0073:
+0074:         product_ndc = clean_text(record.get("product_ndc"))
+0075:
+0076:         if not product_ndc:
+
+...

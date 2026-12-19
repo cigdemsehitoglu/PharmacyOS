@@ -1,0 +1,7 @@
+area,limitation,handling
+Ingredient identity,Identical names do not necessarily prove identical chemical substances.,Do not infer chemical equivalence from names alone.
+Ingredient strength,Strength values are stored as text.,Do not combine different units or formats without validation.
+Missing ingredient records,Some products may have no extracted ingredient records.,Do not assume these products have no active ingredients.
+Repeated records,Repeated product-ingredient pairs may reflect source-level duplication.,Investigate before removing records.
+Clinical interpretation,Ingredient matching does not establish therapeutic equivalence.,Do not make clinical equivalence claims.
+Source coverage,The analysis reflects the available extracted FDA NDC-based records.,Do not generalize beyond the dataset scope.

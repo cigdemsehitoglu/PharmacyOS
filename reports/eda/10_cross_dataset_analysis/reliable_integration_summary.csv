@@ -1,0 +1,6 @@
+relationship,integration_key,integration_status,recommended_granularity
+Product - Ingredient,product_id,Validated relationship,Product-ingredient association
+Product - Package,product_id,Validated relationship,Product-package association
+Product - DailyMed Label,product_id and set_id,Validated through association table,Label-product association
+Provider - Taxonomy,npi,Validated relationship,Provider-taxonomy association
+Provider - FDA Product,Not established,Not validated,No integrated analysis recommended

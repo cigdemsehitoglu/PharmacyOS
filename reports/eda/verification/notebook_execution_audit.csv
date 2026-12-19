@@ -1,0 +1,12 @@
+notebook,code_cells,executed_cells,saved_outputs,executed_cells_without_output,saved_error_count,saved_errors
+00_eda_overview.ipynb,1,0,0,0,0,[]
+01_product_portfolio.ipynb,29,28,41,0,2,"[{'cell_index': 0, 'execution_count': 9, 'error_name': 'SyntaxError', 'error_value': 'invalid decimal literal (3406284512.py, line 2)'}, {'cell_index': 1, 'execution_count': 10, 'error_name': 'SyntaxError', 'error_value': 'invalid syntax (1079371239.py, line 2)'}]"
+02_active_ingredients.ipynb,25,22,71,0,0,[]
+03_dosage_forms.ipynb,24,22,60,0,1,"[{'cell_index': 1, 'execution_count': 3, 'error_name': 'SyntaxError', 'error_value': 'invalid decimal literal (350469287.py, line 9)'}]"
+04_routes.ipynb,105,100,194,0,0,[]
+05_manufacturers.ipynb,110,107,162,0,0,[]
+06_dailymed_labels.ipynb,211,208,319,0,0,[]
+07_product_packages.ipynb,172,169,241,0,0,[]
+08_strength_analysis.ipynb,114,111,140,0,0,[]
+09_nppes_providers.ipynb,247,243,394,0,0,[]
+10_cross_dataset_analysis.ipynb,213,208,295,0,1,"[{'cell_index': 63, 'execution_count': 28, 'error_name': 'KeyError', 'error_value': '""[\'relationship\'] not in index""'}]"

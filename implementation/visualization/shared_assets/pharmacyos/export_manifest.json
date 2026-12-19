@@ -1,0 +1,116 @@
+{
+  "project": "PharmacyOS — Pharmaceutical Data Engineering & Intelligence Platform",
+  "artifact": "Google Data Studio visualization pack",
+  "generated_date": "2026-12-18",
+  "database_baseline_date": "2026-12-16",
+  "quality_evidence_date": "2026-12-17",
+  "data_sources": [
+    "FDA NDC",
+    "DailyMed SPL",
+    "CMS NPPES",
+    "NLM RxNorm",
+    "NLM RxClass"
+  ],
+  "quality_status": {
+    "ADQ": "PASS_WITH_LIMITATIONS (12 PASS, 3 REVIEW, 0 FAIL)",
+    "Soda": "7/7 PASS",
+    "Great Expectations Source": "10 PASS, 1 REVIEW, 0 FAIL; 5/5 source checkpoints passed",
+    "Great Expectations PostgreSQL Batch": "3/3 PASS"
+  },
+  "live_database_connection": false,
+  "automatic_refresh": false,
+  "airflow_runtime_deployed": false,
+  "scope_notes": [
+    "Operational tables are empty in the captured baseline.",
+    "RxClass validation uses a stratified sample of 5 RxCUIs and is not full 13,362-RxCUI coverage.",
+    "This is a reporting snapshot, not clinical or dispensing software."
+  ],
+  "datasets": [
+    {
+      "file": "executive_kpis.csv",
+      "row_count": 15,
+      "columns": [
+        "metric_id",
+        "metric_name",
+        "metric_value",
+        "unit",
+        "snapshot_date"
+      ]
+    },
+    {
+      "file": "source_inventory.csv",
+      "row_count": 5,
+      "columns": [
+        "source_name",
+        "provider",
+        "domain",
+        "implementation_status",
+        "primary_tables",
+        "key_volume",
+        "scope_note",
+        "snapshot_date"
+      ]
+    },
+    {
+      "file": "table_row_counts.csv",
+      "row_count": 21,
+      "columns": [
+        "table_name",
+        "row_count",
+        "table_group",
+        "snapshot_date"
+      ]
+    },
+    {
+      "file": "data_quality_summary.csv",
+      "row_count": 4,
+      "columns": [
+        "framework",
+        "total_checks",
+        "passed_checks",
+        "review_checks",
+        "failed_checks",
+        "overall_status",
+        "checkpoint_count",
+        "passed_checkpoints",
+        "evidence_date",
+        "evidence_reference"
+      ]
+    },
+    {
+      "file": "data_quality_evidence.csv",
+      "row_count": 16,
+      "columns": [
+        "framework",
+        "evidence_item",
+        "item_type",
+        "status",
+        "evidence_date",
+        "evidence_reference",
+        "observed_note"
+      ]
+    },
+    {
+      "file": "data_quality_findings.csv",
+      "row_count": 8,
+      "columns": [
+        "finding_id",
+        "source",
+        "finding_name",
+        "observed_value",
+        "unit",
+        "status",
+        "note"
+      ]
+    },
+    {
+      "file": "data_dictionary.csv",
+      "row_count": 41,
+      "columns": [
+        "dataset",
+        "field_name",
+        "description"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+control,finding
+DAILYMED_MISSING_TITLES,GX checks SQL NULL or BTRIM(title) = empty. Soda missing configuration must be verified for blank values.
+PRODUCT_ID_NULL,GX missing product_id is not equivalent to Soda duplicate product_id.
+PACKAGE_PRODUCT_ORPHANS,Confirm Soda invalid configuration before equating it with a foreign-key orphan query.
+DAILYMED_LABEL_PRODUCT_NULL_KEYS,Compare GX SQL null predicates against all four Soda missing column checks.
+NPPES_NPI_NULL_KEYS,Confirm the exact GX relation scope and Soda NPI column coverage.
+NPPES_NPI_DUPLICATES,Confirm that Soda and GX use the same NPI uniqueness grain.
+PRODUCT_ID_DUPLICATES,Confirm both controls enforce uniqueness of product_id over the complete products relation.

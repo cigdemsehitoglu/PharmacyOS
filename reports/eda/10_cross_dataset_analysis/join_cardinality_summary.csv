@@ -1,0 +1,5 @@
+relationship,parent_records,association_records,matched_parents,one_association_parents,multiple_association_parents,max_associations_per_parent,mean_associations_per_matched_parent
+Product - Ingredient,136485,218460,133919,109983,23936,102,1.63
+Product - Package,136485,257248,136090,87207,48883,63,1.89
+Product - DailyMed Label,136485,426,424,422,2,2,1.0
+Provider - Taxonomy,112753,187237,112753,51897,60856,10,1.66

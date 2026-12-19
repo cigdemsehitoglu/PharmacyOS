@@ -1,0 +1,84 @@
+{
+  "expectations": [
+    {
+      "id": "968184e5-262a-464b-885c-e1b1311d9e47",
+      "kwargs": {
+        "min_value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "cef8e3f0-daab-43a1-a98b-52a5618253e8",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "5c8c5c2c-dcaa-4d93-9504-605e95b1e4e3",
+      "kwargs": {
+        "column": "check_name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "cf04797b-d32b-47a5-a1c5-7de2b37371d0",
+      "kwargs": {
+        "column": "observed_value"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "c15329cd-4b9a-4ec5-9e32-370e41bd3df4",
+      "kwargs": {
+        "column": "check_status",
+        "value_set": [
+          "PASS",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "930e183b-70dc-4257-a59b-5aaef1159493",
+      "kwargs": {
+        "column": "failure_status",
+        "value_set": [
+          "FAIL",
+          "REVIEW"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "23e67bd6-1f2c-43cd-bb32-c3aea0bf49c7",
+      "kwargs": {
+        "column": "source",
+        "value_set": [
+          "RXNORM"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "2d73ea31-8134-4e05-86db-92edc294f33b",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "pharmacyos_rxnorm_source_result_v1_suite",
+  "notes": null
+}

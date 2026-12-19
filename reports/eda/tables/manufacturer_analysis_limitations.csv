@@ -1,0 +1,19 @@
+limitation,description,interpretation,limitation_category,metric
+Dataset coverage,The analysis is based on product records available in the extracted FDA NDC dataset.,"Results describe the extracted dataset, not the entire global pharmaceutical market.",Data Scope,
+Manufacturer attribution,Manufacturer-level grouping depends on the manufacturer values recorded in the source product table.,"Different names may represent related entities, while similar names may represent distinct entities.",Data Scope,
+Time dimension,The analysis is a snapshot of the extracted records.,It does not independently establish historical or future manufacturer portfolio changes.,Data Scope,
+Market representation,Product record counts are used as portfolio measures.,"Record counts do not measure sales, prescriptions, market share, revenue, or production volume.",Data Scope,
+Missing manufacturer values,Products without manufacturer information cannot be assigned to a manufacturer portfolio.,,Data Quality,
+Manufacturer name variations,"Whitespace, capitalization, punctuation, and legal suffix differences may fragment manufacturer groups.",,Data Quality,
+Incomplete product attributes,"Missing product type, dosage form, route, brand name, or generic name values may affect diversity comparisons.",,Data Quality,
+Unverified entity resolution,Name similarity alone is insufficient to confirm that two manufacturer records represent the same legal entity.,,Data Quality,
+One-to-many ingredient relationships,A product may have multiple ingredient records. Direct joins can multiply product-level rows.,,Data Relationships,
+One-to-many package relationships,A product may have multiple package records. Package counts must not be interpreted as product counts.,,Data Relationships,
+Supporting record coverage,Ingredient and package record availability may differ between products and manufacturers.,,Data Relationships,
+Independent aggregation,Ingredient and package metrics should be aggregated at product level before manufacturer-level comparison.,,Data Relationships,
+"Measures the number of product records, not commercial scale.",,,Analytical Interpretation,Manufacturer product count
+"Measures distinct recorded product types, not therapeutic breadth.",,,Analytical Interpretation,Product-type diversity
+Depends on source terminology and missing dosage-form values.,,,Analytical Interpretation,Dosage-form diversity
+Depends on route-field completeness and source classification.,,,Analytical Interpretation,Route diversity
+"Counts supporting ingredient records, not unique active molecules unless explicitly deduplicated.",,,Analytical Interpretation,Ingredient record count
+"Counts package records, not units sold or inventory volume.",,,Analytical Interpretation,Package record count

@@ -1,0 +1,16 @@
+{
+    "release_timestamp_utc": "2026-12-18T13:19:35.259117+00:00",
+    "archive_filename": "pharmacyos_erd_release_20261218_131934.zip",
+    "archive_relative_path": "implementation\\visualization\\erd\\releases\\pharmacyos_erd_release_20261218_131934.zip",
+    "archive_size_bytes": 1930965,
+    "archive_sha256": "d068e2607525c7468eddf1ea33d9c77636c519f695f13247cf8593cf00ff52ab",
+    "included_file_count": 29,
+    "archive_integrity": "PASS",
+    "database": "pharmacyos",
+    "schema": "public",
+    "table_count": 21,
+    "column_count": 223,
+    "primary_key_constraints": 21,
+    "foreign_key_constraints": 20,
+    "quality_status": "PASS"
+}

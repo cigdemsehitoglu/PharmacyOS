@@ -1,0 +1,16 @@
+area,check,status,evidence,remaining_action
+FDA,NDC identity reconciliation,PASS,"136,485 / 136,485 matched",Closed for compared source snapshot.
+FDA,Package reconciliation,PASS,"257,248 / 257,248 matched",Closed for compared source snapshot.
+FDA,Ingredient reconciliation,REVIEW,158 database-only keys,Determine whether historical records or stale ETL output.
+FDA,Product field reconciliation,REVIEW,"7,553 field mismatch occurrences across 14 fields",Resolve source-version and field-mapping differences.
+DailyMed,Source label identity,PASS,303 / 303 labels found,Closed for compared source archive.
+DailyMed,Missing database titles,REVIEW,19 null/blank titles in database; 17 were source-recoverable in prior comparison,Inspect title extraction and source metadata.
+DailyMed,Labels without product links,REVIEW,6 labels,Determine whether the source label has a corresponding FDA product.
+DailyMed,Package/product NDC mapping,REVIEW,68 comparisons unresolved in prior audit,Implement a validated package-to-product mapping; do not assume prefix equality.
+NPPES,Internal NPI validation,PASS_INTERNAL,"112,753 valid; 0 invalid",Internal controls passed; raw-source reconciliation remains.
+NPPES,Raw-source reconciliation,NOT_DONE,Not yet compared field-by-field to source archive,Compare NPI and selected source attributes/taxonomies with November source.
+Cross-Dataset,FDA / DailyMed links,PARTIAL,Internal product references and NDC checks performed,Close remaining package-level identifier mapping.
+Cross-Dataset,NPPES / FDA direct relationship,DOCUMENTED,No direct relationship established,Document as unavailable; do not invent a join.
+Soda,Quality contracts,PASS,7 / 7 contract verifications passed,Keep contracts versioned and rerun after ETL changes.
+Quality Scoring,Four structural dimensions,PRELIMINARY,Calculated with defined scopes,Expand validity and completeness beyond selected critical fields.
+Reports,Markdown and HTML dashboard,PASS_BASIC,Generated,Add detailed trend charts only if historical runs are retained.

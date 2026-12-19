@@ -1,0 +1,7 @@
+metric,value,percentage
+Total providers,112753,100.0
+Total taxonomy associations,187237,
+Providers with one taxonomy association,51897,46.03
+Providers with multiple taxonomy associations,60856,53.97
+Providers without a primary taxonomy,2705,2.4
+Providers with multiple primary taxonomies,0,0.0

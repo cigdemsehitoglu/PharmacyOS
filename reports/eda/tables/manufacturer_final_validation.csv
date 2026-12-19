@@ -1,0 +1,9 @@
+validation,status,record_count
+Product extraction,True,136485
+Manufacturer portfolio,True,9902
+Product-type analysis,True,10568
+Dosage-form analysis,True,22935
+Route analysis,True,11048
+Ingredient relationship analysis,True,9902
+Package relationship analysis,True,9902
+Limitations register,True,18

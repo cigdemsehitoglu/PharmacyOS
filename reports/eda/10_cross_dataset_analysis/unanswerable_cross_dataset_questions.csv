@@ -1,0 +1,5 @@
+question,reason
+Which NPPES providers manufacture or distribute a specific FDA product?,No validated NPPES-to-FDA-product relationship exists.
+Does every DailyMed-linked product have complete ingredient extraction?,Label linkage does not guarantee complete ingredient extraction.
+Does an NPI prove that a provider currently holds an active license?,NPPES identity and taxonomy data do not independently verify current licensure.
+Does an NDC record independently prove FDA approval?,NDC listing is not equivalent to FDA approval.

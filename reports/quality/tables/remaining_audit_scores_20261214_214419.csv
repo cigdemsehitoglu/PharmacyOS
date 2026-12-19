@@ -1,0 +1,5 @@
+dimension,score_percent,tested,exceptions
+Completeness,99.998378,2158192,35
+Uniqueness,100.0,912912,0
+Validity,100.0,112753,0
+Consistency,100.0,663797,0
