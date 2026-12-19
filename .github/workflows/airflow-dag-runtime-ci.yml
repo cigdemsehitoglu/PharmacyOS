@@ -78,11 +78,13 @@ jobs:
           python -m pip install \
             "apache-airflow==${AIRFLOW_VERSION}" \
             "apache-airflow-providers-standard" \
+            "graphviz" \
             pytest \
             --constraint "${CONSTRAINT_URL}"
 
           python -m pip check
 
+          python -c "import graphviz; print('GRAPHVIZ_IMPORT: PASS')"
           airflow version
 
           python -c "from airflow.providers.standard.operators.python import PythonOperator; print('STANDARD_PYTHON_OPERATOR_IMPORT: PASS')"
