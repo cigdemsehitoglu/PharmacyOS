@@ -6,7 +6,7 @@
 
 **Portfolio Project | Pharmaceutical Data Engineering · Analytics Engineering · PostgreSQL · Data Quality · Business Intelligence**
 
-**Project Status:** Five-source integration established · Advanced Data Quality assessed as `PASS_WITH_LIMITATIONS` · dbt model builds completed · Airflow runtime deployed · Operational demonstration data loaded · Native Power BI report created and opened.
+**Project Status:** Five-source integration established · Advanced Data Quality assessed as `PASS_WITH_LIMITATIONS` · dbt parsing passed (model execution pending) · Airflow DAG structural tests: 6/6 PASS (runtime deployment and end-to-end execution pending) · Operational demonstration data loaded · Native Power BI report created and opened.
 
 ---
 
@@ -120,15 +120,13 @@ Staging and downstream transformation structures.
 
 Implemented analytical model and mart development.
 
-dbt model builds have been completed for the implemented project scope. Declared test definitions and executed test results are treated separately; the number of declared tests does not imply that every test was executed in a single run.
+dbt parsing has completed successfully. Database-connected model execution is pending. Declared test definitions and executed test results are treated separately; the number of declared tests does not imply that every test was executed in a single run.
 
 Apache Airflow Orchestration
 
-Apache Airflow runtime deployment has been completed.
+The project includes an Apache Airflow DAG and supporting workflow components. The DAG's structural test suite passes 6/6 checks. Runtime deployment and end-to-end pipeline execution remain pending.
 
-The project includes DAG runtime validation and supporting workflow components. Airflow provides workflow orchestration for the implemented data engineering and quality processes.
-
-Python remains responsible for source extraction and loading. Airflow orchestrates workflows rather than duplicating source transformation logic.
+Python is responsible for source extraction and loading. The intended architecture uses Airflow to orchestrate workflows rather than duplicate source transformation logic.
 
 ## Business Intelligence
 
