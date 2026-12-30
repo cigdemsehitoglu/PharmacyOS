@@ -3,7 +3,7 @@
 
 **Portfolio Project | Pharmaceutical Data Engineering · Analytics Engineering · PostgreSQL · Data Quality · Business Intelligence**
 
-**Project Status:** Five-Source Data Integration Established · Advanced Data Quality `PASS_WITH_LIMITATIONS` · dbt Model Builds Completed · Apache Airflow Runtime Deployed · Synthetic Operational Demonstration Data Loaded · Native Power BI Report Created, Validated and Opened
+**Project Status (verified 30 December 2026):** Five-source data integration established · Advanced Data Quality `PASS_WITH_LIMITATIONS` · dbt parsing passed; database-connected model execution pending · Airflow DAG structural tests 6/6 PASS; runtime deployment and end-to-end execution pending · Synthetic operational demonstration data loaded · Native Power BI report created, validated and opened
 
 ---
 
@@ -27,7 +27,7 @@ The implementation also includes SQL analysis, Python exploratory data analysis,
 
 The platform has progressed beyond source integration and exploratory analytics into pharmaceutical data modeling, data warehouse implementation, analytics engineering, data quality orchestration, and business intelligence.
 
-The implementation includes a structured dbt project, completed model builds within the implemented scope, a deployed Apache Airflow runtime, Great Expectations validation components, database migrations, and synthetic operational demonstration data.
+The implementation includes a structured dbt project (parsing passed; database-connected model execution pending), an Airflow DAG (structural tests 6/6 PASS; runtime deployment and end-to-end execution pending), Great Expectations validation components, database migrations, and synthetic operational demonstration data.
 
 The remaining development priorities focus on final technical verification, evidence-based documentation, performance evaluation, and portfolio release preparation.
 
@@ -62,7 +62,7 @@ The project is organized into six main workstreams.
 | 02. Database Validation | Primary keys, foreign keys, duplicates, orphan checks and business rules | Principal checks developed; NPPES reconciliation verified |
 | 03. Exploratory Data Analysis | Ten analytical modules, reports, tables and figures | Developed; systematic verification and sign-off remain |
 | 04. Advanced Data Quality | Source reconciliation, quality dimensions, Soda, scorecards and dashboards | Assessment established; release finalization in progress |
-| 05. Pharmaceutical Intelligence Engineering | Data warehouse, dbt models, advanced SQL, pharmaceutical intelligence and workflow orchestration | Implementation in progress; dbt model builds completed and Airflow runtime deployed |
+| 05. Pharmaceutical Intelligence Engineering | Data warehouse, dbt models, advanced SQL, pharmaceutical intelligence and workflow orchestration | Implementation in progress; dbt parsing passed, model execution pending, and Airflow runtime deployment pending |
 | | 06. Final Portfolio Release | Power BI PBIX, final reports, tests, documentation and repository release | **COMPLETED — Portfolio deliverables assembled, validated and published** |
 
 # 2. Project Status at a Glance
@@ -75,7 +75,7 @@ The project is organized into six main workstreams.
 | 02. Database Validation | Primary keys, foreign keys, duplicates, orphan checks and business rules | Principal checks developed; NPPES reconciliation verified |
 | 03. Exploratory Data Analysis | Ten analytical modules, reports, tables and figures | Analytical modules and deliverables developed |
 | 04. Advanced Data Quality | Source reconciliation, quality dimensions, Soda, Great Expectations, scorecards and dashboards | `PASS_WITH_LIMITATIONS`; assessment findings documented |
-| 05. Pharmaceutical Intelligence Engineering | Data warehouse design, dbt models, migrations, quality validation and Airflow orchestration | Implementation progressed; dbt builds completed and Airflow runtime deployed |
+| 05. Pharmaceutical Intelligence Engineering | Data warehouse design, dbt models, migrations, quality validation and Airflow orchestration | Implementation progressed; dbt parsing passed, model execution pending, and Airflow runtime deployment pending |
 | 06. Final Portfolio Release | Native Power BI report, technical documentation, tests and repository release | Portfolio deliverables assembled; final verification and documentation consistency remain |
 
 ## 2.1 Current Verified Position
@@ -99,8 +99,8 @@ The project has progressed through five-source integration, Advanced Data Qualit
 - The native Power BI V3 report has been created, structurally validated, opened, and visually reviewed in Power BI Desktop.
 - The Power BI report contains five report pages and 37 visual definitions.
 - The data warehouse implementation structure has been established.
-- The dbt project has progressed beyond initial parsing, and model builds have been completed within the implemented project scope.
-- Apache Airflow runtime deployment has been completed.
+- The dbt project parses successfully; database-connected model execution remains pending.
+- The Airflow DAG passes 6/6 structural tests; runtime deployment and end-to-end execution remain pending.
 - The implemented orchestration architecture includes Soda, Great Expectations, and dbt workflow components.
 - Five operational tables have been populated with synthetic demonstration data.
 
@@ -281,8 +281,8 @@ The operational database tables contain synthetic demonstration records and are 
 |---|---|---|
 | Python | Source extraction, parsing, transformation and loading | Implemented |
 | PostgreSQL | Relational data storage, integrity constraints and analytical SQL | Implemented |
-| Apache Airflow | Workflow scheduling, dependencies, retries and execution monitoring | Runtime deployed |
-| dbt Core | SQL transformations, analytical models, tests and lineage | Model builds completed within implemented scope |
+| Apache Airflow | Workflow scheduling, dependencies, retries and execution monitoring | DAG structure validated; runtime deployment pending |
+| dbt Core | SQL transformations, analytical models, tests and lineage | Project parses; database-connected model execution pending |
 | Soda Core | Source-oriented data quality validation | Implemented; 7/7 contracts PASS |
 | Great Expectations | Expectation-based source and PostgreSQL batch validation | Validation checkpoints executed |
 | PostgreSQL Migrations | Controlled and versioned database schema changes | Implementation structure established |
@@ -764,11 +764,11 @@ The five source integrations do not all use the same extraction mechanism. Archi
 
 The five public source integrations are established through their documented source-specific extraction and transformation workflows.
 
-The project also includes a data warehouse implementation structure, dbt analytical transformations, database migration components, Great Expectations validation, and Apache Airflow orchestration.
+The project also includes a data warehouse implementation structure, dbt analytical transformations, database migration components, Great Expectations validation, and an Apache Airflow DAG.
 
-dbt model builds have been completed within the implemented project scope.
+dbt parsing has passed; database-connected model execution remains pending.
 
-Apache Airflow runtime deployment has been completed. The deployed orchestration environment coordinates the implemented quality and analytics engineering components.
+The Airflow DAG passes 6/6 structural tests; runtime deployment and end-to-end pipeline execution remain pending.
 
 Source-specific limitations and the distinction between public reference data and synthetic operational demonstration data remain part of the ETL documentation.
 
@@ -1352,7 +1352,7 @@ Synthetic operational data must be clearly labeled and kept separate from public
 
 # 12. dbt Analytics Engineering
 
-**Status: MODEL BUILDS COMPLETED WITHIN THE IMPLEMENTED PROJECT SCOPE**
+**Status: DBT PARSING PASSED — DATABASE-CONNECTED MODEL EXECUTION PENDING**
 
 dbt Core provides the analytics engineering framework for transforming the integrated PostgreSQL source data into reusable staging, intermediate, core, and analytical mart models.
 
@@ -1440,11 +1440,11 @@ The declared test count and the executed test count are separate metrics. The 25
 
 ## 12.3 dbt Build Status
 
-The dbt project has progressed beyond parse-only preparation.
+The dbt project parses successfully.
 
-**Model build status: Completed within the implemented project scope.**
+**Model build status: Pending database-connected execution.**
 
-The dbt implementation supports the project's analytical transformation architecture and its downstream PostgreSQL reporting layer.
+The dbt implementation defines the project's analytical transformation architecture; execution against the configured PostgreSQL target remains pending.
 
 Build and test results should be interpreted according to the specific models, targets, and execution records included in the corresponding run evidence.
 
@@ -1468,9 +1468,9 @@ The dbt dependency graph and model documentation provide traceability across ana
 
 # 13. Apache Airflow Workflow Orchestration
 
-**Status: RUNTIME DEPLOYED**
+**Status: DAG IMPLEMENTED — RUNTIME DEPLOYMENT PENDING**
 
-Apache Airflow is deployed as the workflow orchestration layer for the PharmacyOS engineering environment.
+Apache Airflow is the selected workflow orchestration layer for the PharmacyOS engineering environment. The DAG source is implemented; runtime deployment and end-to-end execution remain pending.
 
 Its responsibilities include coordinating quality validation and dbt transformation tasks, managing dependencies, and providing workflow execution visibility.
 
@@ -1522,8 +1522,8 @@ Python remains responsible for source transformations. Airflow coordinates execu
 - DAG source implementation: Completed.
 - Static structural validation: Completed.
 - Python syntax validation: Passed.
-- Airflow runtime deployment: Completed.
-- dbt model builds: Completed within the implemented project scope.
+- Airflow DAG structural tests: 6/6 PASS; runtime deployment and end-to-end execution pending.
+- dbt parsing: Passed; database-connected model execution pending.
 - Quality validation components: Integrated into the orchestration design.
 
 Runtime deployment and model-build status are distinct from the acceptance status of every possible scheduled production workflow. Claims about individual DAG run outcomes must be based on their corresponding Airflow execution records.
@@ -1912,7 +1912,7 @@ The priority is to demonstrate reliable, measured, documented use of the selecte
 
 ## Workflow Orchestration — Apache Airflow
 
-PharmacyOS includes a deployed Apache Airflow runtime and a workflow orchestration layer designed to coordinate pharmaceutical data quality validation and dbt transformations.
+PharmacyOS includes an implemented Apache Airflow DAG designed to coordinate pharmaceutical data quality validation and dbt transformations; runtime deployment and end-to-end execution remain pending.
 
 ### Implemented DAG
 
@@ -1935,8 +1935,8 @@ The DAG defines eight tasks covering runtime preflight, Soda validation, Great E
 - DAG source implementation: Completed.
 - Static structural validation: Completed.
 - Python syntax validation: Passed.
-- Apache Airflow runtime deployment: Completed.
-- dbt model builds: Completed within the implemented scope.
+- Airflow DAG structural tests: 6/6 PASS; runtime deployment and end-to-end execution pending.
+- dbt parsing: Passed; database-connected model execution pending.
 
 The Airflow DAG Runtime CI workflow provides an automated validation path for the orchestration code.
 
@@ -2071,9 +2071,9 @@ This status does not indicate production deployment or production readiness.
 
 | Technology | Purpose | Current Status |
 |---|---|---|
-| dbt Core | Analytics engineering and SQL transformations | Implemented; model builds completed within scope |
+| dbt Core | Analytics engineering and SQL transformations | Project parses; database-connected model execution pending |
 | dbt-postgres | PostgreSQL adapter | Installed in isolated dbt environment |
-| Apache Airflow | Workflow orchestration | Runtime deployed |
+| Apache Airflow | Workflow orchestration | DAG implemented; runtime deployment pending |
 | Soda Core | Source-level quality validation | 7/7 contracts PASS |
 | Great Expectations | Expectation-based validation | Source and PostgreSQL batch checkpoints executed |
 | PostgreSQL Migrations | Controlled schema evolution | Implementation structure established |
@@ -2284,7 +2284,7 @@ The dbt environment is isolated from the main Python 3.14 environment.
 - dbt Core: 1.11.17
 - dbt-postgres: 1.11.0
 - dbt parsing: successful
-- dbt model builds: completed within the implemented project scope
+- dbt parsing: passed; database-connected model execution pending
 
 The dbt profile is maintained outside the project repository:
 
@@ -2296,7 +2296,7 @@ Database credentials are supplied through environment variables or approved loca
 
 ## 20.4 Apache Airflow Runtime
 
-Apache Airflow runtime deployment has been completed in the dedicated workflow environment.
+Apache Airflow runtime deployment remains pending; the DAG source and structural tests have been prepared in the dedicated workflow workspace.
 
 The deployed runtime is separate from the main PharmacyOS Python environment.
 
@@ -2396,11 +2396,11 @@ The source integration documentation is maintained under `research/source_integr
 - [x] dbt project configuration and source definitions.
 - [x] dbt staging model definitions.
 - [x] dbt test definitions.
-- [x] dbt model builds completed within the implemented scope.
+- [ ] dbt database-connected model execution.
 - [x] Database migration implementation structure.
 - [x] Great Expectations source and PostgreSQL batch validation.
 - [x] Apache Airflow DAG implementation.
-- [x] Apache Airflow runtime deployment.
+- [ ] Apache Airflow runtime deployment and end-to-end execution.
 - [x] Synthetic operational demonstration data loaded into five operational tables.
 - [x] Complete remaining model-level and data reconciliation evidence.
 - [x] Finalize performance experiments.
@@ -2415,8 +2415,8 @@ The dbt project contains 21 source definitions, 21 staging model definitions, an
 - [x] Advanced Data Quality assessment.
 - [x] Native Power BI report and five-page visual gallery.
 - [x] PostgreSQL architecture visual.
-- [x] dbt model builds within implemented scope.
-- [x] Airflow runtime deployment.
+- [ ] dbt database-connected model execution.
+- [ ] Airflow runtime deployment and end-to-end execution.
 - [x] Synthetic operational demonstration data load.
 - [x] Final review of technical documentation consistency.
 - [x] Final database snapshot and row-count export.
@@ -2559,7 +2559,7 @@ The project prioritizes:
 - Source-backed pharmaceutical classification.
 - Interactive and understandable analytical outputs.
 
-The five-source integration foundation is established. Advanced Data Quality has been assessed as `PASS_WITH_LIMITATIONS`. The data warehouse implementation, dbt model builds, Great Expectations validation components, Apache Airflow runtime deployment, synthetic operational data load, and native Power BI report are part of the implemented platform.
+The five-source integration foundation is established. Advanced Data Quality has been assessed as `PASS_WITH_LIMITATIONS`. The data warehouse implementation, dbt project configuration (parsing passed; model execution pending), Great Expectations validation components, implemented Airflow DAG (structural tests 6/6 PASS; runtime deployment pending), synthetic operational data load, and native Power BI report are part of the implemented platform.
 
 The remaining priority is to complete evidence-based technical documentation, final database reconciliation, performance evaluation, and portfolio release verification.
 
