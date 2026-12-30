@@ -2283,8 +2283,8 @@ The dbt environment is isolated from the main Python 3.14 environment.
 - Python version: 3.12.16
 - dbt Core: 1.11.17
 - dbt-postgres: 1.11.0
-- dbt parsing: successful
-- dbt parsing: passed; database-connected model execution pending
+- dbt parsing: passed
+- Database-connected model execution: pending
 
 The dbt profile is maintained outside the project repository:
 
@@ -2298,7 +2298,7 @@ Database credentials are supplied through environment variables or approved loca
 
 Apache Airflow runtime deployment remains pending; the DAG source and structural tests have been prepared in the dedicated workflow workspace.
 
-The deployed runtime is separate from the main PharmacyOS Python environment.
+The planned Airflow runtime environment is intended to remain separate from the main PharmacyOS Python environment.
 
 The Airflow environment coordinates the implemented quality-validation and dbt workflow components.
 
