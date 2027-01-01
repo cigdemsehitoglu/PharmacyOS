@@ -44,4 +44,3 @@ left join {{ ref('stg_public__rxclass_classes') }} c
    and m.class_id = c.class_id
 left join {{ ref('stg_public__rxclass_source_versions') }} sv
     on m.rela_source = sv.rela_source
-   and m.source_version = sv.source_version
